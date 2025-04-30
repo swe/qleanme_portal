@@ -2,7 +2,7 @@ export default function Hero() {
     return (
         <section className="mil-hero-5 mil-relative" id="top">
             <div className="mil-bg-img">
-                <img src="img/hero/5.jpg" alt="background" className="mil-scale-img-top" data-value-1="1"
+                <img src="/img/hero-bg.jpg" alt="background" className="mil-scale-img-top" data-value-1="1"
                      data-value-2="1.3"/>
             </div>
             <div className="mil-main-title mil-jcc mil-ais mil-column">
@@ -24,15 +24,12 @@ export default function Hero() {
                                 <h1 className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">Comprehensive</h1>
                             </div>
                             <div className="mil-word-frame">
-                                <h1 className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">& <img src="img/ui/t6.jpg"
-                                                                                                  alt="image"
-                                                                                                  className="mil-text-image mil-sm-hidden"/> Professional <img
-                                    src="img/ui/t5.jpg" alt="image"
+                                <h1 className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">& Professional <img
+                                    src="img/hero-img.jpg" alt="image"
                                     className="mil-text-image mil-long mil-sm-hidden"/></h1>
                             </div>
                             <div className="mil-word-frame mil-mb-40">
-                                <h1 className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">Cleaning <img
-                                    src="img/ui/t4.jpg" alt="image" className="mil-text-image mil-sm-hidden"/> Service
+                                <h1 className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">Cleaning Service
                                 </h1>
                                 <svg width="89" height="89" viewBox="0 0 89 89" fill="none"
                                      xmlns="http://www.w3.org/2000/svg" className="mil-text-star mil-sm-hidden">
@@ -76,7 +73,7 @@ export default function Hero() {
                                     <div className="mil-text-part mil-aic mil-bg-a-1">
                                         <div className="mil-aic">
                                             <div className="mil-dscnt-star mil-invert">
-                                                <img src="img/ui/star.svg" alt="star"/>
+                                                <img src="img/star.svg" alt="star"/>
                                                 <div className="mil-fs-40 mil-lh-100 mil-m-3 mil-fw-700"><span
                                                     className="mil-counter" data-number="50">50</span>%
                                                 </div>
@@ -90,7 +87,7 @@ export default function Hero() {
                                         </div>
                                     </div>
                                     <div className="mil-dscnt-part">
-                                        <img src="img/ui/discount-light.svg" alt="discount"/>
+                                        <img src="img/discount-light.svg" alt="discount"/>
                                         <div className="mil-up-text mil-m-1">Get it now</div>
                                     </div>
                                 </div>
