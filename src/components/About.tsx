@@ -5,7 +5,7 @@ export default function About() {
                 <div className="mil-section-title mil-mb-f">
                     <h2 className="mil-fs-36">A little bit about us</h2>
                     <div className="mil-dots"></div>
-                    <b className="mil-fs-24">04</b>
+                    <b className="mil-fs-24">05</b>
                 </div>
                 <div className="row">
                     <div className="col-md-6 col-xl-4 mil-mb-15">

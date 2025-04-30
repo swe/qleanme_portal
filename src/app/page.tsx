@@ -18,10 +18,10 @@ export default function Home() {
       <BasicServices />
       <AdditionalServices />
       <PriceCalculator />
+      <Subscription />
       <About />
       <MeetTheTeam />
       <ClientVoices />
-      <Subscription />
       <FAQ />
       <Footer />
     </main>
