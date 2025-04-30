@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     description: "Professional and eco-friendly cleaning solutions for homes and businesses.",
     images: [
       {
-        url: "https://qlean.me/qleanme-og.jpg",
+        url: "https://qlean.me/img/qleanme-og.jpg",
         width: 1200,
         height: 630,
         alt: "QleanMe Cleaning Technologies Inc.",
