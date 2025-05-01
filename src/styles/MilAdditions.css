@@ -5426,7 +5426,7 @@ background
     height: 100%;
     position: absolute;
     z-index: -1;
-    left: -250;
+    left: -300;
     top: 0;
     -webkit-filter: blur(5rem);
     filter: blur(5rem);
