@@ -1,11 +1,12 @@
 import Link from "next/link";
+import React from "react";
 
 export default function Footer() {
     return (
         <footer>
             <div className="mil-footer-bg">
-                <video className="mil-footer-bg mil-scale-img" data-value-1="1" data-value-2="1.3" autoPlay=true
-                       loop="loop" muted
+                <video className="mil-footer-bg mil-scale-img" data-value-1="1" data-value-2="1.3" autoPlay={true}
+                       loop muted
                        playsInline preload="auto">
                     <source src="img/footer.mp4"/>
                 </video>
@@ -68,24 +69,24 @@ export default function Footer() {
                         <div className="col-lg-7 col-md-6 col-sm-12 mil-column mil-jcb mil-mb-60">
                             <ul className="mil-aic mil-mb-30">
                                 <li className="mil-mr-20 mil-fs-20 mil-m-3">
-                                    <a href="#." target="_blank" className="mil-hover-a-1">
+                                    <Link href="mailto:info@qleanme.com" target="_blank" className="mil-hover-a-1">
                                         <i className="far fa-envelope"></i>
-                                    </a>
+                                    </Link>
                                 </li>
                                 <li className="mil-mr-20 mil-fs-20 mil-m-3">
-                                    <a href="#." target="_blank" className="mil-hover-a-1">
+                                    <Link href="https://facebook.com/qleanme" target="_blank" className="mil-hover-a-1">
                                         <i className="fa fa-facebook"></i>
-                                    </a>
+                                    </Link>
                                 </li>
                                 <li className="mil-mr-20 mil-fs-20 mil-m-3">
-                                    <a href="#." target="_blank" className="mil-hover-a-1">
+                                    <Link href="https://instagram.com/qleanme" target="_blank" className="mil-hover-a-1">
                                         <i className="far fa-instagram"></i>
-                                    </a>
+                                    </Link>
                                 </li>
                                 <li className="mil-fs-20 mil-m-3">
-                                    <a href="#." target="_blank" className="mil-hover-a-1">
+                                    <Link href="https://tiktok.com/@qleanme" target="_blank" className="mil-hover-a-1">
                                         <i className="far fa-tiktok"></i>
-                                    </a>
+                                    </Link>
                                 </li>
                             </ul>
                             <ul className="mil-aic">
