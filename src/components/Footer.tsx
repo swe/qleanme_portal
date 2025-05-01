@@ -1,14 +1,22 @@
+"use client"
+
 import Link from "next/link";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 export default function Footer() {
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
+
     return (
         <footer>
             <div className="mil-footer-bg">
                 <video className="mil-footer-bg mil-scale-img" data-value-1="1" data-value-2="1.3" autoPlay={true}
                        loop muted
                        playsInline preload="auto">
-                    <source src="img/footer.mp4"/>
+                    <source src="/img/footer.mp4" type="video/mp4" />
                 </video>
             </div>
             <div className="mil-footer-content">
@@ -21,12 +29,21 @@ export default function Footer() {
                                         qlean-logo
                                     </Link>
                                     <p className="mil-mb-30 mil-fs-18">Subscribe our newsletter</p>
-                                    <form className="mil-subscribe">
-                                        <input type="email" className="mil-bg-m-1 mil-br-xl" placeholder="Your email"
-                                               id="subscribe" name="subscribe"/>
-                                        <button type="submit" className="mil-bg-a-1"><i
-                                            className="far fa-arrow-right"></i></button>
-                                    </form>
+                                    {isClient ? (
+                                        // Рендерим форму только на клиенте
+                                        <form className="mil-subscribe">
+                                            <input type="email" className="mil-bg-m-1 mil-br-xl" placeholder="Your email"
+                                                   id="subscribe" name="subscribe"/>
+                                            <button type="submit" className="mil-bg-a-1"><i
+                                                className="far fa-arrow-right"></i></button>
+                                        </form>
+                                    ) : (
+                                        // На сервере рендерим заглушку
+                                        <div className="mil-subscribe">
+                                            <div className="mil-bg-m-1 mil-br-xl" style={{height: "40px"}}></div>
+                                            <div className="mil-bg-a-1" style={{width: "40px", height: "40px"}}></div>
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         </div>
