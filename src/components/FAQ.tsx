@@ -1,8 +1,116 @@
+import Link from 'next/link';
 
 export default function FAQ() {
-  return (
-      <section>
-        FAQ
-      </section>
-  )
-} 
+    return (
+        <section className="mil-p-0-30" id="faq">
+            <div className="container">
+                <div className="mil-section-title mil-mb-f">
+                    <h2 className="mil-fs-36">FAQ</h2>
+                    <div className="mil-dots"></div>
+                    <b className="mil-fs-24">08</b>
+                </div>
+                <div className="row mil-mb-60">
+                    <div className="col-lg-6">
+                        <div className="mil-mb-15">
+                            <button className="mil-accordion mil-fw-600 mil-fs-20">What cleaning services do you
+                                offer?<span className="mil-icon mil-sm mil-bg-m-3">+</span></button>
+                            <div className="mil-panel">
+                                <p className="mil-lh-160 mil-fs-18">We offer a wide range of services, including
+                                    residential cleaning, office cleaning, deep cleaning, move-in/move-out cleaning, and
+                                    specialized cleaning such as carpet and upholstery cleaning.</p>
+                            </div>
+                        </div>
+                        <div className="mil-mb-15">
+                            <button className="mil-accordion mil-fw-600 mil-fs-20">Do you use eco-friendly cleaning
+                                products?<span className="mil-icon mil-sm mil-bg-m-3">+</span></button>
+                            <div className="mil-panel">
+                                <p className="mil-lh-160 mil-fs-18">Yes, we prioritize the health and safety of our
+                                    clients and the environment. We offer eco-friendly cleaning solutions that are safe
+                                    for children, pets, and people with allergies.</p>
+                            </div>
+                        </div>
+                        <div className="mil-mb-15">
+                            <button className="mil-accordion mil-fw-600 mil-fs-20">How do I schedule a cleaning
+                                service?<span className="mil-icon mil-sm mil-bg-m-3">+</span></button>
+                            <div className="mil-panel">
+                                <p className="mil-lh-160 mil-fs-18">You can easily schedule a cleaning service through our
+                                    website or by giving us a call. Just choose your preferred date and time, and we'll
+                                    handle the rest!</p>
+                            </div>
+                        </div>
+                        <div className="mil-mb-15">
+                            <button className="mil-accordion mil-fw-600 mil-fs-20">Do I need to be home during the
+                                cleaning?<span className="mil-icon mil-sm mil-bg-m-3">+</span></button>
+                            <div className="mil-panel">
+                                <p className="mil-lh-160 mil-fs-18">It's entirely up to you! Some of our clients prefer to
+                                    be home, while others provide us with access instructions. Rest assured, our cleaners
+                                    are trustworthy and professional.</p>
+                            </div>
+                        </div>
+                        <div className="mil-mb-15">
+                            <button className="mil-accordion mil-fw-600 mil-fs-20">What should I do before the cleaners
+                                arrive?<span className="mil-icon mil-sm mil-bg-m-3">+</span></button>
+                            <div className="mil-panel">
+                                <p className="mil-lh-160 mil-fs-18">We recommend tidying up personal items and valuables
+                                    before the cleaners arrive. This helps us focus on the cleaning tasks more
+                                    efficiently.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="col-lg-6">
+                        <div className="mil-mb-15">
+                            <button className="mil-accordion mil-fw-600 mil-fs-20">Are your cleaners insured and
+                                background-checked?<span className="mil-icon mil-sm mil-bg-m-3">+</span></button>
+                            <div className="mil-panel">
+                                <p className="mil-lh-160 mil-fs-18">Yes, all of our cleaners are fully insured and undergo
+                                    thorough background checks to ensure your peace of mind.</p>
+                            </div>
+                        </div>
+                        <div className="mil-mb-15">
+                            <button className="mil-accordion mil-fw-600 mil-fs-20">What happens if I'm not satisfied with
+                                the cleaning?<span className="mil-icon mil-sm mil-bg-m-3">+</span></button>
+                            <div className="mil-panel">
+                                <p className="mil-lh-160 mil-fs-18">Customer satisfaction is our top priority. If you're
+                                    not completely happy with the service, please contact us within 24 hours, and we'll
+                                    arrange a re-cleaning free of charge.</p>
+                            </div>
+                        </div>
+                        <div className="mil-mb-15">
+                            <button className="mil-accordion mil-fw-600 mil-fs-20">Can I customize the cleaning service to
+                                fit my needs?<span className="mil-icon mil-sm mil-bg-m-3">+</span></button>
+                            <div className="mil-panel">
+                                <p className="mil-lh-160 mil-fs-18">Absolutely! We offer flexible cleaning plans that can
+                                    be tailored to meet your specific needs. Whether it's a particular area that needs
+                                    extra attention or special instructions, we've got you covered.</p>
+                            </div>
+                        </div>
+                        <div className="mil-mb-15">
+                            <button className="mil-accordion mil-fw-600 mil-fs-20">Do you offer discounts for regular
+                                cleaning services?<span className="mil-icon mil-sm mil-bg-m-3">+</span></button>
+                            <div className="mil-panel">
+                                <p className="mil-lh-160 mil-fs-18">Yes, we offer special pricing for recurring cleaning
+                                    services. Whether you need weekly, bi-weekly, or monthly cleaning, we have{' '}
+                                    <Link href="/packages">
+                                        <span className="mil-text-link mil-a-1">Packages</span>
+                                    </Link> that
+                                    provide great value.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className="row">
+                    <div className="col-lg-6 mil-mb-30">
+                        <p className="mil-lh-160 mil-fs-18">Didn't find the answer to your question? Visit our Contact
+                            page and let us help! We're here to provide the information you need. Reach out to us anytime
+                            – we'd love to assist you!</p>
+                    </div>
+                    <div className="col-lg-6 mil-jce mil-sm-jcs mil-mb-30">
+                        <Link href="/contact" className="mil-btn mil-bg-m-2-light mil-br-xl mil-hover-bg-a-1 mil-hover-scale mil-icon-btn">
+                            Contact us<i className="far fa-envelope mil-bg-m-4 mil-m-1"></i>
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        </section>
+    )
+}
