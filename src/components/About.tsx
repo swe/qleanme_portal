@@ -59,7 +59,7 @@ export default function About() {
                             </div>
                         </div>
                     </div>
-                    <div className="col-md-6 col-xl-4 mil-mb-15">
+                    <div className="col-md-6 col-xl-4 mil-mb-15 mil-relative">
                         <div className="mil-about-box mil-br-md">
                             <img src="img/a3.jpg" alt="cover" className="mil-box-cover mil-scale-img mil-object-bottom"
                                  data-value-1="1.2" data-value-2="1"/>
