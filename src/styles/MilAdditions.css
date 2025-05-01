@@ -5665,3 +5665,11 @@ pagination
     -webkit-transform: scale(1);
     transform: scale(1);
 }
+.additionalImgTest {
+    right: -2rem;
+    top: 10%;
+    translate: none;
+    rotate: none;
+    scale: none;
+    transform:  translate3d(0px, 0px, 0px) scale(1.0758, 1.0758);
+}
