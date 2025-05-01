@@ -5426,7 +5426,7 @@ background
     height: 100%;
     position: absolute;
     z-index: -1;
-    left: -320;
+    left: -300px;
     top: 0;
     -webkit-filter: blur(5rem);
     filter: blur(5rem);
@@ -5439,16 +5439,16 @@ background
 
 @-webkit-keyframes bg {
     0% {
-        -webkit-transform: translateY(0) scale(0) rotate(0) translateX(0);
-        transform: translateY(0) scale(0) rotate(0) translateX(0);
+        -webkit-transform: translateY(0) scale(1) rotate(0) translateX(0);
+        transform: translateY(0) scale(1) rotate(0) translateX(0);
     }
     50% {
-        -webkit-transform: translateY(-5rem) scale(0) rotate(-15deg) translateX(5rem);
-        transform: translateY(-5rem) scale(0) rotate(-15deg) translateX(5rem);
+        -webkit-transform: translateY(-5rem) scale(1.1) rotate(-15deg) translateX(5rem);
+        transform: translateY(-5rem) scale(1.1) rotate(-15deg) translateX(5rem);
     }
     100% {
-        -webkit-transform: translateY(0) scale(0) rotate(0) translateX(0);
-        transform: translateY(0) scale(0) rotate(0) translateX(0);
+        -webkit-transform: translateY(0) scale(1) rotate(0) translateX(0);
+        transform: translateY(0) scale(1) rotate(0) translateX(0);
     }
 }
 
