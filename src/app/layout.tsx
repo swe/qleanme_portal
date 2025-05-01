@@ -42,7 +42,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="mil-tp-invert antialiased" style={{ isolation: "isolate" }}>
-        {children}
+
+      {children}
       </body>
     </html>
   );
