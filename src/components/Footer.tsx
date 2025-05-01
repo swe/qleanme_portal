@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
     return (
         <footer>
@@ -14,9 +16,9 @@ export default function Footer() {
                         <div className="col-lg-7 col-md-6 col-sm-12 mil-mb-60">
                             <div className="row">
                                 <div className="col-8 col-md-6">
-                                    <a href="#top" className="mil-logo mil-hover-bri-105 mil-mb-30 mil-up mil-logo-width">
-                                        <img src="img/ui/logo-light.png" alt="logo" className="mil-light"/>
-                                    </a>
+                                    <Link href="/" className="mil-logo mil-hover-bri-105 mil-mb-30 mil-logo-width">
+                                        qlean-logo
+                                    </Link>
                                     <p className="mil-mb-30 mil-fs-18">Subscribe our newsletter</p>
                                     <form className="mil-subscribe">
                                         <input type="email" className="mil-bg-m-1 mil-br-xl" placeholder="Your email"
@@ -31,24 +33,31 @@ export default function Footer() {
                             <div className="row">
                                 <div className="col-6">
                                     <ul>
-                                        <li className="mil-fs-24 mil-fw-600 mil-m-3 mil-hover-a-1 mil-mb-20"><a
-                                            href="/">Home</a></li>
-                                        <li className="mil-fs-24 mil-fw-600 mil-m-3 mil-hover-a-1 mil-mb-20"><a
-                                            href="/about">About</a></li>
-                                        <li className="mil-fs-24 mil-fw-600 mil-m-3 mil-hover-a-1 mil-mb-20"><a
-                                            href="/contact">Contact</a></li>
+                                        <li className="mil-fs-24 mil-fw-600 mil-m-3 mil-hover-a-1 mil-mb-20">
+                                            <Link href="/">Home</Link>
+                                        </li>
+                                        <li className="mil-fs-24 mil-fw-600 mil-m-3 mil-hover-a-1 mil-mb-20">
+                                            <Link href="/about">About</Link>
+                                        </li>
+                                        <li className="mil-fs-24 mil-fw-600 mil-m-3 mil-hover-a-1 mil-mb-20">
+                                            <Link href="/contact">Contact</Link>
+                                        </li>
                                     </ul>
                                 </div>
                                 <div className="col-6">
                                     <ul>
-                                        <li className="mil-up-text mil-hover-m-4 mil-mb-20"><a
-                                            href="/regular">Basic Cleaning</a></li>
-                                        <li className="mil-up-text mil-hover-m-4 mil-mb-20"><a
-                                            href="/deep">Deep Cleaning</a></li>
-                                        <li className="mil-up-text mil-hover-m-4 mil-mb-20"><a
-                                            href="/moving">Move In/Out Cleaning</a></li>
-                                        <li className="mil-up-text mil-hover-m-4 mil-mb-20"><a
-                                            href="/subscription">Cleaning Subscription</a></li>
+                                        <li className="mil-up-text mil-hover-m-4 mil-mb-20">
+                                            <Link href="/regular">Basic Cleaning</Link>
+                                        </li>
+                                        <li className="mil-up-text mil-hover-m-4 mil-mb-20">
+                                            <Link href="/deep">Deep Cleaning</Link>
+                                        </li>
+                                        <li className="mil-up-text mil-hover-m-4 mil-mb-20">
+                                            <Link href="/moving">Move In/Out Cleaning</Link>
+                                        </li>
+                                        <li className="mil-up-text mil-hover-m-4 mil-mb-20">
+                                            <Link href="/subscription">Cleaning Subscription</Link>
+                                        </li>
                                     </ul>
                                 </div>
                             </div>
@@ -59,35 +68,35 @@ export default function Footer() {
                         <div className="col-lg-7 col-md-6 col-sm-12 mil-column mil-jcb mil-mb-60">
                             <ul className="mil-aic mil-mb-30">
                                 <li className="mil-mr-20 mil-fs-20 mil-m-3">
-                                    <a href="#." target="_blank" data-no-swup className="mil-hover-a-1">
+                                    <a href="#." target="_blank" className="mil-hover-a-1">
                                         <i className="far fa-envelope"></i>
                                     </a>
                                 </li>
                                 <li className="mil-mr-20 mil-fs-20 mil-m-3">
-                                    <a href="#." target="_blank" data-no-swup className="mil-hover-a-1">
+                                    <a href="#." target="_blank" className="mil-hover-a-1">
                                         <i className="fa fa-facebook"></i>
                                     </a>
                                 </li>
                                 <li className="mil-mr-20 mil-fs-20 mil-m-3">
-                                    <a href="#." target="_blank" data-no-swup className="mil-hover-a-1">
+                                    <a href="#." target="_blank" className="mil-hover-a-1">
                                         <i className="far fa-instagram"></i>
                                     </a>
                                 </li>
                                 <li className="mil-fs-20 mil-m-3">
-                                    <a href="#." target="_blank" data-no-swup className="mil-hover-a-1">
+                                    <a href="#." target="_blank" className="mil-hover-a-1">
                                         <i className="far fa-tiktok"></i>
                                     </a>
                                 </li>
                             </ul>
                             <ul className="mil-aic">
                                 <li className="mil-hover-m-4 mil-mr-20">
-                                    <a href="/privacy">Privacy Policy</a>
+                                    <Link href="/privacy">Privacy Policy</Link>
                                 </li>
                                 <li className="mil-hover-m-4 mil-mr-20">
-                                    <a href="/terms">Terms and conditions</a>
+                                    <Link href="/terms">Terms and conditions</Link>
                                 </li>
                                 <li className="mil-hover-m-4 mil-mr-20">
-                                    <a href="/cookies">Cookies Policy</a>
+                                    <Link href="/cookies">Cookies Policy</Link>
                                 </li>
                             </ul>
                         </div>
