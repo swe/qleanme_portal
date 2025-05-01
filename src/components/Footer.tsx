@@ -4,7 +4,7 @@ export default function Footer() {
     return (
         <footer>
             <div className="mil-footer-bg">
-                <video className="mil-footer-bg mil-scale-img" data-value-1="1" data-value-2="1.3" autoPlay="autoplay"
+                <video className="mil-footer-bg mil-scale-img" data-value-1="1" data-value-2="1.3" autoPlay=true
                        loop="loop" muted
                        playsInline preload="auto">
                     <source src="img/footer.mp4"/>
