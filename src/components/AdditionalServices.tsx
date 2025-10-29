@@ -21,13 +21,13 @@ export default function AdditionalServices() {
                 <div className="row g-4">
                     <div className="col-sm-6 col-md-4 col-xl-3">
                         <div className="mil-service-card mil-bg-m-4 mil-br-md">
-                            <div className="mil-jcs">
+                            <div className="mil-jcs mil-aic">
                                 <Image
-                                    src="/img/ui/icons/1.png"
-                                    alt="icon"
+                                    src="/img/addons/WashWindows.png"
+                                    alt="Window cleaning"
                                     className="mil-card-icon mil-mr-30"
-                                    width={48}
-                                    height={48}
+                                    width={60}
+                                    height={60}
                                 />
                                 <h3 className="mil-fs-24 mil-lh-110">Window cleaning</h3>
                             </div>
@@ -37,11 +37,11 @@ export default function AdditionalServices() {
                         <div className="mil-service-card mil-bg-m-4 mil-br-md">
                             <div className="mil-jcs mil-aic">
                                 <Image
-                                    src="/img/ui/icons/2.png"
-                                    alt="icon"
+                                    src="/img/addons/AppliancesCleaning.png"
+                                    alt="Appliance cleaning"
                                     className="mil-card-icon mil-mr-30"
-                                    width={48}
-                                    height={48}
+                                    width={60}
+                                    height={60}
                                 />
                                 <h3 className="mil-fs-24 mil-lh-110">Appliance Interior Cleaning</h3>
                             </div>
@@ -51,11 +51,11 @@ export default function AdditionalServices() {
                         <div className="mil-service-card mil-bg-m-4 mil-br-md">
                             <div className="mil-jcs mil-aic">
                                 <Image
-                                    src="/img/ui/icons/3.png"
-                                    alt="icon"
+                                    src="/img/addons/PetsCleaning.png"
+                                    alt="Pet cleaning"
                                     className="mil-card-icon mil-mr-30"
-                                    width={48}
-                                    height={48}
+                                    width={60}
+                                    height={60}
                                 />
                                 <h3 className="mil-fs-24 mil-lh-110">Pet Cleanup Service</h3>
                             </div>
@@ -65,11 +65,11 @@ export default function AdditionalServices() {
                         <div className="mil-service-card mil-bg-m-4 mil-br-md">
                             <div className="mil-jcs mil-aic">
                                 <Image
-                                    src="/img/ui/icons/4.png"
-                                    alt="icon"
+                                    src="/img/addons/More.png"
+                                    alt="More services"
                                     className="mil-card-icon mil-mr-30"
-                                    width={48}
-                                    height={48}
+                                    width={60}
+                                    height={60}
                                 />
                                 <h3 className="mil-fs-24 mil-lh-110">And more to go...</h3>
                             </div>

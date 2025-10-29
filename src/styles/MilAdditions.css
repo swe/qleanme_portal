@@ -2838,10 +2838,7 @@ top panel
     -webkit-transition: 0.4s cubic-bezier(0, 0, 0.3642, 1);
     transition: 0.4s cubic-bezier(0, 0, 0.3642, 1);
 }
-.mil-top-panel .mil-tp-content .mil-logo img.mil-light {
-    opacity: 0;
-    position: absolute;
-}
+/* Убрано переключение логотипа - используем только одну версию */
 .mil-top-panel .mil-tp-content .mil-tp-phone a {
     color: #323842;
     font-size: 2rem;
@@ -2878,24 +2875,14 @@ top panel
     }
 }
 
-.mil-tp-invert .mil-top-panel .mil-logo img {
-    opacity: 0;
-}
-.mil-tp-invert .mil-top-panel .mil-logo img.mil-light {
-    opacity: 1 !important;
-}
+/* Убрано переключение логотипа - всегда показываем обычную версию */
 .mil-tp-invert .mil-top-panel .mil-tp-phone a {
     color: #f3f4f6;
 }
 .mil-tp-invert .mil-top-panel.mil-scroll {
     background-color: rgba(255, 255, 255, 0.9);
 }
-.mil-tp-invert .mil-top-panel.mil-scroll .mil-logo img {
-    opacity: 1;
-}
-.mil-tp-invert .mil-top-panel.mil-scroll .mil-logo img.mil-light {
-    opacity: 0 !important;
-}
+/* Убрано переключение логотипа при скролле */
 .mil-tp-invert .mil-top-panel.mil-scroll .mil-tp-phone a {
     color: #323842;
 }
@@ -2903,12 +2890,7 @@ top panel
     .mil-tp-invert .mil-top-panel {
         background-color: #fff;
     }
-    .mil-tp-invert .mil-top-panel .mil-logo img {
-        opacity: 1;
-    }
-    .mil-tp-invert .mil-top-panel .mil-logo img.mil-light {
-        opacity: 0 !important;
-    }
+    /* Убрано переключение логотипа на мобильных */
     .mil-tp-invert .mil-top-panel .mil-tp-phone a {
         color: #323842;
     }
@@ -2938,12 +2920,14 @@ main menu
     -webkit-box-align: center;
     -ms-flex-align: center;
     align-items: center;
+    vertical-align: center;
+    line-height: 100%;
 }
 .mil-main-menu ul li:last-child {
     margin-right: 0;
 }
 .mil-main-menu ul li:before {
-    font-family: "Font Awesome 5 Pro";
+    font-family: "Font Awesome 6 Free";
     font-weight: 900;
     content: "\f111";
     margin-right: 1rem;
@@ -2954,12 +2938,13 @@ main menu
     transform: scale(0);
     top: 46.5%;
     left: 0;
+    vertical-align: center;
+    line-height: 100%;
 }
 .mil-main-menu ul li.mil-has-children:after {
-    font-family: "Font Awesome 5 Pro";
-    font-weight: 400;
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
     content: "\f078";
-    padding-top: 0.2rem;
     margin-left: 1rem;
     font-size: 1rem;
     color: #8792a4;
@@ -3027,8 +3012,8 @@ main menu
     background-color: rgba(255, 255, 255, 0.1);
 }
 .mil-main-menu ul li:hover:after {
-    -webkit-transform: rotate(0);
-    transform: rotate(0);
+    -webkit-transform: rotate(0deg);
+    transform: rotate(0deg);
 }
 .mil-main-menu ul li:hover ul {
     pointer-events: all;
@@ -3037,11 +3022,15 @@ main menu
     transform: translateY(0) scale(1);
 }
 .mil-main-menu.mil-scroll ul li:before {
-    top: 44.5%;
+    top: 46.5%;
 }
 .mil-main-menu.mil-scroll ul li ul {
     top: 100%;
     border-radius: 0 0 1rem 1rem;
+}
+
+.mil-top-panel.mil-scroll .mil-main-menu ul li a {
+    color: #323842 !important;
 }
 @media (max-width: 992px) {
     .mil-main-menu {
@@ -3088,6 +3077,7 @@ main menu
     }
     .mil-main-menu ul li a {
         padding-left: 0;
+        color: #fff;
     }
     .mil-main-menu ul li:before {
         display: none;
@@ -3152,7 +3142,7 @@ main menu
         transition-delay: 0s;
     }
     .mil-main-menu ul li ul li a {
-        color: #323842;
+        color: #fff;
         margin: 1.5rem 0;
         text-align: center;
     }
@@ -3181,7 +3171,7 @@ main menu
     color: #fff;
 }
 .mil-tp-invert .mil-top-panel .mil-main-menu.mil-scroll ul li a {
-    color: #323842;
+    color: #323842 !important;
 }
 .mil-tp-invert .mil-top-panel .mil-main-menu.mil-scroll ul li ul li a {
     color: #fff;
@@ -3191,13 +3181,13 @@ main menu
         color: #323842;
     }
     .mil-tp-invert .mil-top-panel .mil-main-menu ul li ul li a {
-        color: #323842;
+        color: #fff;
     }
     .mil-tp-invert .mil-top-panel .mil-main-menu.mil-scroll ul li a {
-        color: #323842;
+        color: #323842 !important;
     }
     .mil-tp-invert .mil-top-panel .mil-main-menu.mil-scroll ul li ul li a {
-        color: #323842;
+        color: #fff;
     }
 }
 
@@ -3521,6 +3511,22 @@ services
 }
 .mil-service-card .mil-card-icon {
     width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.mil-title-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.mil-service-title-icon {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
 }
 .mil-service-card:hover {
     -webkit-transform: scale(1.01);
@@ -3850,6 +3856,10 @@ accordion (faq)
     transform: rotate(180deg);
     margin-top: 0.2rem;
 }
+.mil-accordion.mil-active .mil-icon.mil-rotated {
+    -webkit-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
 
 .mil-panel {
     background-color: #5A8CF5;
@@ -3858,6 +3868,9 @@ accordion (faq)
     border-radius: 1rem;
     -webkit-transition: max-height 0.4s cubic-bezier(0, 0, 0.3642, 1);
     transition: max-height 0.4s cubic-bezier(0, 0, 0.3642, 1);
+}
+.mil-panel.mil-panel-open {
+    max-height: 20rem;
 }
 .mil-panel p {
     color: #fff;
@@ -4103,7 +4116,7 @@ right side buttons
     margin-bottom: 1rem;
 }
 .mil-right-buttons-frame .mil-right-buttons .mil-side-btn.mil-open-window:after {
-    font-family: "Font Awesome 5 Pro";
+    font-family: "Font Awesome 6 Free";
     font-weight: 400;
     content: "\f095";
     color: #EDCE29;
@@ -5616,7 +5629,7 @@ list
     margin: 0;
 }
 .mil-check-list li:before {
-    font-family: "Font Awesome 5 Pro";
+    font-family: "Font Awesome 6 Free";
     font-weight: 600;
     content: "\f058";
     margin-right: 10px;
@@ -5677,3 +5690,5 @@ pagination
     scale: none;
     transform:  translate3d(0px, 0px, 0px) scale(1.0758, 1.0758);
 }
+
+/* City Animation Styles - Now handled by JavaScript */

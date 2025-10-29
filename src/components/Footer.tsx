@@ -35,7 +35,7 @@ export default function Footer() {
                                             <input type="email" className="mil-bg-m-1 mil-br-xl" placeholder="Your email"
                                                    id="subscribe" name="subscribe"/>
                                             <button type="submit" className="mil-bg-a-1"><i
-                                                className="far fa-arrow-right"></i></button>
+                                                className="fa-solid fa-arrow-right"></i></button>
                                         </form>
                                     ) : (
                                         // На сервере рендерим заглушку
@@ -87,22 +87,22 @@ export default function Footer() {
                             <ul className="mil-aic mil-mb-30">
                                 <li className="mil-mr-20 mil-fs-20 mil-m-3">
                                     <Link href="mailto:info@qleanme.com" target="_blank" className="mil-hover-a-1">
-                                        <i className="far fa-envelope"></i>
+                                        <i className="fa-solid fa-envelope"></i>
                                     </Link>
                                 </li>
                                 <li className="mil-mr-20 mil-fs-20 mil-m-3">
                                     <Link href="https://facebook.com/qleanme" target="_blank" className="mil-hover-a-1">
-                                        <i className="fa fa-facebook"></i>
+                                        <i className="fa-brands fa-facebook"></i>
                                     </Link>
                                 </li>
                                 <li className="mil-mr-20 mil-fs-20 mil-m-3">
                                     <Link href="https://instagram.com/qleanme" target="_blank" className="mil-hover-a-1">
-                                        <i className="far fa-instagram"></i>
+                                        <i className="fa-brands fa-instagram"></i>
                                     </Link>
                                 </li>
                                 <li className="mil-fs-20 mil-m-3">
                                     <Link href="https://tiktok.com/@qleanme" target="_blank" className="mil-hover-a-1">
-                                        <i className="far fa-tiktok"></i>
+                                        <i className="fa-brands fa-tiktok"></i>
                                     </Link>
                                 </li>
                             </ul>

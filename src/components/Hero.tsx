@@ -1,4 +1,29 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+
 export default function Hero() {
+    const cities = ['Coquitlam', 'Burnaby', 'Vancouver', 'Surrey', 'Richmond', 'Port Moody'];
+    const [currentCityIndex, setCurrentCityIndex] = useState(0);
+    const [isVisible, setIsVisible] = useState(true);
+
+    useEffect(() => {
+        const cycle = () => {
+            // Скрываем текущий город
+            setIsVisible(false);
+            
+            // Через 300мс меняем город и показываем новый
+            setTimeout(() => {
+                setCurrentCityIndex((prevIndex) => (prevIndex + 1) % cities.length);
+                setIsVisible(true);
+            }, 300);
+        };
+
+        const interval = setInterval(cycle, 2500); // Полный цикл каждые 2.5 секунды
+
+        return () => clearInterval(interval);
+    }, [cities.length]);
+
     return (
         <section className="mil-hero-5 mil-relative" id="top">
             <div className="mil-bg-img">
@@ -29,7 +54,17 @@ export default function Hero() {
                                     className="mil-text-image mil-long mil-sm-hidden"/></h1>
                             </div>
                             <div className="mil-word-frame mil-mb-40">
-                                <h1 className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">Cleaning Service
+                                <h1 className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">
+                                    Home Cleaning in <span 
+                                        style={{ 
+                                            color: '#F6D62D',
+                                            opacity: isVisible ? 1 : 0,
+                                            transform: isVisible ? 'translateY(0)' : 'translateY(10px)',
+                                            transition: 'all 0.3s ease-in-out'
+                                        }}
+                                    >
+                                        {cities[currentCityIndex]}
+                                    </span>
                                 </h1>
                                 <svg width="89" height="89" viewBox="0 0 89 89" fill="none"
                                      xmlns="http://www.w3.org/2000/svg" className="mil-text-star mil-sm-hidden">
@@ -65,7 +100,7 @@ export default function Hero() {
                                 <div className="mil-hero-reviews-card mil-bg-m-1 mil-br-md">
                                     <h3 className="mil-fs-32 mil-mb-30 mil-m-4">Clean spaces, <br/>happy faces</h3>
                                     <a href="#reviews" className="mil-link mil-m-4">read reviews<i
-                                        className="far fa-arrow-right mil-bg-a-1 mil-m-1"></i></a>
+                                        className="fa-solid fa-arrow-right mil-bg-a-1 mil-m-1"></i></a>
                                 </div>
                             </div>
                             <div className="col-lg-12 col-xxl-5 mil-mb-15">
