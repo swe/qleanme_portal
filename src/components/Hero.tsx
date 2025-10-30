@@ -97,10 +97,45 @@ export default function Hero() {
                                 </div>
                             </div>
                             <div className="col-lg-5 col-xxl-3 mil-mb-15">
-                                <div className="mil-hero-reviews-card mil-bg-m-1 mil-br-md">
+                                <div 
+                                    className="mil-hero-reviews-card mil-bg-m-1 mil-br-md"
+                                    onClick={() => {
+                                        const reviewsSection = document.getElementById('reviews');
+                                        if (reviewsSection) {
+                                            const offset = 100; // Отступ сверху
+                                            const elementPosition = reviewsSection.offsetTop;
+                                            const offsetPosition = elementPosition - offset;
+                                            
+                                            window.scrollTo({
+                                                top: offsetPosition,
+                                                behavior: 'smooth'
+                                            });
+                                        }
+                                    }}
+                                    style={{ cursor: 'pointer' }}
+                                >
                                     <h3 className="mil-fs-32 mil-mb-30 mil-m-4">Clean spaces, <br/>happy faces</h3>
-                                    <a href="#reviews" className="mil-link mil-m-4">read reviews<i
-                                        className="fa-solid fa-arrow-right mil-bg-a-1 mil-m-1"></i></a>
+                                    <a 
+                                        href="#reviews" 
+                                        className="mil-link mil-m-4"
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            e.stopPropagation();
+                                            const reviewsSection = document.getElementById('reviews');
+                                            if (reviewsSection) {
+                                                const offset = 100; // Отступ сверху
+                                                const elementPosition = reviewsSection.offsetTop;
+                                                const offsetPosition = elementPosition - offset;
+                                                
+                                                window.scrollTo({
+                                                    top: offsetPosition,
+                                                    behavior: 'smooth'
+                                                });
+                                            }
+                                        }}
+                                    >
+                                        read reviews<i className="fa-solid fa-arrow-right mil-bg-a-1 mil-m-1"></i>
+                                    </a>
                                 </div>
                             </div>
                             <div className="col-lg-12 col-xxl-5 mil-mb-15">

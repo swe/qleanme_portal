@@ -173,6 +173,8 @@ blockquote {
 
 .mil-up {
     opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
 
 /* -------------------------------------------
@@ -3688,41 +3690,27 @@ reviews
     -webkit-box-pack: center;
     -ms-flex-pack: center;
     justify-content: center;
+    -webkit-box-align: end;
+    -ms-flex-align: end;
+    align-items: flex-end;
     background-color: transparent;
     margin: 0 !important;
     -webkit-transition: 0.4s cubic-bezier(0, 0, 0.3642, 1) !important;
     transition: 0.4s cubic-bezier(0, 0, 0.3642, 1) !important;
 }
 .mil-revi-pagination .swiper-pagination-bullet .mil-custom-dot {
-    background-color: red;
+    background-color: #5A8CF5;
     width: 6rem;
     height: 6rem;
     border-radius: 50%;
     background-size: cover;
-    background-position: top;
+    background-position: center;
+    background-repeat: no-repeat;
     -webkit-transition: 0.4s cubic-bezier(0, 0, 0.3642, 1) !important;
     transition: 0.4s cubic-bezier(0, 0, 0.3642, 1) !important;
-}
-.mil-revi-pagination .swiper-pagination-bullet .mil-custom-dot.mil-slide-1 {
-    /*background-image: url(../img/users/1.jpg);*/
-}
-.mil-revi-pagination .swiper-pagination-bullet .mil-custom-dot.mil-slide-2 {
-    /*background-image: url(../img/users/2.jpg);*/
-}
-.mil-revi-pagination .swiper-pagination-bullet .mil-custom-dot.mil-slide-3 {
-    /*background-image: url(../img/users/3.jpg);*/
-}
-.mil-revi-pagination .swiper-pagination-bullet .mil-custom-dot.mil-slide-4 {
-    /*background-image: url(../img/users/4.jpg);*/
-}
-.mil-revi-pagination .swiper-pagination-bullet .mil-custom-dot.mil-slide-5 {
-    /*background-image: url(../img/users/5.jpg);*/
-}
-.mil-revi-pagination .swiper-pagination-bullet .mil-custom-dot.mil-slide-6 {
-    /*background-image: url(../img/users/6.jpg);*/
-}
-.mil-revi-pagination .swiper-pagination-bullet .mil-custom-dot.mil-slide-7 {
-    /*background-image: url(../img/users/7.jpg);*/
+    border: 3px solid transparent;
+    -webkit-transform-origin: center bottom;
+    transform-origin: center bottom;
 }
 .mil-revi-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active {
     display: -webkit-box;
@@ -3731,13 +3719,16 @@ reviews
     -webkit-box-pack: center;
     -ms-flex-pack: center;
     justify-content: center;
+    -webkit-box-align: end;
+    -ms-flex-align: end;
+    align-items: flex-end;
     padding: 0 2rem;
     width: 11rem;
     height: 11rem;
 }
 .mil-revi-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active .mil-custom-dot {
-    -webkit-transform: scale(1.6);
-    transform: scale(1.6);
+    -webkit-transform: scale(2);
+    transform: scale(2);
 }
 
 .mil-slider-nav {
@@ -3786,7 +3777,7 @@ reviews
 }
 .mil-slider-nav.mil-reviews-nav {
     position: absolute;
-    z-index: 9;
+    z-index: 10;
     top: -0.5rem;
     left: 0;
     width: 100%;
@@ -3794,10 +3785,56 @@ reviews
     -ms-flex-pack: justify;
     justify-content: space-between;
 }
+
+.mil-slider-nav.mil-reviews-nav .mil-slider-arrow {
+    position: relative;
+    z-index: 11;
+}
 @media screen and (max-width: 992px) {
     .mil-slider-nav.mil-reviews-nav {
         top: 0;
     }
+}
+
+.mil-review-frame {
+    padding: 4rem 2rem;
+}
+
+.mil-review-frame h5 {
+    font-size: 2.8rem;
+    color: #323842;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.mil-review-frame p {
+    font-size: 1.8rem;
+    color: #6b7280;
+    margin-bottom: 4rem;
+}
+
+.mil-review-frame .mil-fs-22 {
+    font-size: 2.2rem;
+    line-height: 2;
+    color: #323842;
+}
+
+.mil-review-frame i {
+    font-size: 7.2rem;
+    line-height: 1;
+    color: #5A8CF5;
+    font-style: normal;
+    font-family: 'Georgia', serif;
+}
+
+.mil-reviews-slider {
+    overflow: hidden;
+}
+
+.mil-reviews-slider .swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 /* -------------------------------------------
