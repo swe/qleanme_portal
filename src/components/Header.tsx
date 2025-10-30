@@ -37,7 +37,7 @@ export default function Header() {
                     <div className="mil-left">
                         <Link href="/" className="mil-logo mil-hover-bri-105">
                             <Image 
-                                src="/src/img/logo.png" 
+                                src="/img/QleanLogo.png" 
                                 alt="QleanMe Logo" 
                                 width={120} 
                                 height={40}
@@ -78,13 +78,13 @@ export default function Header() {
                     
                     <div className="mil-right mil-jce">
                         <div className="mil-tp-phone mil-aic mil-mr-60 mil-sm-mr-15">
-                            <i className="fa-solid fa-mobile mil-icon mil-sm mil-bg-a-2 mil-m-4 mil-mr-15 mil-sm-hidden"></i>
+                            <i className="fa-solid fa-phone mil-icon mil-sm mil-bg-a-2 mil-m-4 mil-mr-15 mil-sm-hidden"></i>
                             <Link href="tel:+18881234567" className="mil-fw-600" data-no-swup>+1 (888) 123-4567</Link>
                         </div>
                         <Link href="/contact"
                            className="mil-btn mil-lg mil-bg-a-1 mil-br-xl mil-hover-bri-105 mil-icon-btn mil-hover-scale mil-md-hidden">
                             <span>Order cleaning</span>
-                            <i className="fa-solid fa-magic mil-bg-m-1 mil-a-1"></i>
+                            <i className="fa-solid fa-wand-magic-sparkles mil-bg-m-1 mil-a-1"></i>
                         </Link>
                         <div className={`mil-menu-btn ${isMenuActive ? 'mil-active' : ''}`} onClick={toggleMenu}>
                             <span></span>

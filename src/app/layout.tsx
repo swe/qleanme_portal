@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./../styles/MilAdditions.css"
 import "./../styles/BootstrapGrid.css"
+import RightButtons from "@/components/RightButtons";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -44,6 +45,7 @@ export default function RootLayout({
       <body className="mil-tp-invert antialiased" style={{ isolation: "isolate" }}>
 
       {children}
+      <RightButtons />
       </body>
     </html>
   );

@@ -2,7 +2,7 @@ export default function Preloader() {
     return (
         <div className="mil-preloader-frame">
             <div className="mil-preloader-content">
-                <img src="../img/logo.png" alt="logo"/>
+                <img src="/img/QleanLogo.png" alt="logo"/>
                 <div className="mil-preloader">
                     <div className="mil-preload-line"></div>
                 </div>

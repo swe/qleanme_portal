@@ -19,8 +19,8 @@ export default function Home() {
       <PriceCalculator />
       <Subscription />
       <About />
-      <FAQ />
       <ClientVoices />
+      <FAQ />
       <Footer />
     </main>
   )

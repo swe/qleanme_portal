@@ -1,8 +1,455 @@
 
+"use client";
+
+import { useMemo, useState } from 'react';
+
+type PropertyType = 'apartment' | 'house' | 'office' | 'industrial';
+
+type CleaningId = 'regular' | 'deep' | 'move';
+
+type CleaningOption = {
+    id: CleaningId;
+    label: string;
+    data: Record<PropertyType, number>;
+};
+
+const CLEANINGS: CleaningOption[] = [
+    { id: 'regular', label: 'Regular cleaning', data: { apartment: 90, house: 120, office: 140, industrial: 180 } },
+    { id: 'deep', label: 'Deep cleaning', data: { apartment: 120, house: 150, office: 180, industrial: 200 } },
+    { id: 'move', label: 'Move in/out cleaning', data: { apartment: 150, house: 180, office: 210, industrial: 240 } },
+];
+
+type Addon = {
+    id: string;
+    label: string;
+    price: number;
+    unavailable?: boolean; // greyed out and disabled
+    included?: boolean; // always on and marked as already included
+};
+
+// Business-defined addons
+const ADDONS: Addon[] = [
+    // Included by default
+    { id: 'floor-mopping', label: 'Floor washing and mopping', price: 0, included: true },
+    { id: 'dusting', label: 'Dusting surfaces', price: 0, included: true },
+    { id: 'trash', label: 'Trash removal', price: 0, included: true },
+    { id: 'bathroom-sanitizing', label: 'Bathroom sanitizing', price: 0, included: true },
+    // Paid extras
+    { id: 'carpet', label: 'Carpet shampoo', price: 45, unavailable: true },
+    { id: 'windows', label: 'Window cleaning', price: 30 },
+    { id: 'appliances', label: 'Appliance interior cleaning', price: 25 },
+    { id: 'pet', label: 'Pet cleanup services', price: 20 },
+];
+
 export default function PriceCalculator() {
-  return (
-      <section>
-        PriceCalculator
-      </section>
-  )
+    const [isSelectOpen, setIsSelectOpen] = useState(false);
+    const [cleaning, setCleaning] = useState<CleaningId>('regular');
+    const [propertyType, setPropertyType] = useState<PropertyType>('apartment');
+    const [area, setArea] = useState<number>(900);
+    const [bedrooms, setBedrooms] = useState<number>(1);
+    const [bathrooms, setBathrooms] = useState<number>(1);
+    const [otherRooms, setOtherRooms] = useState<number>(0);
+    const [serviceAddress, setServiceAddress] = useState<string>("");
+    const [serviceDate, setServiceDate] = useState<string>("");
+    const [serviceTime, setServiceTime] = useState<string>("");
+    const [isDateOpen, setIsDateOpen] = useState<boolean>(false);
+    const [isTimeOpen, setIsTimeOpen] = useState<boolean>(false);
+    const [viewMonth, setViewMonth] = useState<Date>(() => {
+        const d = new Date();
+        d.setDate(1);
+        d.setHours(0,0,0,0);
+        return d;
+    });
+
+    const maxDate = useMemo(() => {
+        const d = new Date();
+        d.setDate(d.getDate() + 90);
+        d.setHours(0,0,0,0);
+        return d;
+    }, []);
+
+    const today = useMemo(() => {
+        const d = new Date();
+        d.setHours(0,0,0,0);
+        return d;
+    }, []);
+
+    const daysGrid = useMemo(() => {
+        // Build a 6x7 grid for the current viewMonth
+        const firstDay = new Date(viewMonth);
+        const startWeekday = (firstDay.getDay() + 6) % 7; // make Monday=0
+        const gridStart = new Date(firstDay);
+        gridStart.setDate(1 - startWeekday);
+        const cells: Array<{ date: Date; inMonth: boolean; disabled: boolean }>=[];
+        for (let i=0;i<42;i++){
+            const d = new Date(gridStart);
+            d.setDate(gridStart.getDate()+i);
+            d.setHours(0,0,0,0);
+            const inMonth = d.getMonth() === viewMonth.getMonth();
+            const disabled = d < today || d > maxDate;
+            cells.push({ date: d, inMonth, disabled });
+        }
+        return cells;
+    }, [viewMonth, today, maxDate]);
+
+    const timeSlots = useMemo(() => {
+        const slots: string[] = [];
+        for (let h=7; h<=22; h++) {
+            const period = h >= 12 ? 'PM' : 'AM';
+            const displayHour = h > 12 ? h - 12 : h === 0 ? 12 : h;
+            slots.push(`${displayHour}:00 ${period}`);
+        }
+        return slots;
+    }, []);
+    const [selectedAddons, setSelectedAddons] = useState<Record<string, boolean>>({});
+
+    const selectedCleaning = useMemo(
+        () => CLEANINGS.find(c => c.id === cleaning)!,
+        [cleaning]
+    );
+
+    const totalPrice = useMemo(() => {
+        let basePrice = selectedCleaning.data[propertyType];
+        const areaSqm = area / 10.7639; // sqft -> sqm
+        if (areaSqm > 30) basePrice += (areaSqm - 30) * 5;
+        basePrice += (Math.max(1, bedrooms) - 1) * 20;
+        basePrice += (Math.max(1, bathrooms) - 1) * 20;
+        basePrice += Math.max(0, otherRooms) * 20;
+        if (cleaning !== 'move') {
+            for (const addon of ADDONS) {
+                if (selectedAddons[addon.id]) basePrice += addon.price;
+            }
+        }
+        return basePrice.toFixed(2);
+    }, [selectedCleaning, propertyType, area, bedrooms, bathrooms, otherRooms, selectedAddons, cleaning]);
+
+    const toggleAddon = (id: string) => {
+        setSelectedAddons(prev => ({ ...prev, [id]: !prev[id] }));
+    };
+
+    const cleaningLabel = selectedCleaning.label;
+
+    return (
+        <section className="mil-p-0-15 mil-relative">
+            <div className="container mil-p-0-f">
+                <div className="mil-section-title mil-mb-f">
+                    <h2 className="mil-fs-36">Price Calculator</h2>
+                    <div className="mil-dots"></div>
+                    <b className="mil-fs-24">06</b>
+                </div>
+
+                <div className="mil-calculator">
+                    <form onSubmit={(e) => e.preventDefault()}>
+                        <div className="row mil-aic mil-jcb mil-mb-15">
+                            <div className="col-12 col-md-3 mil-sm-mb-15">
+                                <div className={`mil-input-frame mil-custom-select ${isSelectOpen ? 'mil-active' : ''}`}>
+                                    <div
+                                        className="mil-select-button mil-br-md mil-bg-m-4"
+                                        onClick={() => setIsSelectOpen(v => !v)}
+                                        role="button"
+                                        aria-haspopup="listbox"
+                                        aria-expanded={isSelectOpen}
+                                    >
+                                        <span className="mil-selected-value mil-fs-18 mil-fw-600 mil-m-1">{cleaningLabel}</span>
+                                    </div>
+                                    <ul className="mil-select-dropdown mil-cleaning-type mil-br-md" role="listbox">
+                                        {CLEANINGS.map(opt => (
+                                            <li key={opt.id}>
+                                                <label className="mil-fs-16" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', cursor: 'pointer' }}>
+                                                    <input
+                                                        type="radio"
+                                                        name="cleaning"
+                                                        checked={cleaning === opt.id}
+                                                        onChange={() => { setCleaning(opt.id); setIsSelectOpen(false); }}
+                                                    />
+                                                    <span>{opt.label}</span>
+                                                </label>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                    <i className="fa-solid fa-chevron-down mil-a-2"></i>
+                                </div>
+                            </div>
+                            <div className="col-12 col-md-6 mil-sm-mb-15">
+        <div className="row mil-bg-m-4 mil-br-md mil-aic" style={{ minHeight: '9rem', justifyContent: 'center' }}>
+            <div className="col-4">
+                {/* Date dropdown */}
+                <div className={`mil-input-frame mil-custom-select mil-small-select ${isDateOpen ? 'mil-active' : ''}`} style={{ width: '100%' }}>
+                    <div className="mil-select-button mil-br-md mil-bg-m-4" onClick={()=>{setIsDateOpen(v=>!v); setIsTimeOpen(false);}}>
+                        <span className="mil-selected-value mil-fs-18 mil-fw-600 mil-m-1">{serviceDate ? serviceDate : 'Select date'}</span>
+                    </div>
+                    <ul className="mil-select-dropdown mil-br-md" style={{ padding: '0 0 1rem 0', width: '150%' }}>
+                        <li>
+                            <div className="mil-date-picker-header">
+                                <div className="mil-date-picker-nav">
+                                    <button 
+                                        type="button" 
+                                        onClick={()=>{
+                                            const prev = new Date(viewMonth); 
+                                            prev.setMonth(viewMonth.getMonth()-1); 
+                                            prev.setDate(1);
+                                            if (prev >= today) setViewMonth(prev);
+                                        }}
+                                    >
+                                        <i className="fa-solid fa-chevron-left"></i>
+                                    </button>
+                                    <span>{viewMonth.toLocaleString(undefined,{ month:'long', year:'numeric'})}</span>
+                                    <button 
+                                        type="button" 
+                                        onClick={()=>{
+                                            const next = new Date(viewMonth); 
+                                            next.setMonth(viewMonth.getMonth()+1); 
+                                            next.setDate(1);
+                                            const lastDayNext = new Date(next); 
+                                            lastDayNext.setMonth(next.getMonth()+1); 
+                                            lastDayNext.setDate(0);
+                                            if (lastDayNext <= maxDate) setViewMonth(next);
+                                        }}
+                                    >
+                                        <i className="fa-solid fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div className="mil-date-picker-weekdays">
+                                {['Mo','Tu','We','Th','Fr','Sa','Su'].map((d, idx)=> (
+                                    <span key={d} className={idx >= 5 ? 'mil-weekend' : ''}>
+                                        {d}
+                                    </span>
+                                ))}
+                            </div>
+                            <div className="mil-date-picker-grid">
+                                {daysGrid.map(({date, inMonth, disabled}) => {
+                                    const label = date.toISOString().slice(0,10);
+                                    const isToday = date.getTime() === today.getTime();
+                                    const isSelected = serviceDate === label;
+                                    return (
+                                        <button
+                                            key={label}
+                                            type="button"
+                                            disabled={!inMonth || disabled}
+                                            onClick={()=>{ setServiceDate(label); setIsDateOpen(false); }}
+                                            className={`mil-date-picker-day ${!inMonth ? 'mil-out-of-month' : ''} ${isToday ? 'mil-today' : ''} ${isSelected ? 'mil-selected' : ''}`}
+                                        >
+                                            {date.getDate()}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </li>
+                    </ul>
+                    <i className="fa-solid fa-chevron-down mil-a-2"></i>
+                </div>
+            </div>
+            <div className="col-4">
+                {/* Time dropdown */}
+                <div className={`mil-input-frame mil-custom-select mil-small-select mil-time-select ${isTimeOpen ? 'mil-active' : ''}`} style={{ width:'100%' }}>
+                    <div className="mil-select-button mil-br-md mil-bg-m-4" onClick={()=>{setIsTimeOpen(v=>!v); setIsDateOpen(false);}}>
+                        <span className="mil-selected-value mil-fs-18 mil-fw-600 mil-m-1">{serviceTime ? serviceTime : 'Select time'}</span>
+                    </div>
+                    <ul className="mil-select-dropdown mil-br-md mil-time-picker-grid" style={{ width: '120%' }}>
+                        {timeSlots.map(t => (
+                            <li key={t}>
+                                <label className="mil-fs-16" style={{ display:'flex', alignItems:'center', cursor:'pointer', padding: '1rem 1.5rem', justifyContent:'center' }}>
+                                    <input type="radio" name="time-slot" checked={serviceTime===t} onChange={()=>{ setServiceTime(t); setIsTimeOpen(false); }} />
+                                    <span>{t}</span>
+                                </label>
+                            </li>
+                        ))}
+                    </ul>
+                    <i className="fa-solid fa-chevron-down mil-a-2"></i>
+                </div>
+            </div>
+        </div>
+</div>
+                            <div className="col-12 col-md-3">
+                                <div className="mil-calc-panel mil-br-md mil-jce mil-md-jcs">
+                                    <div className="mil-br-md" style={{ width: '100%' }}>
+                                        <div className="row mil-aic">
+                                            <div className="col-12 mil-aic mil-mb-30" style={{ display: 'flex', justifyContent: 'flex-end', flexWrap: 'nowrap' }}>
+                                                <label className="mil-custom-radio mil-mr-30 mil-fs-18">
+                                                    <input
+                                                        type="radio"
+                                                        name="property"
+                                                        value="apartment"
+                                                        checked={propertyType === 'apartment'}
+                                                        onChange={() => setPropertyType('apartment')}
+                                                    />
+                                                    <span className="mil-radio-checkmark"></span>
+                                                    Apartment
+                                                </label>
+                                                <label className="mil-custom-radio mil-mr-30 mil-fs-18">
+                                                    <input
+                                                        type="radio"
+                                                        name="property"
+                                                        value="house"
+                                                        checked={propertyType === 'house'}
+                                                        onChange={() => setPropertyType('house')}
+                                                    />
+                                                    <span className="mil-radio-checkmark"></span>
+                                                    House
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="row mil-aic mil-h-100">
+                            <div className="col-12 col-md-9">
+                                <div className="mil-calc-panel mil-br-md mil-mb-15">
+                                    <div className="mil-aic mil-mb-30" style={{ width: '100%' }}>
+                                        <label htmlFor="service-address" className="mil-m-1 mil-fw-600 mil-mr-30 mil-fs-18">Service address:</label>
+                                        <input
+                                            id="service-address"
+                                            type="text"
+                                            className="mil-input-frame mil-br-md"
+                                            placeholder="Street, City, ZIP"
+                                            value={serviceAddress}
+                                            onChange={(e) => setServiceAddress(e.target.value)}
+                                            style={{ height: '4.8rem', padding: '0 1.2rem', flex: 1 }}
+                                        />
+                                    </div>
+                                </div>
+                                <div className="mil-calc-panel mil-br-md mil-mb-15">
+                                    <div className="mil-area-slider mil-aic mil-mb-30" style={{ width: '100%' }}>
+                                        <label htmlFor="area" className="mil-m-1 mil-fw-600 mil-mr-30 mil-fs-18">Area (approx.):</label>
+                                        <div className="mil-custom-range-slider" style={{ width: '70%' }}>
+                                            <input
+                                                type="range"
+                                                id="area"
+                                                name="area"
+                                                min={300}
+                                                max={2000}
+                                                value={area}
+                                                onChange={(e) => setArea(parseInt(e.target.value, 10))}
+                                            />
+                                        </div>
+                                        <span id="area-value" className="mil-value mil-m-1 mil-fw-600 mil-fs-18">{area} sqft</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="col-12 col-md-3">
+                                <div className="mil-calc-panel-2 mil-br-md mil-mb-15">
+                                    <div className="mil-rooms mil-w-100">
+                                        <div className="row">
+                                            <div className="col-12 mil-mb-15">
+                                                <div className="mil-aic mil-jcb">
+                                                    <div className="mil-aic">
+                                                        <i className="fa-solid fa-bed mil-a-2" style={{ marginRight: '0.8rem' }}></i>
+                                                        <span className="mil-m-1 mil-fw-600 mil-fs-18">Bedrooms:</span>
+                                                    </div>
+                                                    <div className="mil-bedrooms mil-aic">
+                                                        <button type="button" className="mil-room-btn" onClick={() => setBedrooms(v => Math.max(1, v - 1))}>−</button>
+                                                        <span id="bedrooms-count" className="mil-room-count">{bedrooms}</span>
+                                                        <button type="button" className="mil-room-btn" onClick={() => setBedrooms(v => Math.min(10, v + 1))}>+</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div className="col-12 mil-mb-15">
+                                                <div className="mil-aic mil-jcb">
+                                                    <div className="mil-aic">
+                                                        <i className="fa-solid fa-toilet mil-a-2" style={{ marginRight: '0.8rem' }}></i>
+                                                        <span className="mil-m-1 mil-fw-600 mil-fs-18">Bathrooms:</span>
+                                                    </div>
+                                                    <div className="mil-bathrooms mil-aic">
+                                                        <button type="button" className="mil-room-btn" onClick={() => setBathrooms(v => Math.max(1, v - 1))}>−</button>
+                                                        <span id="bathrooms-count" className="mil-room-count">{bathrooms}</span>
+                                                        <button type="button" className="mil-room-btn" onClick={() => setBathrooms(v => Math.min(10, v + 1))}>+</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div className="col-12 mil-mb-15">
+                                                <div className="mil-aic mil-jcb">
+                                                    <div className="mil-aic">
+                                                        <i className="fa-solid fa-couch mil-a-2" style={{ marginRight: '0.8rem' }}></i>
+                                                        <span className="mil-m-1 mil-fw-600 mil-fs-18">Other rooms:</span>
+                                                        <span
+                                                            className="mil-sup-info"
+                                                            title="Other enclosed rooms (e.g., den, office)."
+                                                            role="button"
+                                                            onClick={(e) => { e.preventDefault(); alert('Other rooms include enclosed spaces like a den or office.'); }}
+                                                        >
+                                                            ?
+                                                        </span>
+                                                    </div>
+                                                    <div className="mil-aic">
+                                                        <button type="button" className="mil-room-btn" onClick={() => setOtherRooms(v => Math.max(0, v - 1))}>−</button>
+                                                        <span className="mil-room-count" style={{ margin: '0 1rem' }}>{otherRooms}</span>
+                                                        <button type="button" className="mil-room-btn" onClick={() => setOtherRooms(v => Math.min(10, v + 1))}>+</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {cleaning !== 'move' && (
+                        <div className="row g-3 mil-mb-15">
+                            {ADDONS.map(add => {
+                                const isUnavailable = !!add.unavailable;
+                                const isIncluded = !!add.included;
+                                const isChecked = isIncluded || !!selectedAddons[add.id];
+                                const classes = [
+                                    'mil-service-item',
+                                    'mil-custom-checkbox',
+                                    'mil-br-md',
+                                    isChecked ? 'mil-checked' : '',
+                                    isIncluded ? 'mil-already-included' : '',
+                                    isUnavailable ? 'mil-unavailable' : '',
+                                ].filter(Boolean).join(' ');
+
+                                return (
+                                    <div key={add.id} className="col-12 col-sm-6 col-lg-3">
+                                        <label className={classes}>
+                                            <input
+                                                type="checkbox"
+                                                className="mil-additional-service"
+                                                checked={isChecked}
+                                                onChange={() => !isUnavailable && !isIncluded && toggleAddon(add.id)}
+                                                disabled={isUnavailable || isIncluded}
+                                            />
+                                            <span className="mil-service-name mil-fs-18 mil-fw-600">{add.label}</span>
+                                            <span className="mil-checkbox-checkmark" aria-hidden="true"></span>
+                                        </label>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                        )}
+
+                        <div className="mil-total-price mil-bg-m-4 mil-br-md">
+                            <div className="row mil-jcb mil-aic">
+                                <div className="col-12 col-md-6 mil-mb-30">
+                                    <div className="mil-jcs mil-ais">
+                                        <i className="fa-solid fa-info-circle mil-bg-a-1 mil-br-f mil-m-1 mil-mr-15" style={{ padding: '.5rem' }}></i>
+                                        <p>
+                                            If you didn’t find what you need, use the{' '}
+                                            <a href="#contact" className="mil-text-link mil-a-2">contact form</a>
+                                            {' '}and we’ll tailor the service for you.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div className="col-12 col-md-6 mil-jce mil-sm-jcs mil-mb-30">
+                                    <div className="mil-tp-frame">
+                                        <span className="mil-price-number mil-m-1 mil-fs-18 mil-fw-600">
+                                            Total price: <span className="mil-fs-36 mil-a-2">$</span> <span id="total-price" className="mil-fs-36">{totalPrice}</span>
+                                        </span>
+                                        <button type="submit" className="mil-btn mil-br-xl mil-icon-btn mil-order-cta">
+                                            <span>Order Services</span>
+                                            <i className="fa-solid fa-broom mil-bg-m-4 mil-a-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    );
 }

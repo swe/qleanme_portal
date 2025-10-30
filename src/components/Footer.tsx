@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link";
+import Image from "next/image";
 import React, { useEffect, useState } from "react";
 
 export default function Footer() {
@@ -25,8 +26,13 @@ export default function Footer() {
                         <div className="col-lg-7 col-md-6 col-sm-12 mil-mb-60">
                             <div className="row">
                                 <div className="col-8 col-md-6">
-                                    <Link href="/" className="mil-logo mil-hover-bri-105 mil-mb-30 mil-logo-width">
-                                        qlean-logo
+                                    <Link href="/" className="mil-mb-30">
+                                        <Image 
+                                            src="/img/QleanLogo.png" 
+                                            alt="QleanMe Logo" 
+                                            width={120} 
+                                            height={120}
+                                        />
                                     </Link>
                                     <p className="mil-mb-30 mil-fs-18">Subscribe our newsletter</p>
                                     {isClient ? (

@@ -1,2 +1,182 @@
 @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
+@import url('../styles/MilAdditions.css');
+
+/* Icon badge inside CTA button */
+.mil-btn .mil-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background-color: #ffffff;
+  margin-left: 1rem;
+}
+.mil-btn .mil-icon-badge i {
+  color: #5A8CF5; /* brand blue */
+}
+
+/* Order Services button adopts Contact Us layout but blue */
+.mil-btn.mil-order-cta {
+  background-color: #5A8CF5; /* blue */
+  color: #fff;
+}
+.mil-btn.mil-order-cta:hover {
+  background-color: #7AA3FF; /* light blue on hover */
+}
+.mil-btn.mil-order-cta i {
+  margin-left: 1rem;
+}
+
+/* Small info button style (question mark) reusing room button sizing) */
+.mil-info-btn {
+  width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  background: #e4e7eb; color: #323842; border: none; cursor: pointer;
+}
+
+/* Superscript-like blue question mark next to labels */
+.mil-sup-info {
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  width: 1.6rem; height: 1.6rem;
+  color: #5A8CF5;
+  font-weight: 700;
+  line-height: 1;
+  margin-left: 0.4rem;
+  transform: translateY(-0.4rem);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.mil-sup-info:hover { transform: translateY(-0.4rem) scale(1.1); }
+
+/* Compact select variant used for date/time pickers inside calculator */
+.mil-custom-select.mil-small-select { height: 4.8rem; }
+.mil-custom-select.mil-small-select .mil-select-button { height: 4.8rem; }
+.mil-custom-select.mil-small-select .mil-selected-value { white-space: nowrap; }
+.mil-custom-select.mil-small-select .mil-select-dropdown { top: 5.8rem; }
+
+/* Right buttons frame */
+.mil-right-buttons-frame {
+  pointer-events: none;
+  position: fixed;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  bottom: 7rem;
+  right: 4.4%;
+  z-index: 999;
+  transition: 0.4s cubic-bezier(0, 0, 0.3642, 1);
+}
+
+.mil-right-buttons-frame.mil-on-bottom {
+  bottom: 14rem;
+}
+
+.mil-right-buttons-frame .mil-right-buttons {
+  padding: 1.5rem;
+  background-color: rgba(24, 26, 31, 0.15);
+  border-radius: 9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: all;
+}
+
+.mil-right-buttons-frame .mil-right-buttons .mil-side-btn {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  background-color: #323842;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #fff;
+  transition: 0.4s cubic-bezier(0, 0, 0.3642, 1);
+}
+
+.mil-right-buttons-frame .mil-right-buttons .mil-side-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mil-right-buttons-frame .mil-right-buttons .mil-side-btn.mil-back-to-top {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  transition: 0.2s cubic-bezier(0, 0, 0.3642, 1);
+  color: #EDCE29; /* make icon yellow like reference */
+}
+
+.mil-right-buttons-frame .mil-right-buttons .mil-side-btn.mil-back-to-top.mil-active {
+  width: 6rem;
+  height: 6rem;
+  opacity: 1;
+  margin-bottom: 1rem;
+}
+
+/* Open window button icon (phone / close) */
+.mil-right-buttons-frame .mil-right-buttons .mil-side-btn.mil-open-window::after {
+  font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free", "Font Awesome 5 Pro", "Font Awesome 5 Free", sans-serif;
+  font-weight: 900;
+  content: "\f095"; /* phone icon */
+  color: #EDCE29;
+  animation: phone-move 4s ease-in-out infinite;
+}
+
+.mil-right-buttons-frame .mil-right-buttons .mil-side-btn.mil-open-window.mil-active::after {
+  content: "\f00d"; /* times (x) */
+  animation: none;
+  font-weight: 900;
+  font-size: 2.2rem;
+  color: #ffffff;
+}
+
+/* Order call window */
+.mil-right-buttons-frame .mil-order-call-window {
+  position: relative;
+  width: 70rem;
+  background-color: #fff;
+  backdrop-filter: blur(3rem);
+  margin-right: 15px;
+  border-radius: 1rem;
+  border-bottom: solid 0.1rem white;
+  box-shadow: 0 0.3rem 1rem rgba(24, 26, 31, 0.08);
+  opacity: 0;
+  transform: scale(0.9);
+  padding: 1.5rem;
+  pointer-events: none;
+  transition: 0.4s cubic-bezier(0, 0, 0.3642, 1);
+}
+
+.mil-right-buttons-frame .mil-order-call-window.mil-active {
+  pointer-events: all;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.mil-right-buttons-frame .mil-order-call-window:before {
+  content: "";
+  width: 0; height: 0;
+  border-left: 1.8rem solid transparent;
+  border-right: 1.8rem solid transparent;
+  border-bottom: 1.8rem solid #fff;
+  position: absolute;
+  bottom: 3.8rem;
+  right: -1.8rem;
+  transform: rotate(90deg);
+}
+
+@media screen and (max-width: 992px) {
+  .mil-right-buttons-frame { bottom: 1.5rem; right: 1.5rem; width: 100%; }
+  .mil-right-buttons-frame.mil-on-bottom { bottom: 30rem; }
+  .mil-right-buttons-frame .mil-order-call-window { width: calc(100% - 15rem); }
+  .mil-right-buttons-frame .mil-order-call-window .mil-ocw-img { display: none; }
+}
+
+@keyframes phone-move {
+  0% { transform: rotate(0); }
+  5% { transform: rotate(20deg); }
+  10% { transform: rotate(-20deg); }
+}
 
