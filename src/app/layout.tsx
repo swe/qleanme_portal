@@ -42,10 +42,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="mil-tp-invert antialiased" style={{ isolation: "isolate" }}>
-
-      {children}
-      <RightButtons />
+      <body className="mil-tp-invert antialiased" suppressHydrationWarning>
+        <div className="mil-body-isolation">
+          {children}
+          <RightButtons />
+        </div>
       </body>
     </html>
   );

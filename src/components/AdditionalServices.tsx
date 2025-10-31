@@ -6,8 +6,7 @@ export default function AdditionalServices() {
             <Image
                 src="/img/bg.png"
                 alt="background"
-                className="mil-bg"
-                style={{ top: '-10rem' }}
+                className="mil-bg mil-bg-top-offset"
                 width={1920}
                 height={1080}
                 priority

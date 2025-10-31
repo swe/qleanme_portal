@@ -3679,7 +3679,7 @@ reviews
     padding: 15px;
 }
 .mil-revi-pagination .swiper-pagination-bullet {
-    padding: 0 0.75rem;
+    padding: 0;
     width: 7.5rem;
     height: 7.5rem;
     opacity: 1;
@@ -3690,27 +3690,32 @@ reviews
     -webkit-box-pack: center;
     -ms-flex-pack: center;
     justify-content: center;
-    -webkit-box-align: end;
-    -ms-flex-align: end;
-    align-items: flex-end;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
     background-color: transparent;
-    margin: 0 !important;
+    margin: 0 5px !important;
     -webkit-transition: 0.4s cubic-bezier(0, 0, 0.3642, 1) !important;
     transition: 0.4s cubic-bezier(0, 0, 0.3642, 1) !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    position: relative !important;
 }
 .mil-revi-pagination .swiper-pagination-bullet .mil-custom-dot {
-    background-color: #5A8CF5;
-    width: 6rem;
-    height: 6rem;
+    background-color: transparent;
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
     background-size: cover;
-    background-position: center;
+    background-position: center center;
     background-repeat: no-repeat;
+    overflow: hidden;
     -webkit-transition: 0.4s cubic-bezier(0, 0, 0.3642, 1) !important;
     transition: 0.4s cubic-bezier(0, 0, 0.3642, 1) !important;
-    border: 3px solid transparent;
-    -webkit-transform-origin: center bottom;
-    transform-origin: center bottom;
+    border: none;
+    position: absolute;
+    top: 0;
+    left: 0;
 }
 .mil-revi-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active {
     display: -webkit-box;
@@ -3719,16 +3724,20 @@ reviews
     -webkit-box-pack: center;
     -ms-flex-pack: center;
     justify-content: center;
-    -webkit-box-align: end;
-    -ms-flex-align: end;
-    align-items: flex-end;
-    padding: 0 2rem;
-    width: 11rem;
-    height: 11rem;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    padding: 0;
+    width: 12rem;
+    height: 12rem;
+    border-radius: 50% !important;
+    overflow: hidden !important;
 }
 .mil-revi-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active .mil-custom-dot {
-    -webkit-transform: scale(2);
-    transform: scale(2);
+    width: 100%;
+    height: 100%;
+    -webkit-transform: none;
+    transform: none;
 }
 
 .mil-slider-nav {
@@ -4936,11 +4945,20 @@ calculator
     box-shadow: 0 1rem 3rem rgba(50, 56, 66, 0.1);
     top: 10rem !important;
 }
+
+.dropdown-date {
+    padding: 0 0 1rem 0!important;
+    margin-top: -2.5rem!important;
+}
+
 .mil-calculator .mil-time-select .mil-select-dropdown {
     top: 7.5rem !important;
 }
 .mil-calculator .mil-small-select .mil-select-dropdown li {
     border-radius: 0;
+}
+.mil-calculator .mil-small-select .mil-select-dropdown li:has(.mil-date-picker-header) {
+    pointer-events: auto;
 }
 .mil-calculator .mil-small-select .mil-select-dropdown li:has(.mil-date-picker-weekdays),
 .mil-calculator .mil-small-select .mil-select-dropdown li:has(.mil-date-picker-grid) {
@@ -4967,11 +4985,9 @@ calculator
     padding: 1.5rem;
     border-top-left-radius: 1rem;
     border-top-right-radius: 1rem;
-    pointer-events: none;
     margin-bottom: 2rem;
-}
-.mil-date-picker-header * {
-    pointer-events: auto;
+    width: 100%;
+    cursor: default;
 }
 .mil-date-picker-nav {
     display: -webkit-box;
@@ -4983,16 +4999,27 @@ calculator
     -webkit-box-align: center;
     -ms-flex-align: center;
     align-items: center;
-    margin-bottom: 1rem;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    pointer-events: auto;
+    position: relative;
+    z-index: 1;
+    cursor: default;
+    line-height: 1;
 }
 .mil-date-picker-nav button {
-    background-color: rgba(255, 255, 255, 0.25);
+    background-color: transparent;
     color: #fff;
     border: none;
-    width: 3.5rem;
-    height: 3.5rem;
-    border-radius: 1rem;
+    width: auto;
+    height: auto;
+    min-width: 2.4rem;
+    padding: 0.5rem;
+    border-radius: 0;
     cursor: pointer;
+    line-height: 1;
     -webkit-transition: all 0.2s cubic-bezier(0, 0, 0.3642, 1);
     transition: all 0.2s cubic-bezier(0, 0, 0.3642, 1);
     display: -webkit-box;
@@ -5006,23 +5033,53 @@ calculator
     justify-content: center;
     font-size: 1.4rem;
     position: relative;
-    z-index: 10;
+    z-index: 100;
+    pointer-events: auto !important;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+    -webkit-align-self: center;
+    -ms-flex-item-align: center;
+    align-self: center;
 }
 .mil-date-picker-nav button:hover:not(:disabled) {
-    background-color: rgba(255, 255, 255, 0.35);
+    background-color: transparent;
+    opacity: 0.8;
+}
+.mil-date-picker-nav button:hover:not(:disabled) i {
     -webkit-transform: scale(1.1);
     transform: scale(1.1);
-    -webkit-box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.3);
-    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.3);
 }
 .mil-date-picker-nav button:disabled {
     opacity: 0.3;
     cursor: not-allowed;
 }
+.mil-date-picker-nav button i {
+    pointer-events: none;
+    font-size: 1.4rem;
+    line-height: 1;
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    -webkit-transition: transform 0.2s cubic-bezier(0, 0, 0.3642, 1);
+    transition: transform 0.2s cubic-bezier(0, 0, 0.3642, 1);
+}
 .mil-date-picker-nav span {
     color: #fff;
     font-weight: 700;
     font-size: 1.8rem;
+    cursor: default;
+    line-height: 1;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-align-self: center;
+    -ms-flex-item-align: center;
+    align-self: center;
 }
 .mil-date-picker-weekdays {
     display: grid;
@@ -5052,7 +5109,7 @@ calculator
     padding: 0;
     border-radius: 0.5rem;
     background-color: #f3f4f6;
-    color: #5A8CF5;
+    color: #000000;
     font-weight: 600;
     font-size: 1.4rem;
     border: 0.15rem solid transparent;
@@ -5070,9 +5127,10 @@ calculator
     transition: all 0.2s cubic-bezier(0, 0, 0.3642, 1);
     aspect-ratio: 1;
 }
-.mil-date-picker-day:hover:not(:disabled):not(.mil-today) {
+.mil-date-picker-day:hover:not(:disabled):not(.mil-today):not(.mil-selected) {
     background-color: rgba(90, 140, 245, 0.15);
     border-color: rgba(90, 140, 245, 0.2);
+    color: #000000;
 }
 .mil-date-picker-day:disabled {
     background-color: #f3f4f6;
@@ -5082,12 +5140,13 @@ calculator
 }
 .mil-date-picker-day.mil-out-of-month:not(:disabled) {
     background-color: transparent;
-    color: #d1d5db;
+    color: #e5e7eb;
     border-color: transparent;
+    opacity: 0.4;
 }
 .mil-date-picker-day.mil-today:not(:disabled) {
     background-color: #EDCE29;
-    color: #323842;
+    color: #000000;
     border-color: #EDCE29;
     font-weight: 700;
 }

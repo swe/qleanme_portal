@@ -2,11 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 
 export default function Header() {
     const [isMenuActive, setIsMenuActive] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
+    const pathname = usePathname();
+
+    // Определяем, на странице ли /regular
+    const isRegularPage = pathname === '/regular';
 
     useEffect(() => {
         // Эффект скролла - изменение стилей при прокрутке
@@ -31,7 +36,7 @@ export default function Header() {
     };
 
     return (
-        <header className={`mil-top-panel ${isScrolled ? 'mil-scroll' : ''}`}>
+        <header className={`mil-top-panel ${isScrolled ? 'mil-scroll' : ''} ${isRegularPage ? 'mil-dark-text' : ''}`}>
             <div className="container">
                 <div className="mil-tp-content">
                     <div className="mil-left">
@@ -47,10 +52,10 @@ export default function Header() {
                     
                     <nav className={`mil-main-menu ${isMenuActive ? 'mil-active' : ''}`}>
                         <ul id="swupMenu" className="mil-menu-transition mil-aic mil-m-4">
-                            <li className="mil-current">
+                            <li className={pathname === '/' ? 'mil-current' : ''}>
                                 <Link href="/" onClick={closeMenu}>Home</Link>
                             </li>
-                            <li className="mil-has-children">
+                            <li className={`mil-has-children ${isRegularPage ? 'mil-current' : ''}`}>
                                 <Link href="/services" onClick={closeMenu}>Services</Link>
                                 <ul>
                                     <li>

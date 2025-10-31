@@ -180,3 +180,211 @@
   10% { transform: rotate(-20deg); }
 }
 
+/* PriceCalculator styles - moved from inline styles */
+.mil-cleaning-type-label {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+}
+
+.mil-time-picker-grid {
+  width: 120%;
+}
+
+.mil-time-picker-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 1rem 1.5rem;
+  justify-content: center;
+}
+
+.mil-property-type-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+
+.mil-service-address-container {
+  width: 100%;
+}
+
+.mil-service-address-input {
+  height: 4.8rem;
+  padding: 0 1.2rem;
+  flex: 1;
+}
+
+.mil-area-slider-container {
+  width: 100%;
+}
+
+.mil-custom-range-slider-wrapper {
+  width: 70%;
+}
+
+.mil-bed-icon,
+.mil-toilet-icon,
+.mil-couch-icon {
+  margin-right: 0.8rem;
+}
+
+.mil-room-count-spacing {
+  margin: 0 1rem;
+}
+
+.mil-info-icon {
+  padding: 0.5rem;
+}
+
+/* Hero styles - moved from inline styles */
+.mil-city-text {
+  color: #F6D62D !important;
+  display: inline-block !important;
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out !important;
+  will-change: opacity, transform;
+}
+
+.mil-city-text.mil-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.mil-city-text.mil-hidden {
+  opacity: 0 !important;
+  transform: translateY(10px) !important;
+}
+
+.mil-hero-reviews-card {
+  cursor: pointer;
+}
+
+/* ClientVoices styles - moved from inline styles */
+.mil-bg-position-top {
+  top: -10rem;
+}
+
+.mil-quote-transform {
+  transform: translateX(-1rem);
+}
+
+/* AdditionalServices styles - moved from inline styles */
+.mil-bg-top-offset {
+  top: -10rem;
+}
+
+/* Footer styles - moved from inline styles */
+.mil-subscribe-placeholder {
+  height: 40px;
+}
+
+.mil-subscribe-button-placeholder {
+  width: 40px;
+  height: 40px;
+}
+
+/* Layout styles - moved from inline styles */
+.mil-body-isolation {
+  isolation: isolate;
+}
+
+/* ClientVoices pagination dot styles */
+.mil-revi-pagination {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.mil-revi-pagination .swiper-pagination-bullet {
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+}
+
+.mil-revi-pagination .swiper-pagination-bullet .mil-custom-dot {
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  overflow: hidden !important;
+  display: block !important;
+  border-radius: 50% !important;
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+}
+
+/* Make mil-up elements always visible (no scroll animation) */
+.mil-up {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Dark text for header on regular page */
+.mil-top-panel.mil-dark-text .mil-main-menu ul li a {
+  color: #323842 !important;
+}
+
+.mil-top-panel.mil-dark-text.mil-scroll .mil-main-menu ul li a {
+  color: #323842 !important;
+}
+
+.mil-top-panel.mil-dark-text .mil-tp-phone a {
+  color: #323842 !important;
+}
+
+.mil-top-panel.mil-dark-text.mil-scroll .mil-tp-phone a {
+  color: #323842 !important;
+}
+
+/* Dropdown menu - always white text on desktop */
+.mil-main-menu ul li ul li a {
+  color: #fff !important;
+}
+
+.mil-top-panel.mil-dark-text .mil-main-menu ul li ul li a {
+  color: #fff !important;
+}
+
+.mil-top-panel.mil-dark-text.mil-scroll .mil-main-menu ul li ul li a {
+  color: #fff !important;
+}
+
+/* Mobile menu - always black text */
+@media (max-width: 992px) {
+  .mil-main-menu ul li a {
+    color: #323842 !important;
+  }
+  
+  .mil-main-menu ul li ul li a {
+    color: #323842 !important;
+  }
+  
+  .mil-tp-invert .mil-top-panel .mil-main-menu ul li a {
+    color: #323842 !important;
+  }
+  
+  .mil-tp-invert .mil-top-panel .mil-main-menu ul li ul li a {
+    color: #323842 !important;
+  }
+}
+
+.mil-revi-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  border-radius: 50% !important;
+  overflow: hidden !important;
+}
+
+.mil-revi-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active .mil-custom-dot {
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  overflow: hidden !important;
+  border-radius: 50% !important;
+}
+
+

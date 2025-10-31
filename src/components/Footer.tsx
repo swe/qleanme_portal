@@ -46,8 +46,8 @@ export default function Footer() {
                                     ) : (
                                         // На сервере рендерим заглушку
                                         <div className="mil-subscribe">
-                                            <div className="mil-bg-m-1 mil-br-xl" style={{height: "40px"}}></div>
-                                            <div className="mil-bg-a-1" style={{width: "40px", height: "40px"}}></div>
+                                            <div className="mil-bg-m-1 mil-br-xl mil-subscribe-placeholder"></div>
+                                            <div className="mil-bg-a-1 mil-subscribe-button-placeholder"></div>
                                         </div>
                                     )}
                                 </div>

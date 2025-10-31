@@ -15,7 +15,7 @@ export default function FAQ() {
                 <div className="mil-section-title mil-mb-f">
                     <h2 className="mil-fs-36">FAQ</h2>
                     <div className="mil-dots"></div>
-                    <b className="mil-fs-24">08</b>
+                    <b className="mil-fs-24">07</b>
                 </div>
                 <div className="row mil-mb-60">
                     <div className="col-lg-6">

@@ -1,13 +1,12 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useEffect, useState, useCallback } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Pagination, Navigation, Parallax, EffectFade, Autoplay } from 'swiper/modules';
+import { Navigation, Parallax, Autoplay, Pagination } from 'swiper/modules';
 import type { Swiper as SwiperType } from 'swiper';
 import 'swiper/css';
-import 'swiper/css/pagination';
 import 'swiper/css/navigation';
-import 'swiper/css/effect-fade';
+import 'swiper/css/pagination';
 
 const reviews = [
     {
@@ -56,34 +55,67 @@ const reviews = [
 
 export default function ClientVoices() {
     const swiperRef = useRef<SwiperType | null>(null);
+    const paginationRef = useRef<HTMLDivElement>(null);
+    const [activeIndex, setActiveIndex] = useState(0);
+
+    const applyPhotosToPagination = useCallback(() => {
+        const pagination = paginationRef.current;
+        if (!pagination) return;
+        
+        const bullets = pagination.querySelectorAll('.swiper-pagination-bullet');
+        bullets.forEach((bullet, index) => {
+            const realIndex = index % reviews.length;
+            const review = reviews[realIndex];
+            if (review) {
+                // Применяем border-radius к контейнеру bullet
+                (bullet as HTMLElement).style.borderRadius = '50%';
+                (bullet as HTMLElement).style.overflow = 'hidden';
+                
+                const dot = bullet.querySelector('.mil-custom-dot') as HTMLElement;
+                if (dot) {
+                    dot.style.backgroundImage = `url('${review.photo}')`;
+                    dot.style.backgroundSize = 'cover';
+                    dot.style.backgroundPosition = 'center center';
+                    dot.style.backgroundRepeat = 'no-repeat';
+                    dot.style.backgroundColor = 'transparent';
+                    dot.style.borderRadius = '50%';
+                    dot.style.width = '100%';
+                    dot.style.height = '100%';
+                    dot.style.position = 'absolute';
+                    dot.style.top = '0';
+                    dot.style.left = '0';
+                }
+            }
+        });
+    }, []);
+
+    useEffect(() => {
+        // Применяем фотографии после монтирования и при изменении активного слайда
+        const timer = setTimeout(() => {
+            applyPhotosToPagination();
+        }, 200);
+        return () => clearTimeout(timer);
+    }, [activeIndex, applyPhotosToPagination]);
 
     return (
         <section className="mil-p-0-f mil-relative" id="reviews">
-            <img src="/img/bg.png" alt="background" className="mil-bg" style={{ top: '-10rem' }} />
+            <img src="/img/bg.png" alt="background" className="mil-bg mil-bg-position-top" />
             
             <div className="container">
                 <div className="mil-section-title mil-mb-f">
                     <h2 className="mil-fs-36">Clients Voices</h2>
                     <div className="mil-dots"></div>
-                    <b className="mil-fs-24">05</b>
+                    <b className="mil-fs-24">06</b>
                 </div>
-
-                {/* Custom pagination */}
-                <div className="mil-revi-pagination mil-mb-60"></div>
 
                 <div className="row mil-jcc">
                     <div className="col-lg-8 mil-relative">
                         {/* Swiper container */}
                         <Swiper
-                            onSwiper={(swiper) => {
-                                swiperRef.current = swiper;
-                            }}
-                            modules={[Pagination, Navigation, Parallax, EffectFade, Autoplay]}
-                            effect="fade"
+                            modules={[Navigation, Parallax, Autoplay, Pagination]}
                             speed={800}
                             parallax={true}
                             slidesPerView={1}
-                            slidesPerGroup={1}
                             spaceBetween={0}
                             loop={true}
                             autoplay={{
@@ -91,17 +123,28 @@ export default function ClientVoices() {
                                 disableOnInteraction: false,
                                 pauseOnMouseEnter: true,
                             }}
-                            className="mil-reviews-slider mil-mb-60"
                             pagination={{
-                                clickable: true,
                                 el: '.mil-revi-pagination',
+                                clickable: true,
                                 bulletClass: 'swiper-pagination-bullet',
                                 bulletActiveClass: 'swiper-pagination-bullet-active',
-                                renderBullet: function (index: number, className: string) {
-                                    const photos = reviews.map(review => review.photo);
-                                    return '<span class="' + className + '"><div class="mil-custom-dot" style="background-image: url(' + photos[index] + '); background-size: fill; background-position: center;"></div></span>';
+                                renderBullet: function (index, className) {
+                                    return `<span class="${className}">
+                                        <span class="mil-custom-dot"></span>
+                                    </span>`;
                                 },
                             }}
+                            onSwiper={(swiper) => {
+                                swiperRef.current = swiper;
+                                setActiveIndex(swiper.realIndex);
+                                setTimeout(() => {
+                                    applyPhotosToPagination();
+                                }, 150);
+                            }}
+                            onSlideChange={(swiper) => {
+                                setActiveIndex(swiper.realIndex);
+                            }}
+                            className="mil-reviews-slider mil-mb-60"
                         >
                             {reviews.map((review) => (
                                 <SwiperSlide key={review.id}>
@@ -113,8 +156,7 @@ export default function ClientVoices() {
                                     >
                                         <h5 className="mil-fs-28 mil-m-1 mil-mb-30">{review.name}</h5>
                                         <div 
-                                            className="mil-fs-72 mil-a-2 mil-lh-100 mil-mb-20" 
-                                            style={{ transform: 'translateX(-1rem)' }}
+                                            className="mil-fs-72 mil-a-2 mil-lh-100 mil-mb-20 mil-quote-transform"
                                         >
                                             <i>&quot;</i>
                                         </div>
@@ -125,6 +167,9 @@ export default function ClientVoices() {
                                 </SwiperSlide>
                             ))}
                         </Swiper>
+
+                        {/* Custom pagination with photos */}
+                        <div ref={paginationRef} className="mil-revi-pagination mil-mb-60"></div>
 
                         {/* Rating */}
                         <div className="mil-aic mil-jcc">

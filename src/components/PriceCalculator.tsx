@@ -135,7 +135,7 @@ export default function PriceCalculator() {
                 <div className="mil-section-title mil-mb-f">
                     <h2 className="mil-fs-36">Price Calculator</h2>
                     <div className="mil-dots"></div>
-                    <b className="mil-fs-24">06</b>
+                    <b className="mil-fs-24">03</b>
                 </div>
 
                 <div className="mil-calculator">
@@ -145,7 +145,11 @@ export default function PriceCalculator() {
                                 <div className={`mil-input-frame mil-custom-select ${isSelectOpen ? 'mil-active' : ''}`}>
                                     <div
                                         className="mil-select-button mil-br-md mil-bg-m-4"
-                                        onClick={() => setIsSelectOpen(v => !v)}
+                                        onClick={() => {
+                                            setIsSelectOpen(v => !v);
+                                            setIsDateOpen(false);
+                                            setIsTimeOpen(false);
+                                        }}
                                         role="button"
                                         aria-haspopup="listbox"
                                         aria-expanded={isSelectOpen}
@@ -155,7 +159,7 @@ export default function PriceCalculator() {
                                     <ul className="mil-select-dropdown mil-cleaning-type mil-br-md" role="listbox">
                                         {CLEANINGS.map(opt => (
                                             <li key={opt.id}>
-                                                <label className="mil-fs-16" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', cursor: 'pointer' }}>
+                                                <label className="mil-fs-16 mil-cleaning-type-label">
                                                     <input
                                                         type="radio"
                                                         name="cleaning"
@@ -170,21 +174,25 @@ export default function PriceCalculator() {
                                     <i className="fa-solid fa-chevron-down mil-a-2"></i>
                                 </div>
                             </div>
-                            <div className="col-12 col-md-6 mil-sm-mb-15">
-        <div className="row mil-bg-m-4 mil-br-md mil-aic" style={{ minHeight: '9rem', justifyContent: 'center' }}>
-            <div className="col-4">
+                            <div className="col-12 col-md-3 mil-sm-mb-15">
                 {/* Date dropdown */}
-                <div className={`mil-input-frame mil-custom-select mil-small-select ${isDateOpen ? 'mil-active' : ''}`} style={{ width: '100%' }}>
-                    <div className="mil-select-button mil-br-md mil-bg-m-4" onClick={()=>{setIsDateOpen(v=>!v); setIsTimeOpen(false);}}>
+                <div className={`mil-input-frame mil-custom-select mil-small-select ${isDateOpen ? 'mil-active' : ''}`}>
+                    <div className="mil-select-button mil-br-md mil-bg-m-4" onClick={()=>{
+                        setIsDateOpen(v=>!v);
+                        setIsTimeOpen(false);
+                        setIsSelectOpen(false);
+                    }}>
                         <span className="mil-selected-value mil-fs-18 mil-fw-600 mil-m-1">{serviceDate ? serviceDate : 'Select date'}</span>
                     </div>
-                    <ul className="mil-select-dropdown mil-br-md" style={{ padding: '0 0 1rem 0', width: '150%' }}>
+                    <ul className="mil-select-dropdown dropdown-date mil-br-md">
                         <li>
                             <div className="mil-date-picker-header">
                                 <div className="mil-date-picker-nav">
                                     <button 
                                         type="button" 
-                                        onClick={()=>{
+                                        onClick={(e)=>{
+                                            e.preventDefault();
+                                            e.stopPropagation();
                                             const prev = new Date(viewMonth); 
                                             prev.setMonth(viewMonth.getMonth()-1); 
                                             prev.setDate(1);
@@ -196,7 +204,9 @@ export default function PriceCalculator() {
                                     <span>{viewMonth.toLocaleString(undefined,{ month:'long', year:'numeric'})}</span>
                                     <button 
                                         type="button" 
-                                        onClick={()=>{
+                                        onClick={(e)=>{
+                                            e.preventDefault();
+                                            e.stopPropagation();
                                             const next = new Date(viewMonth); 
                                             next.setMonth(viewMonth.getMonth()+1); 
                                             next.setDate(1);
@@ -242,16 +252,20 @@ export default function PriceCalculator() {
                     <i className="fa-solid fa-chevron-down mil-a-2"></i>
                 </div>
             </div>
-            <div className="col-4">
+            <div className="col-12 col-md-3 mil-sm-mb-15">
                 {/* Time dropdown */}
-                <div className={`mil-input-frame mil-custom-select mil-small-select mil-time-select ${isTimeOpen ? 'mil-active' : ''}`} style={{ width:'100%' }}>
-                    <div className="mil-select-button mil-br-md mil-bg-m-4" onClick={()=>{setIsTimeOpen(v=>!v); setIsDateOpen(false);}}>
+                <div className={`mil-input-frame mil-custom-select mil-small-select mil-time-select ${isTimeOpen ? 'mil-active' : ''}`}>
+                    <div className="mil-select-button mil-br-md mil-bg-m-4" onClick={()=>{
+                        setIsTimeOpen(v=>!v);
+                        setIsDateOpen(false);
+                        setIsSelectOpen(false);
+                    }}>
                         <span className="mil-selected-value mil-fs-18 mil-fw-600 mil-m-1">{serviceTime ? serviceTime : 'Select time'}</span>
                     </div>
-                    <ul className="mil-select-dropdown mil-br-md mil-time-picker-grid" style={{ width: '120%' }}>
+                    <ul className="mil-select-dropdown mil-br-md mil-time-picker-grid">
                         {timeSlots.map(t => (
                             <li key={t}>
-                                <label className="mil-fs-16" style={{ display:'flex', alignItems:'center', cursor:'pointer', padding: '1rem 1.5rem', justifyContent:'center' }}>
+                                <label className="mil-fs-16 mil-time-picker-label">
                                     <input type="radio" name="time-slot" checked={serviceTime===t} onChange={()=>{ setServiceTime(t); setIsTimeOpen(false); }} />
                                     <span>{t}</span>
                                 </label>
@@ -261,13 +275,11 @@ export default function PriceCalculator() {
                     <i className="fa-solid fa-chevron-down mil-a-2"></i>
                 </div>
             </div>
-        </div>
-</div>
                             <div className="col-12 col-md-3">
-                                <div className="mil-calc-panel mil-br-md mil-jce mil-md-jcs">
-                                    <div className="mil-br-md" style={{ width: '100%' }}>
+                                <div className="mil-calc-panel mil-br-md mil-jcc mil-md-jcs">
+                                    <div className="mil-br-md">
                                         <div className="row mil-aic">
-                                            <div className="col-12 mil-aic mil-mb-30" style={{ display: 'flex', justifyContent: 'flex-end', flexWrap: 'nowrap' }}>
+                                            <div className="col-12 mil-aic mil-mb-30 mil-property-type-container">
                                                 <label className="mil-custom-radio mil-mr-30 mil-fs-18">
                                                     <input
                                                         type="radio"
@@ -300,23 +312,22 @@ export default function PriceCalculator() {
                         <div className="row mil-aic mil-h-100">
                             <div className="col-12 col-md-9">
                                 <div className="mil-calc-panel mil-br-md mil-mb-15">
-                                    <div className="mil-aic mil-mb-30" style={{ width: '100%' }}>
+                                    <div className="mil-aic mil-mb-30 mil-service-address-container">
                                         <label htmlFor="service-address" className="mil-m-1 mil-fw-600 mil-mr-30 mil-fs-18">Service address:</label>
                                         <input
                                             id="service-address"
                                             type="text"
-                                            className="mil-input-frame mil-br-md"
+                                            className="mil-input-frame mil-br-md mil-service-address-input"
                                             placeholder="Street, City, ZIP"
                                             value={serviceAddress}
                                             onChange={(e) => setServiceAddress(e.target.value)}
-                                            style={{ height: '4.8rem', padding: '0 1.2rem', flex: 1 }}
                                         />
                                     </div>
                                 </div>
                                 <div className="mil-calc-panel mil-br-md mil-mb-15">
-                                    <div className="mil-area-slider mil-aic mil-mb-30" style={{ width: '100%' }}>
+                                    <div className="mil-area-slider mil-aic mil-mb-30 mil-area-slider-container">
                                         <label htmlFor="area" className="mil-m-1 mil-fw-600 mil-mr-30 mil-fs-18">Area (approx.):</label>
-                                        <div className="mil-custom-range-slider" style={{ width: '70%' }}>
+                                        <div className="mil-custom-range-slider mil-custom-range-slider-wrapper">
                                             <input
                                                 type="range"
                                                 id="area"
@@ -338,7 +349,7 @@ export default function PriceCalculator() {
                                             <div className="col-12 mil-mb-15">
                                                 <div className="mil-aic mil-jcb">
                                                     <div className="mil-aic">
-                                                        <i className="fa-solid fa-bed mil-a-2" style={{ marginRight: '0.8rem' }}></i>
+                                                        <i className="fa-solid fa-bed mil-a-2 mil-bed-icon"></i>
                                                         <span className="mil-m-1 mil-fw-600 mil-fs-18">Bedrooms:</span>
                                                     </div>
                                                     <div className="mil-bedrooms mil-aic">
@@ -351,7 +362,7 @@ export default function PriceCalculator() {
                                             <div className="col-12 mil-mb-15">
                                                 <div className="mil-aic mil-jcb">
                                                     <div className="mil-aic">
-                                                        <i className="fa-solid fa-toilet mil-a-2" style={{ marginRight: '0.8rem' }}></i>
+                                                        <i className="fa-solid fa-toilet mil-a-2 mil-toilet-icon"></i>
                                                         <span className="mil-m-1 mil-fw-600 mil-fs-18">Bathrooms:</span>
                                                     </div>
                                                     <div className="mil-bathrooms mil-aic">
@@ -364,7 +375,7 @@ export default function PriceCalculator() {
                                             <div className="col-12 mil-mb-15">
                                                 <div className="mil-aic mil-jcb">
                                                     <div className="mil-aic">
-                                                        <i className="fa-solid fa-couch mil-a-2" style={{ marginRight: '0.8rem' }}></i>
+                                                        <i className="fa-solid fa-couch mil-a-2 mil-couch-icon"></i>
                                                         <span className="mil-m-1 mil-fw-600 mil-fs-18">Other rooms:</span>
                                                         <span
                                                             className="mil-sup-info"
@@ -377,7 +388,7 @@ export default function PriceCalculator() {
                                                     </div>
                                                     <div className="mil-aic">
                                                         <button type="button" className="mil-room-btn" onClick={() => setOtherRooms(v => Math.max(0, v - 1))}>−</button>
-                                                        <span className="mil-room-count" style={{ margin: '0 1rem' }}>{otherRooms}</span>
+                                                        <span className="mil-room-count mil-room-count-spacing">{otherRooms}</span>
                                                         <button type="button" className="mil-room-btn" onClick={() => setOtherRooms(v => Math.min(10, v + 1))}>+</button>
                                                     </div>
                                                 </div>
@@ -426,7 +437,7 @@ export default function PriceCalculator() {
                             <div className="row mil-jcb mil-aic">
                                 <div className="col-12 col-md-6 mil-mb-30">
                                     <div className="mil-jcs mil-ais">
-                                        <i className="fa-solid fa-info-circle mil-bg-a-1 mil-br-f mil-m-1 mil-mr-15" style={{ padding: '.5rem' }}></i>
+                                        <i className="fa-solid fa-info-circle mil-bg-a-1 mil-br-f mil-m-1 mil-mr-15 mil-info-icon"></i>
                                         <p>
                                             If you didn’t find what you need, use the{' '}
                                             <a href="#contact" className="mil-text-link mil-a-2">contact form</a>

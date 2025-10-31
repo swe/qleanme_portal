@@ -1,22 +1,49 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
+
+const REVIEW_PHOTOS = [
+    '/img/reviews/anna.png',
+    '/img/reviews/david.png',
+    '/img/reviews/james.png',
+    '/img/reviews/lisa.png',
+    '/img/reviews/maria.png',
+    '/img/reviews/robert.png',
+    '/img/reviews/sarah.png',
+];
 
 export default function Hero() {
     const cities = ['Coquitlam', 'Burnaby', 'Vancouver', 'Surrey', 'Richmond', 'Port Moody'];
     const [currentCityIndex, setCurrentCityIndex] = useState(0);
     const [isVisible, setIsVisible] = useState(true);
+    const [randomPhotos, setRandomPhotos] = useState<string[]>([]);
+
+    // Выбираем 4 случайные фотографии из доступных только на клиенте
+    useEffect(() => {
+        const shuffled = [...REVIEW_PHOTOS].sort(() => Math.random() - 0.5);
+        setRandomPhotos(shuffled.slice(0, 4));
+    }, []);
 
     useEffect(() => {
         const cycle = () => {
-            // Скрываем текущий город
-            setIsVisible(false);
-            
-            // Через 300мс меняем город и показываем новый
-            setTimeout(() => {
-                setCurrentCityIndex((prevIndex) => (prevIndex + 1) % cities.length);
-                setIsVisible(true);
-            }, 300);
+            // Используем requestAnimationFrame для гарантии применения стилей перед анимацией
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    // Скрываем текущий город с затуханием
+                    setIsVisible(false);
+                    
+                    // Через 400мс (время затухания) меняем город и показываем новый
+                    setTimeout(() => {
+                        setCurrentCityIndex((prevIndex) => (prevIndex + 1) % cities.length);
+                        // Используем requestAnimationFrame для плавного появления
+                        requestAnimationFrame(() => {
+                            requestAnimationFrame(() => {
+                                setIsVisible(true);
+                            });
+                        });
+                    }, 400);
+                });
+            });
         };
 
         const interval = setInterval(cycle, 2500); // Полный цикл каждые 2.5 секунды
@@ -56,12 +83,8 @@ export default function Hero() {
                             <div className="mil-word-frame mil-mb-40">
                                 <h1 className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">
                                     Home Cleaning in <span 
-                                        style={{ 
-                                            color: '#F6D62D',
-                                            opacity: isVisible ? 1 : 0,
-                                            transform: isVisible ? 'translateY(0)' : 'translateY(10px)',
-                                            transition: 'all 0.3s ease-in-out'
-                                        }}
+                                        key={currentCityIndex}
+                                        className={`mil-city-text ${isVisible ? 'mil-visible' : 'mil-hidden'}`}
                                     >
                                         {cities[currentCityIndex]}
                                     </span>
@@ -85,10 +108,11 @@ export default function Hero() {
                                 <div className="mil-hero-users-card mil-bg-a-2 mil-br-md">
                                     <div className="mil-aic mil-mb-30">
                                         <ul className="mil-users-inline">
-                                            <li><img src="https://www.thispersondoesnotexist.com/" alt="User"/></li>
-                                            <li><img src="https://www.thispersondoesnotexist.com/" alt="User"/></li>
-                                            <li><img src="https://www.thispersondoesnotexist.com/" alt="User"/></li>
-                                            <li><img src="https://www.thispersondoesnotexist.com/" alt="User"/></li>
+                                            {randomPhotos.map((photo, index) => (
+                                                <li key={index}>
+                                                    <img src={photo} alt="Customer" />
+                                                </li>
+                                            ))}
                                         </ul>
                                         <span className="mil-fs-32 mil-fw-700 mil-m-4 mil-ml-30">117+</span>
                                     </div>
@@ -112,7 +136,6 @@ export default function Hero() {
                                             });
                                         }
                                     }}
-                                    style={{ cursor: 'pointer' }}
                                 >
                                     <h3 className="mil-fs-32 mil-mb-30 mil-m-4">Clean spaces, <br/>happy faces</h3>
                                     <a 
