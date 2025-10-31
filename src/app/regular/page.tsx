@@ -56,7 +56,7 @@ export default function RegularPage() {
                     </div>
                     <div className="mil-mb-60 mil-up">
                         <p className="mil-fs-24 mil-lh-160 mil-mb-30">
-                            We understand that choosing a cleaning service is an important decision for your home and family. That's why we've built our reputation on three core principles that set us apart in the industry.
+                            We understand that choosing a cleaning service is an important decision for your home and family. That&apos;s why we&apos;ve built our reputation on three core principles that set us apart in the industry.
                         </p>
                         <p className="mil-fs-20 mil-lh-160 mil-mb-20">
                             Our experienced and professional team undergoes rigorous training to ensure every corner of your home receives the attention it deserves. We bring years of combined expertise to every cleaning session, understanding that each home is unique and requires a personalized approach.

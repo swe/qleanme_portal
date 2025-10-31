@@ -26,12 +26,11 @@ export default function BeforeAfterSlider({
 
         if (!subject || !scraper || !after) return;
 
-        let distance = 0;
         let px = 0;
         let isDragging = false;
 
         const recalculateDistance = () => {
-            distance = (window.innerWidth - subject.clientWidth) / 2;
+            // Distance recalculation can be added here if needed in the future
         };
 
         const dragScraper = (event: MouseEvent | TouchEvent) => {

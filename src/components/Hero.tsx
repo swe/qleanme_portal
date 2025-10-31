@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 
 const REVIEW_PHOTOS = [
     '/img/reviews/anna.png',
