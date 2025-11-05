@@ -168,7 +168,7 @@ export default function Hero() {
                                             <div className="mil-dscnt-star mil-invert">
                                                 <img src="img/star.svg" alt="star"/>
                                                 <div className="mil-fs-40 mil-lh-100 mil-m-3 mil-fw-700"><span
-                                                    className="mil-counter" data-number="50">50</span>%
+                                                    className="mil-counter" data-number="20">20</span>%
                                                 </div>
                                             </div>
                                             <div>

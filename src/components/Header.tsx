@@ -10,8 +10,13 @@ export default function Header() {
     const [isScrolled, setIsScrolled] = useState(false);
     const pathname = usePathname();
 
-    // Определяем, на странице ли /regular
+    // Определяем, на главной странице ли
+    const isHomePage = pathname === '/';
+
+    // Определяем, на странице ли /regular, /deep или /moving
     const isRegularPage = pathname === '/regular';
+    const isDeepPage = pathname === '/deep';
+    const isMovingPage = pathname === '/moving';
 
     useEffect(() => {
         // Эффект скролла - изменение стилей при прокрутке
@@ -36,7 +41,7 @@ export default function Header() {
     };
 
     return (
-        <header className={`mil-top-panel ${isScrolled ? 'mil-scroll' : ''} ${isRegularPage ? 'mil-dark-text' : ''}`}>
+        <header className={`mil-top-panel ${isScrolled ? 'mil-scroll' : ''} ${isRegularPage || isDeepPage || isMovingPage ? 'mil-dark-text' : ''} ${isHomePage ? 'mil-home-page' : ''}`}>
             <div className="container">
                 <div className="mil-tp-content">
                     <div className="mil-left">
@@ -55,20 +60,20 @@ export default function Header() {
                             <li className={pathname === '/' ? 'mil-current' : ''}>
                                 <Link href="/" onClick={closeMenu}>Home</Link>
                             </li>
-                            <li className={`mil-has-children ${isRegularPage ? 'mil-current' : ''}`}>
+                            <li className={`mil-has-children ${isRegularPage || isDeepPage || isMovingPage ? 'mil-current' : ''}`}>
                                 <Link href="/services" onClick={closeMenu}>Services</Link>
                                 <ul>
                                     <li>
-                                        <Link href="/regular" onClick={closeMenu}>Basic Services</Link>
+                                        <Link href="/regular" onClick={closeMenu}>Regular Cleaning</Link>
                                     </li>
                                     <li>
-                                        <Link href="/moving" onClick={closeMenu}>Additional Services</Link>
+                                        <Link href="/deep" onClick={closeMenu}>Deep Cleaning</Link>
                                     </li>
                                     <li>
-                                        <Link href="/deep" onClick={closeMenu}>Price Calculator</Link>
+                                        <Link href="/moving" onClick={closeMenu}>Move In/Out Cleaning</Link>
                                     </li>
                                     <li>
-                                        <Link href="/subscription" onClick={closeMenu}>Subscription</Link>
+                                        <Link href="/" onClick={closeMenu}>Additional Services</Link>
                                     </li>
                                 </ul>
                             </li>

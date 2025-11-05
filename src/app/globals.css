@@ -258,6 +258,24 @@
   transform: translateY(10px) !important;
 }
 
+/* Star twinkle animation */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    filter: brightness(1.5);
+    transform: scale(0.8);
+  }
+}
+
+.mil-word-frame .mil-text-star {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
 .mil-hero-reviews-card {
   cursor: pointer;
 }
@@ -355,6 +373,11 @@
   color: #fff !important;
 }
 
+/* Home page - dropdown menu always white */
+.mil-top-panel.mil-home-page .mil-main-menu ul li ul li a {
+  color: #fff !important;
+}
+
 /* Mobile menu - always black text */
 @media (max-width: 992px) {
   .mil-main-menu ul li a {
@@ -372,6 +395,11 @@
   .mil-tp-invert .mil-top-panel .mil-main-menu ul li ul li a {
     color: #323842 !important;
   }
+  
+  /* Home page - dropdown menu also black on mobile/tablet */
+  .mil-top-panel.mil-home-page .mil-main-menu ul li ul li a {
+    color: #323842 !important;
+  }
 }
 
 .mil-revi-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active {
@@ -385,6 +413,27 @@
   background-repeat: no-repeat !important;
   overflow: hidden !important;
   border-radius: 50% !important;
+}
+
+/* Price Calculator - Mobile version */
+@media (max-width: 992px) {
+  .mil-calculator {
+    display: none !important;
+  }
+  
+  .mil-mobile-app-download {
+    display: block !important;
+  }
+}
+
+@media (min-width: 993px) {
+  .mil-mobile-app-download {
+    display: none !important;
+  }
+  
+  .mil-mobile-br {
+    display: none !important;
+  }
 }
 
 

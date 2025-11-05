@@ -2,8 +2,9 @@
 "use client";
 
 import { useMemo, useState } from 'react';
+import Image from 'next/image';
 
-type PropertyType = 'apartment' | 'house' | 'office' | 'industrial';
+type PropertyType = 'apartment' | 'house' | 'townhouse';
 
 type CleaningId = 'regular' | 'deep' | 'move';
 
@@ -14,9 +15,9 @@ type CleaningOption = {
 };
 
 const CLEANINGS: CleaningOption[] = [
-    { id: 'regular', label: 'Regular cleaning', data: { apartment: 90, house: 120, office: 140, industrial: 180 } },
-    { id: 'deep', label: 'Deep cleaning', data: { apartment: 120, house: 150, office: 180, industrial: 200 } },
-    { id: 'move', label: 'Move in/out cleaning', data: { apartment: 150, house: 180, office: 210, industrial: 240 } },
+    { id: 'regular', label: 'Regular cleaning', data: { apartment: 90, house: 120, townhouse: 110 } },
+    { id: 'deep', label: 'Deep cleaning', data: { apartment: 120, house: 150, townhouse: 140 } },
+    { id: 'move', label: 'Move in/out cleaning', data: { apartment: 150, house: 180, townhouse: 170 } },
 ];
 
 type Addon = {
@@ -43,6 +44,7 @@ const ADDONS: Addon[] = [
 
 export default function PriceCalculator() {
     const [isSelectOpen, setIsSelectOpen] = useState(false);
+    const [isPropertyTypeOpen, setIsPropertyTypeOpen] = useState(false);
     const [cleaning, setCleaning] = useState<CleaningId>('regular');
     const [propertyType, setPropertyType] = useState<PropertyType>('apartment');
     const [area, setArea] = useState<number>(900);
@@ -94,7 +96,7 @@ export default function PriceCalculator() {
 
     const timeSlots = useMemo(() => {
         const slots: string[] = [];
-        for (let h=7; h<=22; h++) {
+        for (let h=7; h<=21; h++) { // Changed from 22 to 21 (9PM max)
             const period = h >= 12 ? 'PM' : 'AM';
             const displayHour = h > 12 ? h - 12 : h === 0 ? 12 : h;
             slots.push(`${displayHour}:00 ${period}`);
@@ -108,20 +110,52 @@ export default function PriceCalculator() {
         [cleaning]
     );
 
+    // Hourly rates by property type
+    const hourlyRates: Record<PropertyType, number> = {
+        apartment: 30,
+        house: 36,
+        townhouse: 34,
+    };
+
+    // Calculate estimated work hours based on parameters
+    const estimatedHours = useMemo(() => {
+        // Base hours depending on cleaning type
+        const baseHoursByCleaning: Record<CleaningId, number> = {
+            regular: 2,
+            deep: 3,
+            move: 4,
+        };
+        
+        let hours = baseHoursByCleaning[cleaning];
+        
+        // Add hours based on area (sqm)
+        const areaSqm = area / 10.7639;
+        if (areaSqm > 30) {
+            hours += (areaSqm - 30) / 10; // 0.1 hour per additional sqm
+        }
+        
+        // Add hours for additional rooms
+        hours += (Math.max(1, bedrooms) - 1) * 0.5; // 0.5 hour per additional bedroom
+        hours += (Math.max(1, bathrooms) - 1) * 0.3; // 0.3 hour per additional bathroom
+        hours += Math.max(0, otherRooms) * 0.4; // 0.4 hour per other room
+        
+        return Math.max(1, hours); // Minimum 1 hour
+    }, [cleaning, area, bedrooms, bathrooms, otherRooms]);
+
     const totalPrice = useMemo(() => {
-        let basePrice = selectedCleaning.data[propertyType];
-        const areaSqm = area / 10.7639; // sqft -> sqm
-        if (areaSqm > 30) basePrice += (areaSqm - 30) * 5;
-        basePrice += (Math.max(1, bedrooms) - 1) * 20;
-        basePrice += (Math.max(1, bathrooms) - 1) * 20;
-        basePrice += Math.max(0, otherRooms) * 20;
+        // Calculate base price: hours * hourly rate
+        const hourlyRate = hourlyRates[propertyType];
+        let price = estimatedHours * hourlyRate;
+        
+        // Add additional services (already priced in dollars)
         if (cleaning !== 'move') {
             for (const addon of ADDONS) {
-                if (selectedAddons[addon.id]) basePrice += addon.price;
+                if (selectedAddons[addon.id]) price += addon.price;
             }
         }
-        return basePrice.toFixed(2);
-    }, [selectedCleaning, propertyType, area, bedrooms, bathrooms, otherRooms, selectedAddons, cleaning]);
+        
+        return price.toFixed(2);
+    }, [estimatedHours, propertyType, selectedAddons, cleaning]);
 
     const toggleAddon = (id: string) => {
         setSelectedAddons(prev => ({ ...prev, [id]: !prev[id] }));
@@ -138,6 +172,61 @@ export default function PriceCalculator() {
                     <b className="mil-fs-24">03</b>
                 </div>
 
+                {/* Mobile alternative - app download */}
+                <div className="mil-mobile-app-download">
+                    <div style={{ 
+                        textAlign: 'center', 
+                        padding: '4rem 2rem',
+                        backgroundColor: '#f3f4f6',
+                        borderRadius: '1rem',
+                        marginBottom: '2rem'
+                    }}>
+                        <p style={{ 
+                            fontSize: '18px', 
+                            lineHeight: '1.6', 
+                            color: '#323842',
+                            marginBottom: '2rem'
+                        }}>
+                            We apologize, but the price calculator is not available on mobile devices. 
+                            For your convenience, we invite you to download our mobile app to calculate prices and order services on the go.
+                        </p>
+                        <div style={{ 
+                            display: 'flex', 
+                            flexDirection: 'column', 
+                            gap: '1.5rem',
+                            alignItems: 'center',
+                            justifyContent: 'center'
+                        }}>
+                            <a 
+                                href="#" 
+                                onClick={(e) => e.preventDefault()}
+                                style={{ display: 'inline-block' }}
+                            >
+                                <Image
+                                    src="/img/GooglePlay.svg"
+                                    alt="Download on Google Play"
+                                    width={180}
+                                    height={60}
+                                    style={{ height: 'auto', maxWidth: '100%' }}
+                                />
+                            </a>
+                            <a 
+                                href="#" 
+                                onClick={(e) => e.preventDefault()}
+                                style={{ display: 'inline-block' }}
+                            >
+                                <Image
+                                    src="/img/AppStore.svg"
+                                    alt="Download on App Store"
+                                    width={180}
+                                    height={60}
+                                    style={{ height: 'auto', maxWidth: '100%' }}
+                                />
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
                 <div className="mil-calculator">
                     <form onSubmit={(e) => e.preventDefault()}>
                         <div className="row mil-aic mil-jcb mil-mb-15">
@@ -147,6 +236,7 @@ export default function PriceCalculator() {
                                         className="mil-select-button mil-br-md mil-bg-m-4"
                                         onClick={() => {
                                             setIsSelectOpen(v => !v);
+                                            setIsPropertyTypeOpen(false);
                                             setIsDateOpen(false);
                                             setIsTimeOpen(false);
                                         }}
@@ -181,6 +271,7 @@ export default function PriceCalculator() {
                         setIsDateOpen(v=>!v);
                         setIsTimeOpen(false);
                         setIsSelectOpen(false);
+                        setIsPropertyTypeOpen(false);
                     }}>
                         <span className="mil-selected-value mil-fs-18 mil-fw-600 mil-m-1">{serviceDate ? serviceDate : 'Select date'}</span>
                     </div>
@@ -254,19 +345,31 @@ export default function PriceCalculator() {
             </div>
             <div className="col-12 col-md-3 mil-sm-mb-15">
                 {/* Time dropdown */}
-                <div className={`mil-input-frame mil-custom-select mil-small-select mil-time-select ${isTimeOpen ? 'mil-active' : ''}`}>
-                    <div className="mil-select-button mil-br-md mil-bg-m-4" onClick={()=>{
-                        setIsTimeOpen(v=>!v);
-                        setIsDateOpen(false);
-                        setIsSelectOpen(false);
-                    }}>
+                <div className={`mil-input-frame mil-custom-select ${isTimeOpen ? 'mil-active' : ''}`}>
+                    <div
+                        className="mil-select-button mil-br-md mil-bg-m-4"
+                        onClick={()=>{
+                            setIsTimeOpen(v=>!v);
+                            setIsDateOpen(false);
+                            setIsSelectOpen(false);
+                            setIsPropertyTypeOpen(false);
+                        }}
+                        role="button"
+                        aria-haspopup="listbox"
+                        aria-expanded={isTimeOpen}
+                    >
                         <span className="mil-selected-value mil-fs-18 mil-fw-600 mil-m-1">{serviceTime ? serviceTime : 'Select time'}</span>
                     </div>
-                    <ul className="mil-select-dropdown mil-br-md mil-time-picker-grid">
+                    <ul className="mil-select-dropdown mil-cleaning-type mil-br-md mil-time-picker-grid" role="listbox" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem' }}>
                         {timeSlots.map(t => (
-                            <li key={t}>
-                                <label className="mil-fs-16 mil-time-picker-label">
-                                    <input type="radio" name="time-slot" checked={serviceTime===t} onChange={()=>{ setServiceTime(t); setIsTimeOpen(false); }} />
+                            <li key={t} style={{ textAlign: 'center' }}>
+                                <label className="mil-fs-16 mil-cleaning-type-label" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                                    <input
+                                        type="radio"
+                                        name="time-slot"
+                                        checked={serviceTime===t}
+                                        onChange={()=>{ setServiceTime(t); setIsTimeOpen(false); }}
+                                    />
                                     <span>{t}</span>
                                 </label>
                             </li>
@@ -275,36 +378,60 @@ export default function PriceCalculator() {
                     <i className="fa-solid fa-chevron-down mil-a-2"></i>
                 </div>
             </div>
-                            <div className="col-12 col-md-3">
-                                <div className="mil-calc-panel mil-br-md mil-jcc mil-md-jcs">
-                                    <div className="mil-br-md">
-                                        <div className="row mil-aic">
-                                            <div className="col-12 mil-aic mil-mb-30 mil-property-type-container">
-                                                <label className="mil-custom-radio mil-mr-30 mil-fs-18">
-                                                    <input
-                                                        type="radio"
-                                                        name="property"
-                                                        value="apartment"
-                                                        checked={propertyType === 'apartment'}
-                                                        onChange={() => setPropertyType('apartment')}
-                                                    />
-                                                    <span className="mil-radio-checkmark"></span>
-                                                    Apartment
-                                                </label>
-                                                <label className="mil-custom-radio mil-mr-30 mil-fs-18">
-                                                    <input
-                                                        type="radio"
-                                                        name="property"
-                                                        value="house"
-                                                        checked={propertyType === 'house'}
-                                                        onChange={() => setPropertyType('house')}
-                                                    />
-                                                    <span className="mil-radio-checkmark"></span>
-                                                    House
-                                                </label>
-                                            </div>
-                                        </div>
+                            <div className="col-12 col-md-3 mil-sm-mb-15">
+                                <div className={`mil-input-frame mil-custom-select ${isPropertyTypeOpen ? 'mil-active' : ''}`}>
+                                    <div
+                                        className="mil-select-button mil-br-md mil-bg-m-4"
+                                        onClick={() => {
+                                            setIsPropertyTypeOpen(v => !v);
+                                            setIsSelectOpen(false);
+                                            setIsDateOpen(false);
+                                            setIsTimeOpen(false);
+                                        }}
+                                        role="button"
+                                        aria-haspopup="listbox"
+                                        aria-expanded={isPropertyTypeOpen}
+                                    >
+                                        <span className="mil-selected-value mil-fs-18 mil-fw-600 mil-m-1">
+                                            {propertyType === 'apartment' ? 'Apartment' : propertyType === 'house' ? 'House' : 'Townhouse'}
+                                        </span>
                                     </div>
+                                    <ul className="mil-select-dropdown mil-cleaning-type mil-br-md" role="listbox">
+                                        <li>
+                                            <label className="mil-fs-16 mil-cleaning-type-label">
+                                                <input
+                                                    type="radio"
+                                                    name="property"
+                                                    checked={propertyType === 'apartment'}
+                                                    onChange={() => { setPropertyType('apartment'); setIsPropertyTypeOpen(false); }}
+                                                />
+                                                <span>Apartment</span>
+                                            </label>
+                                        </li>
+                                        <li>
+                                            <label className="mil-fs-16 mil-cleaning-type-label">
+                                                <input
+                                                    type="radio"
+                                                    name="property"
+                                                    checked={propertyType === 'house'}
+                                                    onChange={() => { setPropertyType('house'); setIsPropertyTypeOpen(false); }}
+                                                />
+                                                <span>House</span>
+                                            </label>
+                                        </li>
+                                        <li>
+                                            <label className="mil-fs-16 mil-cleaning-type-label">
+                                                <input
+                                                    type="radio"
+                                                    name="property"
+                                                    checked={propertyType === 'townhouse'}
+                                                    onChange={() => { setPropertyType('townhouse'); setIsPropertyTypeOpen(false); }}
+                                                />
+                                                <span>Townhouse</span>
+                                            </label>
+                                        </li>
+                                    </ul>
+                                    <i className="fa-solid fa-chevron-down mil-a-2"></i>
                                 </div>
                             </div>
                         </div>
