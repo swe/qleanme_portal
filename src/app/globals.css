@@ -55,6 +55,16 @@
 .mil-custom-select.mil-small-select .mil-selected-value { white-space: nowrap; }
 .mil-custom-select.mil-small-select .mil-select-dropdown { top: 5.8rem; }
 
+/* Contact form submit button cursor */
+.mil-btn[type="submit"]:not(:disabled) {
+  cursor: pointer;
+}
+
+.mil-btn[type="submit"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
 /* Right buttons frame */
 .mil-right-buttons-frame {
   pointer-events: none;
@@ -648,4 +658,10 @@
   font-size: 1.4rem;
 }
 
+.mil-italic {
+  font-style: italic;
+}
 
+.mil-tdn {
+  text-decoration: none!important;
+}

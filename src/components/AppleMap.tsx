@@ -60,10 +60,10 @@ export default function AppleMap({ latitude, longitude, title = 'QleanMe Locatio
 
     useEffect(() => {
         // Get MapKit key from environment variable or use a placeholder
-        const mapkitKey = process.env.NEXT_PUBLIC_MAPKIT_JS_KEY || '';
+        const mapkitKey = process.env.MAPKIT_JS_KEY || '';
 
         if (!mapkitKey) {
-            setError('MapKit JS key is not configured. Please set NEXT_PUBLIC_MAPKIT_JS_KEY environment variable.');
+            setError('MapKit JS key is not configured. Please set MAPKIT_JS_KEY environment variable.');
             setIsLoading(false);
             return;
         }

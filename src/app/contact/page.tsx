@@ -16,6 +16,8 @@ export default function ContactPage() {
         email: '',
         message: ''
     });
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [buttonText, setButtonText] = useState('Send requests');
     const selectRef = useRef<HTMLDivElement>(null);
 
     // Close select when clicking outside
@@ -84,18 +86,71 @@ export default function ContactPage() {
         setIsSelectOpen(false);
     };
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        // Handle form submission here
-        console.log('Form submitted:', { ...formData, phone: phoneValue, service: selectedService });
+        
+        // Validate required fields
+        if (!formData.name || !formData.email || !phoneValue) {
+            alert('Please fill in all required fields (Name, Email, Phone)');
+            return;
+        }
+
+        setIsSubmitting(true);
+        setButtonText('Sending...');
+
+        try {
+            const response = await fetch('/api/telegram', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name: formData.name,
+                    email: formData.email,
+                    phone: phoneValue,
+                    service: selectedService !== 'Services' ? selectedService : null,
+                    message: formData.message || null,
+                }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Failed to send message');
+            }
+
+            // Success - show in button
+            setButtonText('✓ Sent!');
+            
+            // Reset form
+            setFormData({
+                name: '',
+                email: '',
+                message: ''
+            });
+            setPhoneValue('');
+            setSelectedService('Services');
+
+            // Reset button text after 3 seconds
+            setTimeout(() => {
+                setButtonText('Send requests');
+            }, 3000);
+
+        } catch (error) {
+            console.error('Error submitting form:', error);
+            const errorMessage = error instanceof Error ? error.message : 'An error occurred. Please try again later.';
+            alert(`Error: ${errorMessage}`);
+            setButtonText('Send requests');
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     const services = [
         'Apartment cleaning',
-        'Home cleaning',
-        'Office cleaning',
-        'Window cleaning',
-        'Dry cleaning'
+        'House cleaning',
+        'Townhouse cleaning',
+        'Move in/out cleaning'
     ];
 
     return (
@@ -247,6 +302,7 @@ export default function ContactPage() {
                                                     autoComplete="off"
                                                     value={formData.message}
                                                     onChange={handleInputChange}
+                                                    style={{ resize: 'none' }}
                                                 ></textarea>
                                                 <i className="far fa-comment-alt mil-a-2"></i>
                                             </div>
@@ -256,8 +312,10 @@ export default function ContactPage() {
                                             <button 
                                                 className="mil-btn mil-bg-a-1 mil-br-xl mil-hover-bri-105 mil-hover-scale mil-ml-60 mil-sm-ml-30" 
                                                 type="submit"
+                                                disabled={isSubmitting}
+                                                style={{ cursor: isSubmitting ? 'not-allowed' : 'pointer' }}
                                             >
-                                                Send requests
+                                                {buttonText}
                                             </button>
                                         </div>
                                     </div>
@@ -288,19 +346,20 @@ export default function ContactPage() {
                             <div className="col-lg-4 mil-tac mil-mb-60">
                                 <img src="/img/addons/RegularCleaning.png" alt="icon" className="mil-card-icon mil-mb-30" />
                                 <h3 className="mil-fs-30 mil-mb-20 mil-lh-110">Write</h3>
-                                <p className="mil-fs-18 mil-mb-5">cleandy.mailbox@mail.com</p>
-                                <p className="mil-fs-18">cleandy.ofice@mail.com</p>
+                                <span className="prose"><a href="mailto:support@qlean.me" className="mil-fs-18 mil-mb-5 mil-tdn">support@qlean.me</a></span>
+                                <p className="mil-fs-15 mil-italic">anytime, 24/7</p>
                             </div>
                             <div className="col-lg-4 mil-tac mil-mb-60">
                                 <img src="/img/addons/DeepCleaning.png" alt="icon" className="mil-card-icon mil-mb-30" />
                                 <h3 className="mil-fs-30 mil-mb-20 mil-lh-110">Call</h3>
-                                <p className="mil-fs-18 mil-mb-5">+1 (049) 129-45X7</p>
-                                <p className="mil-fs-18">+1 (049) 128-45X7</p>
+                                <span className="prose"><a href="tel:+18881234567" className="mil-fs-18 mil-mb-5 mil-tdn">+1 (888) 123-4567</a></span>
+                                <p className="mil-fs-15 mil-italic">8AM - 8PM, PST</p>
                             </div>
                             <div className="col-lg-4 mil-tac mil-mb-60">
                                 <img src="/img/addons/PetsCleaning.png" alt="icon" className="mil-card-icon mil-mb-30" />
                                 <h3 className="mil-fs-30 mil-mb-20 mil-lh-110">Come</h3>
-                                <p className="mil-fs-18 mil-lh-160">71 South Los Carneros Road, <br />Goleta, California 93117</p>
+                                <p className="mil-fs-18 mil-lh-160">6060 Silver Drive, Burnaby, BC V5H 0H5</p>
+                                <p className="mil-fs-15 mil-italic">by appointment only</p>
                             </div>
                         </div>
                     </div>
