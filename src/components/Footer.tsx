@@ -79,8 +79,8 @@ export default function Footer() {
                                         <li className="mil-up-text mil-hover-m-4 mil-mb-20">
                                             <Link href="/moving">Move In/Out Cleaning</Link>
                                         </li>
-                                        <li className="mil-up-text mil-hover-m-4 mil-mb-20">
-                                            <Link href="/subscription">Cleaning Subscription</Link>
+                                        <li className="mil-up-text mil-mb-20">
+                                            Cleaning Subscription <sup className="mil-a-1">SOON</sup>
                                         </li>
                                     </ul>
                                 </div>

@@ -72,9 +72,6 @@ export default function Header() {
                                     <li>
                                         <Link href="/moving" onClick={closeMenu}>Move In/Out Cleaning</Link>
                                     </li>
-                                    <li>
-                                        <Link href="/" onClick={closeMenu}>Additional Services</Link>
-                                    </li>
                                 </ul>
                             </li>
                             <li>

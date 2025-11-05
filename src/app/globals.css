@@ -352,6 +352,15 @@
   color: #323842 !important;
 }
 
+/* Home page - white menu items before scrolling on desktop */
+.mil-top-panel.mil-home-page:not(.mil-scroll) .mil-main-menu ul li a {
+  color: #fff !important;
+}
+
+.mil-top-panel.mil-home-page:not(.mil-scroll) .mil-tp-phone a {
+  color: #fff !important;
+}
+
 .mil-top-panel .mil-tp-phone a {
   color: #323842 !important;
 }
@@ -419,7 +428,19 @@
     color: #323842 !important;
   }
   
+  .mil-top-panel.mil-home-page .mil-main-menu ul li a {
+    color: #323842 !important;
+  }
+  
   .mil-top-panel.mil-home-page .mil-main-menu ul li ul li a {
+    color: #323842 !important;
+  }
+  
+  .mil-top-panel.mil-home-page:not(.mil-scroll) .mil-main-menu ul li a {
+    color: #323842 !important;
+  }
+  
+  .mil-top-panel.mil-home-page:not(.mil-scroll) .mil-tp-phone a {
     color: #323842 !important;
   }
   
