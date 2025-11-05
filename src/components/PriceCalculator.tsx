@@ -267,44 +267,62 @@ export default function PriceCalculator() {
                             <div className="col-12 col-md-3 mil-sm-mb-15">
                 {/* Date dropdown */}
                 <div className={`mil-input-frame mil-custom-select mil-small-select ${isDateOpen ? 'mil-active' : ''}`}>
-                    <div className="mil-select-button mil-br-md mil-bg-m-4" onClick={()=>{
-                        setIsDateOpen(v=>!v);
-                        setIsTimeOpen(false);
-                        setIsSelectOpen(false);
-                        setIsPropertyTypeOpen(false);
-                    }}>
-                        <span className="mil-selected-value mil-fs-18 mil-fw-600 mil-m-1">{serviceDate ? serviceDate : 'Select date'}</span>
+                    <div 
+                        className="mil-select-button mil-br-md mil-bg-m-4" 
+                        onClick={() => {
+                            setIsDateOpen(v => !v);
+                            setIsTimeOpen(false);
+                            setIsSelectOpen(false);
+                            setIsPropertyTypeOpen(false);
+                        }}
+                    >
+                        <span className="mil-selected-value mil-fs-18 mil-fw-600 mil-m-1">
+                            {serviceDate ? serviceDate : 'Select date'}
+                        </span>
                     </div>
                     <ul className="mil-select-dropdown dropdown-date mil-br-md">
                         <li>
                             <div className="mil-date-picker-header">
                                 <div className="mil-date-picker-nav">
                                     <button 
-                                        type="button" 
-                                        onClick={(e)=>{
+                                        type="button"
+                                        style={{ height: '10px', width: '10px', padding: '5px' }}
+                                        onClick={(e) => {
                                             e.preventDefault();
                                             e.stopPropagation();
-                                            const prev = new Date(viewMonth); 
-                                            prev.setMonth(viewMonth.getMonth()-1); 
+                                            const prev = new Date(viewMonth);
                                             prev.setDate(1);
-                                            if (prev >= today) setViewMonth(prev);
+                                            prev.setMonth(prev.getMonth() - 1);
+                                            
+                                            // Проверяем, что предыдущий месяц не раньше текущего
+                                            const todayFirstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+                                            
+                                            if (prev >= todayFirstDay) {
+                                                setViewMonth(prev);
+                                            }
                                         }}
                                     >
                                         <i className="fa-solid fa-chevron-left"></i>
                                     </button>
-                                    <span>{viewMonth.toLocaleString(undefined,{ month:'long', year:'numeric'})}</span>
+                                    <span>
+                                        {viewMonth.toLocaleString('en-US', { month: 'long', year: 'numeric' })}
+                                    </span>
                                     <button 
-                                        type="button" 
-                                        onClick={(e)=>{
+                                        type="button"
+                                        style={{ marginRight: '10px', height: '10px', width: '10px', padding: '5px'  }}
+                                        onClick={(e) => {
                                             e.preventDefault();
                                             e.stopPropagation();
-                                            const next = new Date(viewMonth); 
-                                            next.setMonth(viewMonth.getMonth()+1); 
+                                            const next = new Date(viewMonth);
                                             next.setDate(1);
-                                            const lastDayNext = new Date(next); 
-                                            lastDayNext.setMonth(next.getMonth()+1); 
-                                            lastDayNext.setDate(0);
-                                            if (lastDayNext <= maxDate) setViewMonth(next);
+                                            next.setMonth(next.getMonth() + 1);
+                                            
+                                            // Проверяем, что следующий месяц не позже максимальной даты
+                                            const maxDateFirstDay = new Date(maxDate.getFullYear(), maxDate.getMonth(), 1);
+                                            
+                                            if (next <= maxDateFirstDay) {
+                                                setViewMonth(next);
+                                            }
                                         }}
                                     >
                                         <i className="fa-solid fa-chevron-right"></i>
@@ -314,7 +332,7 @@ export default function PriceCalculator() {
                         </li>
                         <li>
                             <div className="mil-date-picker-weekdays">
-                                {['Mo','Tu','We','Th','Fr','Sa','Su'].map((d, idx)=> (
+                                {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d, idx) => (
                                     <span key={d} className={idx >= 5 ? 'mil-weekend' : ''}>
                                         {d}
                                     </span>
@@ -322,16 +340,30 @@ export default function PriceCalculator() {
                             </div>
                             <div className="mil-date-picker-grid">
                                 {daysGrid.map(({date, inMonth, disabled}) => {
-                                    const label = date.toISOString().slice(0,10);
-                                    const isToday = date.getTime() === today.getTime();
+                                    // Конвертируем дату в PST и форматируем
+                                    const pstDate = new Date(date.toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
+                                    const label = `${pstDate.getFullYear()}-${String(pstDate.getMonth() + 1).padStart(2, '0')}-${String(pstDate.getDate()).padStart(2, '0')}`;
+                                    
+                                    // Сравниваем только даты без времени
+                                    const dateOnly = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+                                    const todayOnly = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                                    const isToday = dateOnly.getTime() === todayOnly.getTime();
+                                    
                                     const isSelected = serviceDate === label;
+                                    
                                     return (
                                         <button
                                             key={label}
                                             type="button"
                                             disabled={!inMonth || disabled}
-                                            onClick={()=>{ setServiceDate(label); setIsDateOpen(false); }}
-                                            className={`mil-date-picker-day ${!inMonth ? 'mil-out-of-month' : ''} ${isToday ? 'mil-today' : ''} ${isSelected ? 'mil-selected' : ''}`}
+                                            onClick={() => { 
+                                                setServiceDate(label); 
+                                                setIsDateOpen(false); 
+                                            }}
+                                            className={`mil-date-picker-day ${
+                                                !inMonth ? 'mil-out-of-month' : ''
+                                            } ${isSelected ? 'mil-selected' : ''}`}
+                                            style={isToday && !isSelected ? { color: '#5a8cf5' } : {}}
                                         >
                                             {date.getDate()}
                                         </button>
