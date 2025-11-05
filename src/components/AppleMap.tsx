@@ -59,31 +59,50 @@ export default function AppleMap({ latitude, longitude, title = 'QleanMe Locatio
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        // Get MapKit key from environment variable or use a placeholder
-        const mapkitKey = process.env.MAPKIT_JS_KEY || '';
+        // Fetch MapKit key from API route (allows using MAPKIT_JS_KEY without NEXT_PUBLIC_ prefix)
+        async function loadMapKit() {
+            try {
+                const response = await fetch('/api/mapkit');
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    setError(errorData.error || 'Failed to get MapKit key');
+                    setIsLoading(false);
+                    return;
+                }
 
-        if (!mapkitKey) {
-            setError('MapKit JS key is not configured. Please set MAPKIT_JS_KEY environment variable.');
-            setIsLoading(false);
-            return;
-        }
+                const data = await response.json();
+                const mapkitKey = data.key;
 
-        // Load MapKit JS
-        if (!window.mapkit) {
-            const script = document.createElement('script');
-            script.src = 'https://cdn.apple-mapkit.com/mk/5.x.x/mapkit.js';
-            script.async = true;
-            script.onload = () => {
-                initializeMap(mapkitKey);
-            };
-            script.onerror = () => {
-                setError('Failed to load MapKit JS');
+                if (!mapkitKey) {
+                    setError('MapKit JS key is not configured. Please set MAPKIT_JS_KEY environment variable.');
+                    setIsLoading(false);
+                    return;
+                }
+
+                // Load MapKit JS
+                if (!window.mapkit) {
+                    const script = document.createElement('script');
+                    script.src = 'https://cdn.apple-mapkit.com/mk/5.x.x/mapkit.js';
+                    script.async = true;
+                    script.onload = () => {
+                        initializeMap(mapkitKey);
+                    };
+                    script.onerror = () => {
+                        setError('Failed to load MapKit JS');
+                        setIsLoading(false);
+                    };
+                    document.head.appendChild(script);
+                } else {
+                    initializeMap(mapkitKey);
+                }
+            } catch (err) {
+                setError('Failed to load MapKit configuration');
                 setIsLoading(false);
-            };
-            document.head.appendChild(script);
-        } else {
-            initializeMap(mapkitKey);
+                console.error('Error loading MapKit:', err);
+            }
         }
+
+        loadMapKit();
 
         function initializeMap(key: string) {
             if (!mapRef.current || !window.mapkit) {
