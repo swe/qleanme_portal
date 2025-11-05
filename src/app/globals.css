@@ -415,6 +415,23 @@
   border-radius: 50% !important;
 }
 
+/* ClientVoices pagination - Mobile version: уменьшаем иконки в два раза */
+@media (max-width: 768px) {
+  .mil-revi-pagination {
+    height: 5rem !important;
+  }
+
+  .mil-revi-pagination .swiper-pagination-bullet {
+    width: 3.75rem !important;
+    height: 3.75rem !important;
+  }
+
+  .mil-revi-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active {
+    width: 6rem !important;
+    height: 6rem !important;
+  }
+}
+
 /* Price Calculator - Mobile version */
 @media (max-width: 992px) {
   .mil-calculator {
