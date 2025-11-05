@@ -2,9 +2,47 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+interface MapKitInitOptions {
+    authorizationCallback: (done: (token: string) => void) => void;
+}
+
+interface Coordinate {
+    latitude: number;
+    longitude: number;
+}
+
+interface CoordinateSpan {
+    latitudeDelta: number;
+    longitudeDelta: number;
+}
+
+interface CoordinateRegion {
+    center: Coordinate;
+    span: CoordinateSpan;
+}
+
+interface MarkerAnnotationOptions {
+    title?: string;
+    color?: string;
+}
+
+interface MapKitMap {
+    region: CoordinateRegion;
+    addAnnotation: (annotation: unknown) => void;
+}
+
+interface MapKit {
+    init: (options: MapKitInitOptions) => void;
+    Coordinate: new (latitude: number, longitude: number) => Coordinate;
+    CoordinateRegion: new (center: Coordinate, span: CoordinateSpan) => CoordinateRegion;
+    CoordinateSpan: new (latitudeDelta: number, longitudeDelta: number) => CoordinateSpan;
+    Map: new (element: HTMLElement) => MapKitMap;
+    MarkerAnnotation: new (coordinate: Coordinate, options?: MarkerAnnotationOptions) => unknown;
+}
+
 declare global {
     interface Window {
-        mapkit: any;
+        mapkit?: MapKit;
     }
 }
 
@@ -16,7 +54,7 @@ interface AppleMapProps {
 
 export default function AppleMap({ latitude, longitude, title = 'QleanMe Location' }: AppleMapProps) {
     const mapRef = useRef<HTMLDivElement>(null);
-    const mapInstanceRef = useRef<any>(null);
+    const mapInstanceRef = useRef<MapKitMap | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
