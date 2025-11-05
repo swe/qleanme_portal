@@ -116,13 +116,13 @@ export default function RightButtons(): React.JSX.Element {
                     onPaste={handlePhonePaste}
                     maxLength={15}
                   />
-                  <i className="far fa-mobile mil-a-2" />
+                  <i className="far fa-solid fa-phone mil-a-2" />
                 </div>
                 <button
                   className="mil-btn mil-bg-a-1 mil-icon-btn mil-br-xl mil-hover-bri-105 mil-hover-scale"
                   type="submit"
                 >
-                  Order a call<i className="far fa-arrow-right mil-bg-m-1 mil-a-1" />
+                  Order a call<i className="far fa-solid fa-arrow-right mil-bg-m-1 mil-a-1" />
                 </button>
               </form>
             </div>

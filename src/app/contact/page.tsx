@@ -255,7 +255,7 @@ export default function ContactPage() {
                                                     onPaste={handlePhonePaste}
                                                     maxLength={17}
                                                 />
-                                                <i className="far fa-mobile mil-a-2"></i>
+                                                <i className="far fa-solid fa-phone mil-a-2"></i>
                                             </div>
                                         </div>
                                         <div className="col-md-6 mil-mb-15">
