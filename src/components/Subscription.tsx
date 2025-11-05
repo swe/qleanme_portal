@@ -35,7 +35,7 @@ export default function Subscription() {
                     <b className="mil-fs-24">04</b>
                 </div>
                 <div className="mil-mb-f">
-                    <span className="mil-fs-20">QleanMe's Cleaning Subscription is the perfect solution for anyone who wants a consistently clean home or office with minimal effort and cost. Enjoy the comfort of a spotless space on a regular schedule without the stress of booking each time. We handle everything — you save time, energy, and money. It's maximum cleanliness with minimum hassle.</span>
+                    <span className="mil-fs-20">QleanMe&apos;s Cleaning Subscription is the perfect solution for anyone who wants a consistently clean home or office with minimal effort and cost. Enjoy the comfort of a spotless space on a regular schedule without the stress of booking each time. We handle everything — you save time, energy, and money. It&apos;s maximum cleanliness with minimum hassle.</span>
                 </div>
                 <div className="row" ref={rowRef} style={{ pointerEvents: 'none', userSelect: 'none', WebkitUserSelect: 'none', MozUserSelect: 'none', msUserSelect: 'none' }}>
                     <div className="col-md-6 col-lg-4 mil-mb-15">
