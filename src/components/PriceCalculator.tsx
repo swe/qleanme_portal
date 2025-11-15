@@ -4,6 +4,7 @@
 import { useMemo, useState, useEffect } from 'react';
 import Image from 'next/image';
 import PriceInfoModal from './PriceInfoModal';
+import VerificationCodeModal from './VerificationCodeModal';
 
 type PropertyType = 'apartment' | 'house' | 'townhouse';
 
@@ -59,6 +60,7 @@ export default function PriceCalculator() {
     const [isTimeOpen, setIsTimeOpen] = useState<boolean>(false);
     const [isAirbnb, setIsAirbnb] = useState<boolean>(false);
     const [isPriceInfoModalOpen, setIsPriceInfoModalOpen] = useState<boolean>(false);
+    const [isVerificationCodeModalOpen, setIsVerificationCodeModalOpen] = useState<boolean>(false);
     const [viewMonth, setViewMonth] = useState<Date>(() => {
         const d = new Date();
         d.setDate(1);
@@ -270,6 +272,66 @@ export default function PriceCalculator() {
         setSelectedAddons(prev => ({ ...prev, [id]: !prev[id] }));
     };
 
+    const handleOrderServices = (e: React.FormEvent) => {
+        e.preventDefault();
+        setIsVerificationCodeModalOpen(true);
+    };
+
+    const handleVerifyCode = async (code: string) => {
+        // Здесь будет логика проверки кода
+        console.log('Verification code:', code);
+        
+        try {
+            // Собираем данные заказа
+            const orderData = {
+                cleaning: cleaningLabel,
+                propertyType: propertyType === 'apartment' ? 'Apartment' : propertyType === 'house' ? 'House' : 'Townhouse',
+                area: area,
+                bedrooms: bedrooms,
+                bathrooms: bathrooms,
+                otherRooms: otherRooms,
+                serviceAddress: serviceAddress,
+                serviceDate: serviceDate,
+                serviceTime: serviceTime,
+                isAirbnb: isAirbnb,
+                selectedAddons: Object.keys(selectedAddons).filter(key => selectedAddons[key]),
+                totalPrice: totalPrice,
+                description: `${cleaningLabel} - ${propertyType === 'apartment' ? 'Apartment' : propertyType === 'house' ? 'House' : 'Townhouse'} (${area} sqft, ${bedrooms} bed, ${bathrooms} bath)`,
+            };
+
+            // Создаем Stripe Checkout Session
+            const response = await fetch('/api/stripe/checkout', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    amount: parseFloat(totalPrice),
+                    currency: 'cad',
+                    orderData: orderData,
+                }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Failed to create checkout session');
+            }
+
+            // Перенаправляем на Stripe Checkout
+            if (data.url) {
+                window.location.href = data.url;
+            } else {
+                throw new Error('No checkout URL received');
+            }
+        } catch (error) {
+            console.error('Checkout error:', error);
+            alert(error instanceof Error ? error.message : 'Failed to proceed to payment. Please try again.');
+            setIsVerificationCodeModalOpen(false);
+            throw error;
+        }
+    };
+
     const cleaningLabel = selectedCleaning.label;
 
     return (
@@ -337,7 +399,7 @@ export default function PriceCalculator() {
                 </div>
 
                 <div className="mil-calculator">
-                    <form onSubmit={(e) => e.preventDefault()}>
+                    <form onSubmit={handleOrderServices}>
                         <div className="row mil-aic mil-jcb mil-mb-15">
                             <div className="col-12 col-md-3 mil-sm-mb-15">
                                 <div className={`mil-input-frame mil-custom-select ${isSelectOpen ? 'mil-active' : ''}`}>
@@ -748,6 +810,11 @@ export default function PriceCalculator() {
             <PriceInfoModal 
                 isOpen={isPriceInfoModalOpen} 
                 onClose={() => setIsPriceInfoModalOpen(false)} 
+            />
+            <VerificationCodeModal 
+                isOpen={isVerificationCodeModalOpen} 
+                onClose={() => setIsVerificationCodeModalOpen(false)}
+                onVerify={handleVerifyCode}
             />
         </section>
     );
