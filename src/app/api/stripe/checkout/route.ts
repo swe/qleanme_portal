@@ -1,12 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
-    apiVersion: '2025-10-29.clover',
-});
-
 export async function POST(request: NextRequest) {
     try {
+        const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
+        
+        if (!stripeSecretKey) {
+            return NextResponse.json(
+                { error: 'Stripe secret key is not configured' },
+                { status: 500 }
+            );
+        }
+
+        const stripe = new Stripe(stripeSecretKey, {
+            apiVersion: '2025-10-29.clover',
+        });
+
         const body = await request.json();
         const { amount, currency = 'cad', orderData } = body;
 
