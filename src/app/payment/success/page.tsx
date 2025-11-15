@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 
-export default function PaymentSuccessPage() {
+function PaymentSuccessContent() {
     const searchParams = useSearchParams();
     const sessionId = searchParams.get('session_id');
     const [isLoading, setIsLoading] = useState(true);
@@ -70,6 +70,25 @@ export default function PaymentSuccessPage() {
                 )}
             </div>
         </div>
+    );
+}
+
+export default function PaymentSuccessPage() {
+    return (
+        <Suspense fallback={
+            <div className="mil-payment-page">
+                <div className="mil-payment-container">
+                    <div className="mil-payment-loading">
+                        <div className="mil-payment-spinner">
+                            <i className="fa-solid fa-spinner fa-spin"></i>
+                        </div>
+                        <h2 className="mil-fs-32 mil-fw-600 mil-m-1">Loading...</h2>
+                    </div>
+                </div>
+            </div>
+        }>
+            <PaymentSuccessContent />
+        </Suspense>
     );
 }
 
