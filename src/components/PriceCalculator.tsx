@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import Image from 'next/image';
 
 type PropertyType = 'apartment' | 'house' | 'townhouse';
@@ -37,9 +37,9 @@ const ADDONS: Addon[] = [
     { id: 'bathroom-sanitizing', label: 'Bathroom sanitizing', price: 0, included: true },
     // Paid extras
     { id: 'carpet', label: 'Carpet shampoo', price: 45, unavailable: true },
-    { id: 'windows', label: 'Window cleaning', price: 30 },
-    { id: 'appliances', label: 'Appliance interior cleaning', price: 25 },
-    { id: 'pet', label: 'Pet cleanup services', price: 20 },
+    { id: 'windows', label: 'Window cleaning', price: 37.5 }, // 30 * 1.25
+    { id: 'appliances', label: 'Appliance interior cleaning', price: 31.25 }, // 25 * 1.25
+    { id: 'pet', label: 'Pet cleanup services', price: 25 }, // 20 * 1.25
 ];
 
 export default function PriceCalculator() {
@@ -56,6 +56,7 @@ export default function PriceCalculator() {
     const [serviceTime, setServiceTime] = useState<string>("");
     const [isDateOpen, setIsDateOpen] = useState<boolean>(false);
     const [isTimeOpen, setIsTimeOpen] = useState<boolean>(false);
+    const [isAirbnb, setIsAirbnb] = useState<boolean>(false);
     const [viewMonth, setViewMonth] = useState<Date>(() => {
         const d = new Date();
         d.setDate(1);
@@ -105,10 +106,42 @@ export default function PriceCalculator() {
     }, []);
     const [selectedAddons, setSelectedAddons] = useState<Record<string, boolean>>({});
 
+    // Auto-set area based on bedrooms and bathrooms configuration
+    useEffect(() => {
+        if (bedrooms === 1 && bathrooms === 1) {
+            setArea(550);
+        } else if (bedrooms === 2 && bathrooms === 1) {
+            setArea(700);
+        } else if (bedrooms === 2 && bathrooms === 2) {
+            setArea(850);
+        } else if (bedrooms === 3 && bathrooms === 2) {
+            setArea(950);
+        } else if (bedrooms >= 4) {
+            setArea(1200);
+        }
+        // For other combinations, keep current area value (no change)
+    }, [bedrooms, bathrooms]);
+
     const selectedCleaning = useMemo(
         () => CLEANINGS.find(c => c.id === cleaning)!,
         [cleaning]
     );
+
+    // Get preset area based on bedrooms and bathrooms configuration
+    const getPresetArea = useMemo(() => {
+        if (bedrooms === 1 && bathrooms === 1) {
+            return 550;
+        } else if (bedrooms === 2 && bathrooms === 1) {
+            return 700;
+        } else if (bedrooms === 2 && bathrooms === 2) {
+            return 850;
+        } else if (bedrooms === 3 && bathrooms === 2) {
+            return 950;
+        } else if (bedrooms >= 4) {
+            return 1200;
+        }
+        return 550; // Default fallback
+    }, [bedrooms, bathrooms]);
 
     // Hourly rates by property type
     const hourlyRates: Record<PropertyType, number> = {
@@ -143,19 +176,93 @@ export default function PriceCalculator() {
     }, [cleaning, area, bedrooms, bathrooms, otherRooms]);
 
     const totalPrice = useMemo(() => {
+        // New formula for Regular cleaning
+        if (cleaning === 'regular') {
+            const r1 = bedrooms; // количество спален (минимум 1)
+            const r2 = bathrooms; // количество ванных (минимум 1)
+            const r3 = Math.max(0, otherRooms); // количество other rooms (минимум 0)
+            
+            // Calculate a: дополнительные блоки по 50 sqft
+            let a = 0;
+            if (area > getPresetArea) {
+                const difference = area - getPresetArea;
+                // Округляем вниз до ближайшего кратного 50
+                const roundedDifference = Math.floor(difference / 50) * 50;
+                a = roundedDifference / 50;
+            }
+            
+            let price: number;
+            
+            if (propertyType === 'townhouse') {
+                // Formula for Townhouse: Price = r1*35 + r2*35 + r3*15 + 10*a
+                price = r1 * 35 + r2 * 35 + r3 * 15 + 10 * a;
+            } else if (propertyType === 'apartment' || propertyType === 'house') {
+                // Check if Airbnb is selected
+                if (isAirbnb && r2 > 1) {
+                    // Formula for Airbnb with more than 1 bathroom: r1*30 + (r2-1)*30 + r3*15 + 10*a
+                    price = r1 * 30 + (r2 - 1) * 30 + r3 * 15 + 10 * a;
+                } else {
+                    // Formula for Apartment/House (or Airbnb with 1 bathroom): Price = r1*30 + r2*30 + r3*15 + 10*a
+                    price = r1 * 30 + r2 * 30 + r3 * 15 + 10 * a;
+                }
+            } else {
+                // Fallback to old calculation
+                const hourlyRate = hourlyRates[propertyType];
+                const basePrice = estimatedHours * hourlyRate;
+                price = basePrice;
+            }
+            
+            // Apply multipliers based on additional services
+            const hasPet = selectedAddons['pet'];
+            const hasAppliances = selectedAddons['appliances'];
+            const hasWindows = selectedAddons['windows'];
+            
+            const selectedCount = [hasPet, hasAppliances, hasWindows].filter(Boolean).length;
+            
+            if (selectedCount === 0) {
+                return price.toFixed(2);
+            } else if (selectedCount === 3) {
+                return (price * 1.5).toFixed(2);
+            } else if (selectedCount === 1) {
+                return (price * 1.2).toFixed(2);
+            } else if (selectedCount === 2) {
+                return (price * 1.4).toFixed(2);
+            }
+            
+            return price.toFixed(2);
+        }
+        
+        // Old calculation for other cases
         // Calculate base price: hours * hourly rate
         const hourlyRate = hourlyRates[propertyType];
-        let price = estimatedHours * hourlyRate;
+        const basePrice = estimatedHours * hourlyRate;
         
-        // Add additional services (already priced in dollars)
+        // Apply multipliers based on additional services
         if (cleaning !== 'move') {
-            for (const addon of ADDONS) {
-                if (selectedAddons[addon.id]) price += addon.price;
+            // Count selected additional services (pet, appliances, windows only)
+            const hasPet = selectedAddons['pet'];
+            const hasAppliances = selectedAddons['appliances'];
+            const hasWindows = selectedAddons['windows'];
+            
+            const selectedCount = [hasPet, hasAppliances, hasWindows].filter(Boolean).length;
+            
+            if (selectedCount === 0) {
+                // No additional services: base price only
+                return basePrice.toFixed(2);
+            } else if (selectedCount === 3) {
+                // All three services together: x1.5
+                return (basePrice * 1.5).toFixed(2);
+            } else if (selectedCount === 1) {
+                // One service: x1.2
+                return (basePrice * 1.2).toFixed(2);
+            } else if (selectedCount === 2) {
+                // Two services: x1.2 + x1.2 - base = x1.4
+                return (basePrice * 1.4).toFixed(2);
             }
         }
         
-        return price.toFixed(2);
-    }, [estimatedHours, propertyType, selectedAddons, cleaning]);
+        return basePrice.toFixed(2);
+    }, [cleaning, propertyType, bedrooms, bathrooms, otherRooms, area, getPresetArea, selectedAddons, estimatedHours, isAirbnb]);
 
     const toggleAddon = (id: string) => {
         setSelectedAddons(prev => ({ ...prev, [id]: !prev[id] }));
@@ -410,7 +517,7 @@ export default function PriceCalculator() {
                     <i className="fa-solid fa-chevron-down mil-a-2"></i>
                 </div>
             </div>
-                            <div className="col-12 col-md-3 mil-sm-mb-15">
+                            <div className="col-12 col-md-2 mil-sm-mb-15">
                                 <div className={`mil-input-frame mil-custom-select ${isPropertyTypeOpen ? 'mil-active' : ''}`}>
                                     <div
                                         className="mil-select-button mil-br-md mil-bg-m-4"
@@ -466,6 +573,17 @@ export default function PriceCalculator() {
                                     <i className="fa-solid fa-chevron-down mil-a-2"></i>
                                 </div>
                             </div>
+                            <div className="col-12 col-md-1 mil-sm-mb-15">
+                                <label className={`mil-service-item mil-custom-checkbox mil-airbnb-checkbox mil-br-md ${isAirbnb ? 'mil-checked' : ''}`}>
+                                    <input
+                                        type="checkbox"
+                                        className="mil-additional-service"
+                                        checked={isAirbnb}
+                                        onChange={() => setIsAirbnb(v => !v)}
+                                    />
+                                    <span className="mil-service-name mil-fs-18"><i className="fa-brands fa-airbnb mil-airbnb-colour"></i></span>
+                                </label>
+                            </div>
                         </div>
 
                         <div className="row mil-aic mil-h-100">
@@ -491,13 +609,14 @@ export default function PriceCalculator() {
                                                 type="range"
                                                 id="area"
                                                 name="area"
-                                                min={300}
-                                                max={2000}
+                                                min={380}
+                                                max={1800}
+                                                step={10}
                                                 value={area}
                                                 onChange={(e) => setArea(parseInt(e.target.value, 10))}
                                             />
                                         </div>
-                                        <span id="area-value" className="mil-value mil-m-1 mil-fw-600 mil-fs-18">{area} sqft</span>
+                                        <span id="area-value" className="mil-value mil-m-1 mil-fw-600 mil-fs-18">{area === 1800 ? '1800+' : area} sqft</span>
                                     </div>
                                 </div>
                             </div>

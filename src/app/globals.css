@@ -318,7 +318,8 @@
 }
 
 .mil-custom-range-slider-wrapper {
-  width: 70%;
+  width: 75%!important;
+  margin: 0 auto;
 }
 
 .mil-bed-icon,
@@ -774,4 +775,29 @@
   line-height: 1;
   vertical-align: middle;
   text-align: center;
+}
+
+/* Airbnb checkbox styles */
+.mil-airbnb-colour {
+  color: #FF5A5F !important; /* Official Airbnb color */
+  font-size: 4rem !important; /* Make icon more noticeable */
+}
+
+.mil-airbnb-checkbox {
+  border-radius: 1rem !important; /* Match other elements in the row */
+  align-items: center !important; /* Center vertically */
+  justify-content: center !important; /* Center horizontally */
+}
+
+.mil-airbnb-checkbox .mil-service-name {
+  padding-right: 0 !important; /* Remove right padding for centering */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.mil-airbnb-checkbox .mil-checkbox-checkmark {
+  display: none !important; /* Hide the checkmark indicator */
 }
