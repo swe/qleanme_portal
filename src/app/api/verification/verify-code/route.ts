@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
         // 1. Retrieve the stored code for this phone number from database/cache
         // 2. Check if it matches and hasn't expired
         // 3. Mark the phone as verified
-        // 4. Return success or failure
+        // 4. Return success or failure status
         
         // For now, accept any valid 6-digit code
         // TODO: Replace this with actual verification logic when SMS service is integrated
