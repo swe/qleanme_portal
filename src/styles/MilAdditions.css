@@ -2974,6 +2974,25 @@ main menu
     -webkit-transition: 0.2s cubic-bezier(0, 0, 0.3642, 1);
     transition: 0.2s cubic-bezier(0, 0, 0.3642, 1);
 }
+.mil-main-menu ul li.mil-has-children > span {
+    text-transform: uppercase;
+    letter-spacing: 0.2rem;
+    font-weight: 600;
+    font-size: 1.4rem;
+    white-space: nowrap;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    height: 100%;
+    color: #323842;
+    line-height: 100%;
+    padding-left: 2rem;
+    -webkit-transition: 0.2s cubic-bezier(0, 0, 0.3642, 1);
+    transition: 0.2s cubic-bezier(0, 0, 0.3642, 1);
+}
 .mil-main-menu ul li.mil-current {
     position: relative;
     -webkit-transition: 0.2s cubic-bezier(0, 0, 0.3642, 1);
@@ -3036,6 +3055,9 @@ main menu
 }
 
 .mil-top-panel.mil-scroll .mil-main-menu ul li a {
+    color: #323842 !important;
+}
+.mil-top-panel.mil-scroll .mil-main-menu ul li.mil-has-children > span {
     color: #323842 !important;
 }
 @media (max-width: 992px) {
@@ -3101,6 +3123,10 @@ main menu
         display: none;
     }
     .mil-main-menu ul li > a {
+        height: auto;
+        margin: 3rem 0;
+    }
+    .mil-main-menu ul li.mil-has-children > span {
         height: auto;
         margin: 3rem 0;
     }
@@ -3176,13 +3202,20 @@ main menu
     }
 }
 
-.mil-tp-invert .mil-top-panel .mil-main-menu ul li a {
-    color: #fff;
+/* All pages with mil-tp-invert (not home) - always black text */
+.mil-tp-invert .mil-top-panel:not(.mil-home-page) .mil-main-menu ul li a {
+    color: #323842;
+}
+.mil-tp-invert .mil-top-panel:not(.mil-home-page) .mil-main-menu ul li.mil-has-children > span {
+    color: #323842;
 }
 .mil-tp-invert .mil-top-panel .mil-main-menu ul li ul li a {
     color: #fff;
 }
-.mil-tp-invert .mil-top-panel .mil-main-menu.mil-scroll ul li a {
+.mil-tp-invert .mil-top-panel.mil-scroll .mil-main-menu ul li a {
+    color: #323842 !important;
+}
+.mil-tp-invert .mil-top-panel.mil-scroll .mil-main-menu ul li.mil-has-children > span {
     color: #323842 !important;
 }
 .mil-tp-invert .mil-top-panel .mil-main-menu.mil-scroll ul li ul li a {
@@ -3192,10 +3225,16 @@ main menu
     .mil-tp-invert .mil-top-panel .mil-main-menu ul li a {
         color: #323842;
     }
+    .mil-tp-invert .mil-top-panel .mil-main-menu ul li.mil-has-children > span {
+        color: #323842;
+    }
     .mil-tp-invert .mil-top-panel .mil-main-menu ul li ul li a {
         color: #fff;
     }
     .mil-tp-invert .mil-top-panel .mil-main-menu.mil-scroll ul li a {
+        color: #323842 !important;
+    }
+    .mil-tp-invert .mil-top-panel .mil-main-menu.mil-scroll ul li.mil-has-children > span {
         color: #323842 !important;
     }
     .mil-tp-invert .mil-top-panel .mil-main-menu.mil-scroll ul li ul li a {

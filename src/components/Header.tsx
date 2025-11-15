@@ -65,7 +65,7 @@ export default function Header() {
                                 <Link href="/" onClick={closeMenu}>Home</Link>
                             </li>
                             <li className={`mil-has-children ${isRegularPage || isDeepPage || isMovingPage ? 'mil-current' : ''}`}>
-                                <Link href="/services" onClick={closeMenu}>Services</Link>
+                                <span>Services</span>
                                 <ul>
                                     <li className={isRegularPage ? 'mil-current' : ''}>
                                         <Link href="/regular" onClick={closeMenu}>Regular Cleaning</Link>
