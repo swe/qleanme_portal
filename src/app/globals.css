@@ -125,6 +125,33 @@
   margin-bottom: 1rem;
 }
 
+.mil-right-buttons-frame .mil-right-buttons .mil-side-btn.mil-support-btn {
+  /* Chat button is always visible */
+  width: 6rem;
+  height: 6rem;
+  opacity: 1;
+  margin-bottom: 0; /* No margin needed as it's the last button */
+  transition: 0.2s cubic-bezier(0, 0, 0.3642, 1);
+  color: #EDCE29; /* make icon yellow like reference */
+}
+
+/* Support button icon (headset / close) */
+.mil-right-buttons-frame .mil-right-buttons .mil-side-btn.mil-support-btn::after {
+  font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free", "Font Awesome 5 Pro", "Font Awesome 5 Free", sans-serif;
+  font-weight: 900;
+  content: "\f590"; /* headset icon (fa-headset) */
+  color: #EDCE29;
+  display: inline-block;
+}
+
+.mil-right-buttons-frame .mil-right-buttons .mil-side-btn.mil-support-btn.mil-chat-open::after {
+  content: "\f00d"; /* times (x) */
+  animation: none;
+  font-weight: 900;
+  font-size: 2.2rem;
+  color: #ffffff;
+}
+
 /* Open window button icon (phone / close) */
 .mil-right-buttons-frame .mil-right-buttons .mil-side-btn.mil-open-window::after {
   font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free", "Font Awesome 5 Pro", "Font Awesome 5 Free", sans-serif;
@@ -144,7 +171,9 @@
 
 /* Order call window */
 .mil-right-buttons-frame .mil-order-call-window {
-  position: relative;
+  position: absolute;
+  right: 100%;
+  bottom: 0;
   width: 70rem;
   background-color: #fff;
   backdrop-filter: blur(3rem);
@@ -188,6 +217,64 @@
   0% { transform: rotate(0); }
   5% { transform: rotate(20deg); }
   10% { transform: rotate(-20deg); }
+}
+
+/* Tawk.to chat container (iframe-based) - same positioning as order call window */
+.mil-right-buttons-frame .mil-tawk-chat-container {
+  position: absolute;
+  right: 100%;
+  bottom: 0;
+  width: 40rem;
+  height: 60rem;
+  background-color: #fff;
+  backdrop-filter: blur(3rem);
+  margin-right: 15px;
+  border-radius: 1rem;
+  border-bottom: solid 0.1rem white;
+  box-shadow: 0 0.3rem 1rem rgba(24, 26, 31, 0.08);
+  opacity: 0;
+  transform: scale(0.9);
+  padding: 0;
+  pointer-events: none;
+  transition: 0.4s cubic-bezier(0, 0, 0.3642, 1);
+  overflow: visible; /* Allow arrow to be visible */
+}
+
+.mil-right-buttons-frame .mil-tawk-chat-container.mil-active {
+  pointer-events: all;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.mil-right-buttons-frame .mil-tawk-chat-container:before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 1.8rem solid transparent;
+  border-right: 1.8rem solid transparent;
+  border-bottom: 1.8rem solid #fff;
+  position: absolute;
+  bottom: 3.8rem; /* Positioned to point at chat button (same as call button was) */
+  right: -1.8rem;
+  transform: rotate(90deg);
+  z-index: -1; /* Behind the chat window */
+  pointer-events: none; /* Don't block clicks */
+}
+
+.mil-tawk-chat-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 1rem;
+  position: relative;
+  z-index: 1; /* Above arrow */
+}
+
+@media screen and (max-width: 992px) {
+  .mil-right-buttons-frame .mil-tawk-chat-container {
+    width: calc(100% - 15rem);
+    height: 50rem;
+  }
 }
 
 /* PriceCalculator styles - moved from inline styles */

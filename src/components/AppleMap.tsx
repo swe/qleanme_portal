@@ -59,22 +59,25 @@ export default function AppleMap({ latitude, longitude, title = 'QleanMe Locatio
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        // Fetch MapKit key from API route (allows using MAPKIT_JS_KEY without NEXT_PUBLIC_ prefix)
+        // Fetch MapKit JWT token from API route
         async function loadMapKit() {
             try {
                 const response = await fetch('/api/mapkit');
                 if (!response.ok) {
                     const errorData = await response.json();
-                    setError(errorData.error || 'Failed to get MapKit key');
+                    const errorMessage = errorData.error || 'Failed to get MapKit token';
+                    const errorDetails = errorData.details ? `\n\nDetails: ${errorData.details}` : '';
+                    setError(`${errorMessage}${errorDetails}`);
                     setIsLoading(false);
+                    console.error('MapKit API error:', errorData);
                     return;
                 }
 
                 const data = await response.json();
-                const mapkitKey = data.key;
+                const mapkitToken = data.token;
 
-                if (!mapkitKey) {
-                    setError('MapKit JS key is not configured. Please set MAPKIT_JS_KEY environment variable.');
+                if (!mapkitToken) {
+                    setError('MapKit token is not available. Please configure MAPKIT_TEAM_ID, MAPKIT_KEY_ID, and MAPKIT_PRIVATE_KEY environment variables.');
                     setIsLoading(false);
                     return;
                 }
@@ -85,7 +88,7 @@ export default function AppleMap({ latitude, longitude, title = 'QleanMe Locatio
                     script.src = 'https://cdn.apple-mapkit.com/mk/5.x.x/mapkit.js';
                     script.async = true;
                     script.onload = () => {
-                        initializeMap(mapkitKey);
+                        initializeMap(mapkitToken);
                     };
                     script.onerror = () => {
                         setError('Failed to load MapKit JS');
@@ -93,7 +96,7 @@ export default function AppleMap({ latitude, longitude, title = 'QleanMe Locatio
                     };
                     document.head.appendChild(script);
                 } else {
-                    initializeMap(mapkitKey);
+                    initializeMap(mapkitToken);
                 }
             } catch (err) {
                 setError('Failed to load MapKit configuration');
@@ -104,7 +107,7 @@ export default function AppleMap({ latitude, longitude, title = 'QleanMe Locatio
 
         loadMapKit();
 
-        function initializeMap(key: string) {
+        function initializeMap(token: string) {
             if (!mapRef.current || !window.mapkit) {
                 setError('MapKit is not available');
                 setIsLoading(false);
@@ -112,10 +115,10 @@ export default function AppleMap({ latitude, longitude, title = 'QleanMe Locatio
             }
 
             try {
-                // Initialize MapKit
+                // Initialize MapKit with JWT token
                 window.mapkit.init({
                     authorizationCallback: function(done: (token: string) => void) {
-                        done(key);
+                        done(token);
                     }
                 });
 
@@ -126,7 +129,7 @@ export default function AppleMap({ latitude, longitude, title = 'QleanMe Locatio
                 const map = new window.mapkit.Map(mapRef.current);
                 map.region = new window.mapkit.CoordinateRegion(
                     coordinate,
-                    new window.mapkit.CoordinateSpan(0.01, 0.01)
+                    new window.mapkit.CoordinateSpan(0.003, 0.003)
                 );
 
                 // Add marker
@@ -173,7 +176,7 @@ export default function AppleMap({ latitude, longitude, title = 'QleanMe Locatio
                 }}
             >
                 <div>
-                    <p style={{ marginBottom: '1rem' }}>{error}</p>
+                    <p style={{ marginBottom: '1rem', whiteSpace: 'pre-line' }}>{error}</p>
                     <p style={{ fontSize: '0.9rem' }}>
                         <a 
                             href={`https://maps.apple.com/?q=${latitude},${longitude}`} 

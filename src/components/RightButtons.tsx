@@ -1,12 +1,14 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import TawkChat from "./TawkChat";
 
 export default function RightButtons(): React.JSX.Element {
   const [isBackToTopActive, setIsBackToTopActive] = useState(false);
   const [isOnBottom, setIsOnBottom] = useState(false);
   const [isCallWindowOpen, setIsCallWindowOpen] = useState(false);
   const [phoneValue, setPhoneValue] = useState<string>("");
+  const [isChatOpen, setIsChatOpen] = useState(false);
 
   const handleScroll = useCallback(() => {
     const windowHeight = window.innerHeight;
@@ -31,6 +33,11 @@ export default function RightButtons(): React.JSX.Element {
     return `mil-side-btn mil-back-to-top mil-hover-bri-120${isBackToTopActive ? " mil-active" : ""}`;
   }, [isBackToTopActive]);
 
+  const supportButtonClass = useMemo(() => {
+    // Chat button is always visible, not dependent on scroll
+    return `mil-side-btn mil-support-btn mil-hover-bri-120 mil-active${isChatOpen ? " mil-chat-open" : ""}`;
+  }, [isChatOpen]);
+
   const openWindowClass = useMemo(() => {
     return `mil-side-btn mil-open-window mil-hover-bri-120${isCallWindowOpen ? " mil-active" : ""}`;
   }, [isCallWindowOpen]);
@@ -44,9 +51,23 @@ export default function RightButtons(): React.JSX.Element {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
+  const onSupportClick = useCallback((e: React.MouseEvent) => {
+    e.preventDefault();
+    // Toggle chat window (open/close)
+    // If opening chat, close call window
+    if (!isChatOpen) {
+      setIsCallWindowOpen(false);
+    }
+    setIsChatOpen((prev) => !prev);
+  }, [isChatOpen]);
+
   const toggleCallWindow = useCallback(() => {
+    // If opening call window, close chat
+    if (!isCallWindowOpen) {
+      setIsChatOpen(false);
+    }
     setIsCallWindowOpen((prev) => !prev);
-  }, []);
+  }, [isCallWindowOpen]);
 
   const formatUsPhone = useCallback((raw: string) => {
     // Keep only digits
@@ -82,7 +103,8 @@ export default function RightButtons(): React.JSX.Element {
 
   return (
     <div className={rightButtonsFrameClass}>
-      <div className={orderCallWindowClass}>
+      {/* Order call window - commented out */}
+      {/* <div className={orderCallWindowClass}>
         <div className="mil-ocw-content">
           <div className="row mil-aic">
             <div className="col-lg-7">
@@ -135,18 +157,20 @@ export default function RightButtons(): React.JSX.Element {
             </div>
           </div>
         </div>
-      </div>
+      </div> */}
+
+      <TawkChat isOpen={isChatOpen} />
 
       <div className="mil-right-buttons">
         <button className={backToTopClass} aria-label="Back to top" onClick={onBackToTop}>
           {/* Up arrow icon */}
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 19V5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            <path d="M5 12L12 5L19 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <i className="fa-solid fa-arrow-up"></i>
         </button>
 
-        <button className={openWindowClass} aria-label="Order a call" onClick={toggleCallWindow} />
+        <button className={supportButtonClass} aria-label={isChatOpen ? "Close chat" : "Open chat"} onClick={onSupportClick} />
+
+        {/* Order call button - commented out */}
+        {/* <button className={openWindowClass} aria-label="Order a call" onClick={toggleCallWindow} /> */}
       </div>
     </div>
   );

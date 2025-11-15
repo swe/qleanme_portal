@@ -1,5 +1,5 @@
 {
-  "name": "qleanme_portal",
+  "name": "QleanMe - Order cleaning services in Vancouver, BC",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,6 +9,8 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@types/jsonwebtoken": "^9.0.10",
+    "jsonwebtoken": "^9.0.2",
     "marked": "^16.4.1",
     "next": "^16",
     "react": "^19.0.0",
