@@ -6,9 +6,13 @@ interface VerificationCodeModalProps {
     isOpen: boolean;
     onClose: () => void;
     onVerify: (code: string) => Promise<void>;
+    phone?: string;
+    onBack?: () => void;
+    currentStep?: number;
+    totalSteps?: number;
 }
 
-export default function VerificationCodeModal({ isOpen, onClose, onVerify }: VerificationCodeModalProps) {
+export default function VerificationCodeModal({ isOpen, onClose, onVerify, phone, onBack, currentStep = 2, totalSteps = 2 }: VerificationCodeModalProps) {
     const [code, setCode] = useState<string[]>(['', '', '', '', '', '']);
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -118,6 +122,21 @@ export default function VerificationCodeModal({ isOpen, onClose, onVerify }: Ver
                     onClick={handleWindowClick}
                 >
                     <div className="mil-verification-code-content">
+                        {/* Step Indicator */}
+                        <div className="mil-step-indicator mil-mb-30">
+                            {Array.from({ length: totalSteps }, (_, i) => i + 1).map((step) => (
+                                <div key={step} className={`mil-step ${step === currentStep ? 'mil-active' : step < currentStep ? 'mil-completed' : ''}`}>
+                                    <div className="mil-step-circle">
+                                        {step < currentStep ? (
+                                            <i className="fa-solid fa-check"></i>
+                                        ) : (
+                                            <span>{step}</span>
+                                        )}
+                                    </div>
+                                    {step < totalSteps && <div className="mil-step-line"></div>}
+                                </div>
+                            ))}
+                        </div>
                         <h3 className="mil-fs-32 mil-mb-30">Enter Verification Code</h3>
                         <p className="mil-fs-18 mil-mb-30 mil-opacity-7">
                             Please enter the 6-digit code sent to your phone
@@ -142,23 +161,40 @@ export default function VerificationCodeModal({ isOpen, onClose, onVerify }: Ver
                                     />
                                 ))}
                             </div>
-                            <button
-                                className={`mil-btn mil-bg-a-1 mil-icon-btn mil-br-xl mil-hover-bri-105 mil-hover-scale ${!isCodeValid || isLoading ? 'mil-disabled' : ''}`}
-                                type="submit"
-                                disabled={!isCodeValid || isLoading}
-                            >
-                                {isLoading ? (
-                                    <>
-                                        <span>Processing...</span>
-                                        <i className="fa-solid fa-spinner fa-spin mil-bg-m-1 mil-a-1"></i>
-                                    </>
-                                ) : (
-                                    <>
-                                        Continue
-                                        <i className="far fa-solid fa-arrow-right mil-bg-m-1 mil-a-1"></i>
-                                    </>
+                            <div className="mil-verification-actions">
+                                {onBack && (
+                                    <button
+                                        type="button"
+                                        className="mil-btn mil-bg-m-2 mil-icon-btn mil-br-xl mil-hover-bri-105 mil-hover-scale mil-back-btn"
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            e.stopPropagation();
+                                            onBack();
+                                        }}
+                                        disabled={isLoading}
+                                    >
+                                        <i className="far fa-solid fa-arrow-left mil-bg-m-1 mil-a-1"></i>
+                                        <span>Back</span>
+                                    </button>
                                 )}
-                            </button>
+                                <button
+                                    className={`mil-btn mil-bg-a-1 mil-icon-btn mil-br-xl mil-hover-bri-105 mil-hover-scale ${!isCodeValid || isLoading ? 'mil-disabled' : ''}`}
+                                    type="submit"
+                                    disabled={!isCodeValid || isLoading}
+                                >
+                                    {isLoading ? (
+                                        <>
+                                            <span>Processing...</span>
+                                            <i className="fa-solid fa-spinner fa-spin mil-bg-m-1 mil-a-1"></i>
+                                        </>
+                                    ) : (
+                                        <>
+                                            Continue
+                                            <i className="far fa-solid fa-arrow-right mil-bg-m-1 mil-a-1"></i>
+                                        </>
+                                    )}
+                                </button>
+                            </div>
                         </form>
                     </div>
                 </div>

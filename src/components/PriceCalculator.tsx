@@ -4,7 +4,7 @@
 import { useMemo, useState, useEffect } from 'react';
 import Image from 'next/image';
 import PriceInfoModal from './PriceInfoModal';
-import VerificationCodeModal from './VerificationCodeModal';
+import VerificationModal from './VerificationModal';
 
 type PropertyType = 'apartment' | 'house' | 'townhouse';
 
@@ -60,7 +60,8 @@ export default function PriceCalculator() {
     const [isTimeOpen, setIsTimeOpen] = useState<boolean>(false);
     const [isAirbnb, setIsAirbnb] = useState<boolean>(false);
     const [isPriceInfoModalOpen, setIsPriceInfoModalOpen] = useState<boolean>(false);
-    const [isVerificationCodeModalOpen, setIsVerificationCodeModalOpen] = useState<boolean>(false);
+    const [isVerificationModalOpen, setIsVerificationModalOpen] = useState<boolean>(false);
+    const [userPhone, setUserPhone] = useState<string>("");
     const [viewMonth, setViewMonth] = useState<Date>(() => {
         const d = new Date();
         d.setDate(1);
@@ -274,14 +275,59 @@ export default function PriceCalculator() {
 
     const handleOrderServices = (e: React.FormEvent) => {
         e.preventDefault();
-        setIsVerificationCodeModalOpen(true);
+        setIsVerificationModalOpen(true);
+    };
+
+    const handlePhoneSubmit = async (phone: string) => {
+        try {
+            setUserPhone(phone);
+            
+            // Отправляем код верификации
+            const response = await fetch('/api/verification/send-code', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ phone }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Failed to send verification code');
+            }
+            
+            // В режиме разработки показываем код в консоли (если API вернул код)
+            if (data.code) {
+                console.log('Verification code:', data.code);
+            }
+        } catch (error) {
+            console.error('Error sending verification code:', error);
+            alert(error instanceof Error ? error.message : 'Failed to send verification code. Please try again.');
+            throw error;
+        }
     };
 
     const handleVerifyCode = async (code: string) => {
-        // Здесь будет логика проверки кода
-        console.log('Verification code:', code);
-        
         try {
+            // Проверяем код верификации
+            const verifyResponse = await fetch('/api/verification/verify-code', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ 
+                    phone: userPhone,
+                    code: code 
+                }),
+            });
+
+            const verifyData = await verifyResponse.json();
+
+            if (!verifyResponse.ok) {
+                throw new Error(verifyData.error || 'Invalid verification code');
+            }
+
             // Собираем данные заказа
             const orderData = {
                 cleaning: cleaningLabel,
@@ -296,6 +342,7 @@ export default function PriceCalculator() {
                 isAirbnb: isAirbnb,
                 selectedAddons: Object.keys(selectedAddons).filter(key => selectedAddons[key]),
                 totalPrice: totalPrice,
+                phone: userPhone,
                 description: `${cleaningLabel} - ${propertyType === 'apartment' ? 'Apartment' : propertyType === 'house' ? 'House' : 'Townhouse'} (${area} sqft, ${bedrooms} bed, ${bathrooms} bath)`,
             };
 
@@ -318,6 +365,9 @@ export default function PriceCalculator() {
                 throw new Error(data.error || 'Failed to create checkout session');
             }
 
+            // Закрываем модальное окно верификации
+            setIsVerificationModalOpen(false);
+
             // Перенаправляем на Stripe Checkout
             if (data.url) {
                 window.location.href = data.url;
@@ -327,7 +377,7 @@ export default function PriceCalculator() {
         } catch (error) {
             console.error('Checkout error:', error);
             alert(error instanceof Error ? error.message : 'Failed to proceed to payment. Please try again.');
-            setIsVerificationCodeModalOpen(false);
+            setIsVerificationModalOpen(false);
             throw error;
         }
     };
@@ -811,9 +861,13 @@ export default function PriceCalculator() {
                 isOpen={isPriceInfoModalOpen} 
                 onClose={() => setIsPriceInfoModalOpen(false)} 
             />
-            <VerificationCodeModal 
-                isOpen={isVerificationCodeModalOpen} 
-                onClose={() => setIsVerificationCodeModalOpen(false)}
+            <VerificationModal 
+                isOpen={isVerificationModalOpen} 
+                onClose={() => {
+                    setIsVerificationModalOpen(false);
+                    setUserPhone("");
+                }}
+                onPhoneSubmit={handlePhoneSubmit}
                 onVerify={handleVerifyCode}
             />
         </section>

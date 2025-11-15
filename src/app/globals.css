@@ -65,6 +65,20 @@
   opacity: 0.7;
 }
 
+/* All buttons should have pointer cursor */
+.mil-btn:not(:disabled) {
+  cursor: pointer !important;
+}
+
+.mil-btn:disabled {
+  cursor: not-allowed !important;
+}
+
+/* Close popup buttons should have pointer cursor */
+.mil-close-popup {
+  cursor: pointer !important;
+}
+
 /* Right buttons frame */
 .mil-right-buttons-frame {
   pointer-events: none;
@@ -1126,4 +1140,667 @@ body.mil-payment-page-active .mil-right-buttons-frame {
 
 .mil-airbnb-checkbox .mil-checkbox-checkmark {
   display: none !important; /* Hide the checkmark indicator */
+}
+
+/* Unified Verification Modal Styles */
+.mil-verification-modal {
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(135, 146, 164, 0.1);
+    -webkit-backdrop-filter: blur(5rem);
+    backdrop-filter: blur(5rem);
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    -webkit-transition: opacity 0.3s ease;
+    transition: opacity 0.3s ease;
+}
+
+.mil-verification-modal .mil-verification-modal-container {
+    position: relative;
+    width: 100%;
+    max-width: 70rem;
+}
+
+.mil-verification-modal .mil-verification-modal-container .mil-close-popup {
+    background-color: red;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    position: absolute;
+    z-index: 10001;
+    top: -1rem;
+    right: -1rem;
+    color: #fff;
+    font-size: 2rem;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    cursor: pointer !important;
+    opacity: 0;
+    -webkit-transform: scale(0) rotate(-180deg);
+    transform: scale(0) rotate(-180deg);
+    -webkit-transition: all 0.3s ease;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.mil-verification-modal .mil-verification-modal-container .mil-close-popup:hover {
+    -webkit-transform: scale(1.1) rotate(90deg);
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+}
+
+.mil-verification-modal .mil-verification-modal-window {
+    width: 100%;
+    position: relative;
+    background-color: #fff;
+    border-radius: 1rem;
+    padding: 4rem;
+    -webkit-transform: scale(0.95);
+    transform: scale(0.95);
+    opacity: 0;
+    -webkit-transition: all 0.3s ease;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.mil-verification-modal .mil-verification-modal-window .mil-verification-modal-content {
+    position: relative;
+    text-align: center;
+}
+
+.mil-verification-modal.mil-active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.mil-verification-modal.mil-active .mil-verification-modal-window {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+    opacity: 1;
+}
+
+.mil-verification-modal.mil-active .mil-verification-modal-container .mil-close-popup {
+    opacity: 1;
+    -webkit-transform: scale(1) rotate(0deg);
+    transform: scale(1) rotate(0deg);
+}
+
+/* Resend Code Link */
+.mil-resend-code-container {
+    text-align: center;
+}
+
+.mil-resend-code-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: none;
+    border: none;
+    color: #5a8cf5;
+    font-size: 1.6rem;
+    font-weight: 500;
+    cursor: pointer !important;
+    font-family: "Outfit", sans-serif;
+    transition: all 0.2s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+}
+
+.mil-resend-code-link:hover:not(:disabled) {
+    color: #7AA3FF;
+    background-color: #f8f9fa;
+}
+
+.mil-resend-code-link:disabled {
+    opacity: 0.5;
+    cursor: not-allowed !important;
+}
+
+.mil-resend-code-link i {
+    font-size: 1.4rem;
+}
+
+/* Phone input field in verification modal */
+.mil-verification-modal .mil-phone-input-wrapper {
+    position: relative;
+    max-width: 40rem;
+    margin: 0 auto;
+}
+
+.mil-verification-modal .mil-phone-input-field {
+    width: 100%;
+    height: 7rem;
+    border: 2px solid #e4e7eb;
+    border-radius: 1rem;
+    background-color: #fff;
+    padding: 0 5rem 0 2rem;
+    font-size: 2rem;
+    font-weight: 500;
+    color: #323842;
+    -webkit-transition: all 0.2s ease;
+    transition: all 0.2s ease;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    font-family: "Outfit", sans-serif;
+}
+
+.mil-verification-modal .mil-phone-input-field:focus {
+    border-color: #5a8cf5;
+    background-color: #f8f9fa;
+    -webkit-box-shadow: 0 0 0 3px rgba(90, 140, 245, 0.1);
+    box-shadow: 0 0 0 3px rgba(90, 140, 245, 0.1);
+}
+
+.mil-verification-modal .mil-phone-input-field:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.mil-verification-modal .mil-phone-icon {
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    color: #8792a4;
+    font-size: 2rem;
+    pointer-events: none;
+}
+
+/* Code inputs in verification modal */
+.mil-verification-modal .mil-code-inputs-container {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 auto;
+    max-width: 50rem;
+}
+
+.mil-verification-modal .mil-code-input {
+    width: 5.5rem;
+    height: 5.5rem;
+    border: 2px solid #e4e7eb;
+    border-radius: 1rem;
+    background-color: #fff;
+    text-align: center;
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: #323842;
+    line-height: 5.5rem;
+    padding: 0;
+    -webkit-transition: all 0.2s ease;
+    transition: all 0.2s ease;
+    outline: none;
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+    appearance: none;
+}
+
+.mil-verification-modal .mil-code-input::-webkit-outer-spin-button,
+.mil-verification-modal .mil-code-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+.mil-verification-modal .mil-code-input:focus {
+    border-color: #5a8cf5;
+    background-color: #f8f9fa;
+    -webkit-box-shadow: 0 0 0 3px rgba(90, 140, 245, 0.1);
+    box-shadow: 0 0 0 3px rgba(90, 140, 245, 0.1);
+}
+
+.mil-verification-modal .mil-code-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media screen and (max-width: 768px) {
+    .mil-verification-modal {
+        padding: 1rem;
+    }
+    .mil-verification-modal .mil-verification-modal-container .mil-close-popup {
+        top: -0.5rem;
+        right: -0.5rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        font-size: 1.5rem;
+    }
+    .mil-verification-modal .mil-verification-modal-window {
+        padding: 3rem 2rem 2rem;
+    }
+    .mil-verification-modal .mil-phone-input-field {
+        height: 6rem;
+        font-size: 1.8rem;
+        padding: 0 4.5rem 0 1.5rem;
+    }
+    .mil-verification-modal .mil-phone-icon {
+        right: 1.5rem;
+        font-size: 1.8rem;
+    }
+    .mil-verification-modal .mil-code-inputs-container {
+        gap: 0.6rem;
+        max-width: 100%;
+    }
+    .mil-verification-modal .mil-code-input {
+        width: 4rem;
+        height: 4rem;
+        font-size: 2rem;
+        border-radius: 0.8rem;
+        line-height: 4rem;
+    }
+}
+
+/* Phone Input Modal Styles */
+.mil-phone-input-popup {
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(135, 146, 164, 0.1);
+    -webkit-backdrop-filter: blur(5rem);
+    backdrop-filter: blur(5rem);
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    -webkit-transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.mil-phone-input-popup .mil-phone-input-container {
+    position: relative;
+    width: 100%;
+    max-width: 70rem;
+}
+
+.mil-phone-input-popup .mil-phone-input-container .mil-close-popup {
+    background-color: red;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    position: absolute;
+    z-index: 10001;
+    top: -1rem;
+    right: -1rem;
+    color: #fff;
+    font-size: 2rem;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    cursor: pointer;
+    opacity: 0;
+    -webkit-transform: scale(0) rotate(-180deg);
+    transform: scale(0) rotate(-180deg);
+    -webkit-transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.mil-phone-input-popup .mil-phone-input-container .mil-close-popup:hover {
+    -webkit-transform: scale(1.1) rotate(90deg);
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+}
+
+.mil-phone-input-popup .mil-phone-input-window {
+    width: 100%;
+    position: relative;
+    background-color: #fff;
+    border-radius: 1rem;
+    padding: 4rem;
+    -webkit-transform: scale(0.9) translateY(3rem);
+    transform: scale(0.9) translateY(3rem);
+    opacity: 0;
+    -webkit-transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    -webkit-transition-delay: 0;
+    transition-delay: 0;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.mil-phone-input-popup .mil-phone-input-window .mil-phone-input-content {
+    position: relative;
+    text-align: center;
+}
+
+.mil-phone-input-popup .mil-phone-input-window .mil-phone-input-content h3 {
+    color: #323842;
+}
+
+.mil-phone-input-popup .mil-phone-input-window .mil-phone-input-content .mil-phone-input-wrapper {
+    position: relative;
+    max-width: 40rem;
+    margin: 0 auto;
+}
+
+.mil-phone-input-popup .mil-phone-input-window .mil-phone-input-content .mil-phone-input-field {
+    width: 100%;
+    height: 7rem;
+    border: 2px solid #e4e7eb;
+    border-radius: 1rem;
+    background-color: #fff;
+    padding: 0 5rem 0 2rem;
+    font-size: 2rem;
+    font-weight: 500;
+    color: #323842;
+    -webkit-transition: all 0.2s ease;
+    transition: all 0.2s ease;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    font-family: "Outfit", sans-serif;
+}
+
+.mil-phone-input-popup .mil-phone-input-window .mil-phone-input-content .mil-phone-input-field:focus {
+    border-color: #5a8cf5;
+    background-color: #f8f9fa;
+    -webkit-box-shadow: 0 0 0 3px rgba(90, 140, 245, 0.1);
+    box-shadow: 0 0 0 3px rgba(90, 140, 245, 0.1);
+}
+
+.mil-phone-input-popup .mil-phone-input-window .mil-phone-input-content .mil-phone-input-field:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.mil-phone-input-popup .mil-phone-input-window .mil-phone-input-content .mil-phone-icon {
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    color: #8792a4;
+    font-size: 2rem;
+    pointer-events: none;
+}
+
+.mil-phone-input-popup .mil-phone-input-window .mil-phone-input-content form button {
+    margin-top: 4rem;
+}
+
+.mil-phone-input-popup.mil-active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.mil-phone-input-popup.mil-active .mil-phone-input-window {
+    -webkit-transform: scale(1) translateY(0);
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    -webkit-transition-delay: 0s;
+    transition-delay: 0s;
+}
+
+.mil-phone-input-popup.mil-active .mil-phone-input-container .mil-close-popup {
+    opacity: 1;
+    -webkit-transform: scale(1) rotate(0deg);
+    transform: scale(1) rotate(0deg);
+    -webkit-transition-delay: 0s;
+    transition-delay: 0s;
+}
+
+@media screen and (max-width: 768px) {
+    .mil-phone-input-popup {
+        padding: 1rem;
+    }
+    .mil-phone-input-popup .mil-phone-input-container .mil-close-popup {
+        top: -0.5rem;
+        right: -0.5rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        font-size: 1.5rem;
+    }
+    .mil-phone-input-popup .mil-phone-input-window {
+        padding: 3rem 2rem 2rem;
+    }
+    .mil-phone-input-popup .mil-phone-input-window .mil-phone-input-content .mil-phone-input-field {
+        height: 6rem;
+        font-size: 1.8rem;
+        padding: 0 4.5rem 0 1.5rem;
+    }
+    .mil-phone-input-popup .mil-phone-input-window .mil-phone-input-content .mil-phone-icon {
+        right: 1.5rem;
+        font-size: 1.8rem;
+    }
+    .mil-phone-input-popup .mil-phone-input-window .mil-phone-input-content form button {
+        margin-top: 3rem;
+    }
+}
+
+/* Step Indicator Styles */
+.mil-step-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.mil-step {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.mil-step-circle {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e4e7eb;
+    color: #8792a4;
+    font-size: 1.6rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+    z-index: 2;
+}
+
+.mil-step.mil-active .mil-step-circle {
+    background-color: #5a8cf5;
+    color: #fff;
+    border-color: #5a8cf5;
+    box-shadow: 0 0 0 4px rgba(90, 140, 245, 0.1);
+    transform: scale(1.1);
+}
+
+.mil-step.mil-completed .mil-step-circle {
+    background-color: #10b981;
+    color: #fff;
+    border-color: #10b981;
+}
+
+.mil-step.mil-completed .mil-step-circle i {
+    font-size: 1.4rem;
+}
+
+.mil-step-line {
+    width: 8rem;
+    height: 0.2rem;
+    background-color: #e4e7eb;
+    margin: 0 0.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.mil-step.mil-completed .mil-step-line {
+    background-color: #10b981;
+}
+
+@media screen and (max-width: 768px) {
+    .mil-step-circle {
+        width: 3.5rem;
+        height: 3.5rem;
+        font-size: 1.4rem;
+    }
+    .mil-step-line {
+        width: 5rem;
+    }
+}
+
+/* Phone Display Styles */
+.mil-phone-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem 2rem;
+    background-color: #f8f9fa;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.mil-phone-display-icon {
+    color: #5a8cf5;
+    font-size: 1.8rem;
+}
+
+.mil-phone-display-text {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #323842;
+    flex: 1;
+    text-align: center;
+}
+
+.mil-change-phone-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    background-color: #fff;
+    border: 2px solid #e4e7eb;
+    border-radius: 0.8rem;
+    color: #5a8cf5;
+    font-size: 1.4rem;
+    font-weight: 500;
+    cursor: pointer !important;
+    transition: all 0.2s ease;
+    font-family: "Outfit", sans-serif;
+}
+
+.mil-change-phone-btn:hover:not(:disabled) {
+    background-color: #f3f4f6;
+    border-color: #5a8cf5;
+    transform: translateY(-1px);
+}
+
+.mil-change-phone-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.mil-change-phone-btn i {
+    font-size: 1.2rem;
+}
+
+/* Verification Actions Styles */
+.mil-verification-actions {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: center;
+    margin-top: 5rem;
+    flex-wrap: wrap;
+}
+
+.mil-back-btn {
+    order: -1;
+    background-color: transparent !important;
+    border: none !important;
+    color: #5a8cf5 !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+}
+
+.mil-back-btn:hover:not(:disabled) {
+    background-color: transparent !important;
+    color: #7AA3FF !important;
+    transform: translateX(-3px);
+}
+
+.mil-back-btn:disabled {
+    cursor: not-allowed !important;
+}
+
+.mil-back-btn i {
+    margin-right: 1rem;
+    margin-left: 0;
+}
+
+@media screen and (max-width: 768px) {
+    .mil-verification-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .mil-verification-actions .mil-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .mil-phone-display {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .mil-phone-display-text {
+        width: 100%;
+    }
+    
+    .mil-change-phone-btn {
+        width: 100%;
+        justify-content: center;
+    }
 }
