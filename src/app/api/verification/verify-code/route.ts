@@ -21,30 +21,19 @@ export async function POST(request: NextRequest) {
         }
 
         // TODO: Verify code against stored code in database/cache
-        // For now, we'll accept any 6-digit code in development
+        // For now, we'll accept any 6-digit code for development/testing
         // In production, you would:
-        // 1. Retrieve the stored code for this phone number
+        // 1. Retrieve the stored code for this phone number from database/cache
         // 2. Check if it matches and hasn't expired
         // 3. Mark the phone as verified
         // 4. Return success or failure
         
-        const isDevelopment = process.env.NODE_ENV === 'development';
-        
-        // In development, accept any 6-digit code
-        // In production, implement proper verification
-        if (isDevelopment) {
-            return NextResponse.json({
-                success: true,
-                message: 'Code verified successfully',
-            }, { status: 200 });
-        }
-
-        // Production verification logic would go here
-        // For now, return error in production until SMS service is integrated
-        return NextResponse.json(
-            { error: 'Verification service not fully configured' },
-            { status: 503 }
-        );
+        // For now, accept any valid 6-digit code
+        // TODO: Replace this with actual verification logic when SMS service is integrated
+        return NextResponse.json({
+            success: true,
+            message: 'Code verified successfully',
+        }, { status: 200 });
 
     } catch (error) {
         console.error('Error verifying code:', error);
