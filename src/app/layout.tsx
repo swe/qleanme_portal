@@ -4,7 +4,6 @@ import "./globals.css";
 import "./../styles/MilAdditions.css"
 import "./../styles/BootstrapGrid.css"
 import RightButtons from "@/components/RightButtons";
-import GlobalLoader from "@/components/GlobalLoader";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -44,7 +43,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="mil-tp-invert antialiased" suppressHydrationWarning>
-        <GlobalLoader />
         <div className="mil-body-isolation">
           {children}
           <RightButtons />
