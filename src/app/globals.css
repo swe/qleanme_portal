@@ -801,3 +801,221 @@
 .mil-airbnb-checkbox .mil-checkbox-checkmark {
   display: none !important; /* Hide the checkmark indicator */
 }
+
+/* ============================================
+   Global Loader Styles
+   ============================================ */
+.mil-global-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: all;
+}
+
+.mil-loader-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(237, 206, 41, 0.15) 0%,
+    rgba(90, 140, 245, 0.15) 50%,
+    rgba(237, 206, 41, 0.15) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.mil-loader-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  padding: 6rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 10rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  max-width: 60rem;
+  width: 90%;
+}
+
+.mil-loader-logo {
+  position: relative;
+  z-index: 2;
+}
+
+.mil-loader-logo img {
+  width: 100%;
+  height: auto;
+  max-width: 20rem;
+}
+
+.mil-loader-progress-container {
+  width: 100%;
+  max-width: 40rem;
+}
+
+.mil-loader-progress-track {
+  width: 100%;
+  height: 0.6rem;
+  background-color: #f3f4f6;
+  border-radius: 1rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.mil-loader-progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #EDCE29 0%,
+    #5A8CF5 50%,
+    #EDCE29 100%
+  );
+  background-size: 200% 100%;
+  border-radius: 1rem;
+  position: relative;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.mil-loader-text {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #323842;
+}
+
+.mil-loader-label {
+  color: #8792a4;
+}
+
+.mil-loader-percent {
+  color: #5A8CF5;
+  min-width: 4rem;
+  text-align: right;
+}
+
+.mil-loader-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  border-radius: 10rem;
+  pointer-events: none;
+}
+
+.mil-loader-particle {
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #EDCE29, #5A8CF5);
+  opacity: 0.6;
+  top: 50%;
+  left: 50%;
+}
+
+@media (max-width: 768px) {
+  .mil-loader-content {
+    padding: 4rem 3rem;
+    gap: 3rem;
+  }
+
+  .mil-loader-logo img {
+    max-width: 15rem;
+  }
+
+  .mil-loader-text {
+    font-size: 1.6rem;
+  }
+}
+
+/* ============================================
+   Page Transition Styles
+   ============================================ */
+.mil-page-transition-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  will-change: opacity, transform, filter;
+}
+
+/* Smooth page transitions */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Prevent flash of unstyled content during transitions */
+body {
+  overflow-x: hidden;
+}
+
+/* Loading state for page transitions */
+.mil-page-transition-wrapper[data-loading="true"] {
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Page loading indicator during navigation */
+.mil-page-loading-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.3rem;
+  z-index: 999998;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.mil-page-loading-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #EDCE29 0%,
+    #5A8CF5 50%,
+    #EDCE29 100%
+  );
+  background-size: 200% 100%;
+  animation: loading-slide 0.6s ease-in-out;
+  transform-origin: left;
+}
+
+@keyframes loading-slide {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}

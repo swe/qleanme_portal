@@ -12,7 +12,11 @@ const REVIEW_PHOTOS = [
     '/img/reviews/sarah.png',
 ];
 
-export default function Hero() {
+interface HeroProps {
+    onDiscountCardClick?: () => void;
+}
+
+export default function Hero({ onDiscountCardClick }: HeroProps) {
     const cities = ['Coquitlam', 'Burnaby', 'Vancouver', 'Surrey', 'Richmond', 'Port Moody'];
     const [currentCityIndex, setCurrentCityIndex] = useState(0);
     const [isVisible, setIsVisible] = useState(true);
@@ -162,7 +166,11 @@ export default function Hero() {
                                 </div>
                             </div>
                             <div className="col-lg-12 col-xxl-5 mil-mb-15">
-                                <div className="mil-discount-card mil-hover-move mil-call-popup">
+                                <div 
+                                    className="mil-discount-card mil-hover-move mil-call-popup"
+                                    onClick={onDiscountCardClick}
+                                    style={{ cursor: 'pointer' }}
+                                >
                                     <div className="mil-text-part mil-aic mil-bg-a-1">
                                         <div className="mil-aic">
                                             <div className="mil-dscnt-star mil-invert">

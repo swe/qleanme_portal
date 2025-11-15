@@ -3,6 +3,7 @@
 
 import { useMemo, useState, useEffect } from 'react';
 import Image from 'next/image';
+import PriceInfoModal from './PriceInfoModal';
 
 type PropertyType = 'apartment' | 'house' | 'townhouse';
 
@@ -57,6 +58,7 @@ export default function PriceCalculator() {
     const [isDateOpen, setIsDateOpen] = useState<boolean>(false);
     const [isTimeOpen, setIsTimeOpen] = useState<boolean>(false);
     const [isAirbnb, setIsAirbnb] = useState<boolean>(false);
+    const [isPriceInfoModalOpen, setIsPriceInfoModalOpen] = useState<boolean>(false);
     const [viewMonth, setViewMonth] = useState<Date>(() => {
         const d = new Date();
         d.setDate(1);
@@ -714,31 +716,39 @@ export default function PriceCalculator() {
                         <div className="mil-total-price mil-bg-m-4 mil-br-md">
                             <div className="row mil-jcb mil-aic">
                                 <div className="col-12 col-md-6 mil-mb-30">
-                                    <div className="mil-jcs mil-ais">
-                                        <i className="fa-solid fa-info-circle mil-bg-a-1 mil-br-f mil-m-1 mil-mr-15 mil-info-icon"></i>
-                                        <p>
-                                            If you didn’t find what you need, use the{' '}
-                                            <a href="#contact" className="mil-text-link mil-a-2">contact form</a>
-                                            {' '}and we’ll tailor the service for you.
-                                        </p>
-                                    </div>
+                                    <p className="mil-m-1">
+                                        If you didn't find what you need, use the{' '}
+                                        <a href="#contact" className="mil-text-link mil-a-2">contact form</a>
+                                        {' '}and we'll tailor the service for you.
+                                    </p>
                                 </div>
-                                <div className="col-12 col-md-6 mil-jce mil-sm-jcs mil-mb-30">
-                                    <div className="mil-tp-frame">
-                                        <span className="mil-price-number mil-m-1 mil-fs-18 mil-fw-600">
+                                <div className="col-12 col-md-4 mil-jcc mil-sm-jcs mil-mb-30">
+                                    <div className="mil-aic">
+                                        <span className="mil-price-number mil-m-1 mil-fs-18 mil-fw-600 mil-mr-15">
                                             Total price: <span className="mil-fs-36 mil-a-2">$</span> <span id="total-price" className="mil-fs-36">{totalPrice}</span>
                                         </span>
-                                        <button type="submit" className="mil-btn mil-br-xl mil-icon-btn mil-order-cta">
-                                            <span>Order Services</span>
-                                            <i className="fa-solid fa-broom mil-bg-m-4 mil-a-2"></i>
-                                        </button>
+                                        <i 
+                                            className="fa-solid fa-circle-question mil-br-f mil-a-2 mil-m-1" 
+                                            style={{ cursor: 'pointer' }}
+                                            onClick={() => setIsPriceInfoModalOpen(true)}
+                                        ></i>
                                     </div>
+                                </div>
+                                <div className="col-12 col-md-2 mil-jce mil-sm-jcs mil-mb-30">
+                                    <button type="submit" className="mil-btn mil-br-xl mil-icon-btn mil-order-cta">
+                                        <span>Order Services</span>
+                                        <i className="fa-solid fa-broom mil-bg-m-4 mil-a-2"></i>
+                                    </button>
                                 </div>
                             </div>
                         </div>
                     </form>
                 </div>
             </div>
+            <PriceInfoModal 
+                isOpen={isPriceInfoModalOpen} 
+                onClose={() => setIsPriceInfoModalOpen(false)} 
+            />
         </section>
     );
 }

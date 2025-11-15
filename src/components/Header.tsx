@@ -18,6 +18,10 @@ export default function Header() {
     const isDeepPage = pathname === '/deep';
     const isMovingPage = pathname === '/moving';
 
+    // Определяем, на странице ли About или Contact
+    const isAboutPage = pathname === '/about';
+    const isContactPage = pathname === '/contact';
+
     useEffect(() => {
         // Эффект скролла - изменение стилей при прокрутке
         const handleScroll = () => {
@@ -63,21 +67,21 @@ export default function Header() {
                             <li className={`mil-has-children ${isRegularPage || isDeepPage || isMovingPage ? 'mil-current' : ''}`}>
                                 <Link href="/services" onClick={closeMenu}>Services</Link>
                                 <ul>
-                                    <li>
+                                    <li className={isRegularPage ? 'mil-current' : ''}>
                                         <Link href="/regular" onClick={closeMenu}>Regular Cleaning</Link>
                                     </li>
-                                    <li>
+                                    <li className={isDeepPage ? 'mil-current' : ''}>
                                         <Link href="/deep" onClick={closeMenu}>Deep Cleaning</Link>
                                     </li>
-                                    <li>
+                                    <li className={isMovingPage ? 'mil-current' : ''}>
                                         <Link href="/moving" onClick={closeMenu}>Move In/Out Cleaning</Link>
                                     </li>
                                 </ul>
                             </li>
-                            <li>
+                            <li className={isAboutPage ? 'mil-current' : ''}>
                                 <Link href="/about" onClick={closeMenu}>About</Link>
                             </li>
-                            <li>
+                            <li className={isContactPage ? 'mil-current' : ''}>
                                 <Link href="/contact" onClick={closeMenu}>Contact</Link>
                             </li>
                         </ul>
