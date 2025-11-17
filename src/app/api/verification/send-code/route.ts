@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { signInWithPhone, formatPhoneToE164 } from '@/lib/supabase';
 
 export async function POST(request: NextRequest) {
     try {
@@ -12,40 +13,61 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // Validate phone number format (should be +1 (XXX) XXX-XXXX)
+        // Validate phone number format
         const digits = phone.replace(/\D/g, "").replace(/^1/, "");
         if (digits.length !== 10) {
             return NextResponse.json(
-                { error: 'Invalid phone number format' },
+                { error: 'Invalid phone number format. Please enter a valid 10-digit phone number.' },
                 { status: 400 }
             );
         }
 
-        // TODO: Integrate with SMS service (Twilio, AWS SNS, etc.)
-        // For now, we'll generate a code and log it (in production, send via SMS)
-        const verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
-        
-        // In production, you would:
-        // 1. Store the code in a database/cache with phone number and expiration
-        // 2. Send SMS via Twilio, AWS SNS, or similar service
-        // 3. Return success response
-        
-        console.log(`Verification code for ${phone}: ${verificationCode}`);
-        
-        // For development: you might want to return the code in development mode
-        // In production, never return the code in the response
-        const isDevelopment = process.env.NODE_ENV === 'development';
+        // Convert phone to E.164 format for Supabase
+        const e164Phone = formatPhoneToE164(phone);
+        console.log('📱 Sending OTP to:', e164Phone);
+
+        // Send OTP via Supabase Auth
+        const result = await signInWithPhone(e164Phone, 'client'); // Default to client for web portal
+
+        if (result.error) {
+            console.error('❌ Phone submission error:', result.error);
+            
+            // Handle specific Supabase errors
+            let errorMessage = 'Failed to send verification code. Please try again.';
+            
+            if (result.error instanceof Error) {
+                const errorMsg = result.error.message.toLowerCase();
+                if (errorMsg.includes('for security purposes') || errorMsg.includes('rate limit')) {
+                    errorMessage = 'Please wait a moment before requesting another code.';
+                } else if (errorMsg.includes('phone number not confirmed') || errorMsg.includes('not allowed')) {
+                    errorMessage = 'This phone number is not allowed. Please contact support.';
+                } else {
+                    errorMessage = result.error.message;
+                }
+            } else if (typeof result.error === 'object' && result.error !== null) {
+                const errorObj = result.error as any;
+                if (errorObj.message) {
+                    errorMessage = errorObj.message;
+                }
+            }
+            
+            return NextResponse.json(
+                { error: errorMessage },
+                { status: 400 }
+            );
+        }
+
+        console.log('✅ Verification code sent successfully');
         
         return NextResponse.json({
             success: true,
             message: 'Verification code sent',
-            ...(isDevelopment && { code: verificationCode }), // Only in development
         }, { status: 200 });
 
     } catch (error) {
-        console.error('Error sending verification code:', error);
+        console.error('💥 Error sending verification code:', error);
         return NextResponse.json(
-            { error: 'Internal server error' },
+            { error: 'Internal server error. Please try again later.' },
             { status: 500 }
         );
     }

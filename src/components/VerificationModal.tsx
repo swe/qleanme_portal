@@ -1,15 +1,16 @@
 'use client';
 
 import { useState, useCallback, useRef, useEffect } from 'react';
+import Image from 'next/image';
 
 interface VerificationModalProps {
     isOpen: boolean;
     onClose: () => void;
     onPhoneSubmit: (phone: string) => Promise<void>;
-    onVerify: (code: string) => Promise<void>;
+    onVerify: (code: string) => Promise<{ userExists?: boolean }>;
 }
 
-type Step = 'phone' | 'verification';
+type Step = 'phone' | 'verification' | 'app-download';
 
 export default function VerificationModal({ isOpen, onClose, onPhoneSubmit, onVerify }: VerificationModalProps) {
     const [step, setStep] = useState<Step>('phone');
@@ -20,8 +21,8 @@ export default function VerificationModal({ isOpen, onClose, onPhoneSubmit, onVe
     const phoneInputRef = useRef<HTMLInputElement>(null);
     const codeInputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
-    const totalSteps = 2;
-    const currentStep = step === 'phone' ? 1 : 2;
+    const totalSteps = 3;
+    const currentStep = step === 'phone' ? 1 : step === 'verification' ? 2 : 3;
 
     // Форматирование телефона в формат +1 (XXX) XXX-XXXX
     const formatUsPhone = useCallback((raw: string) => {
@@ -195,7 +196,14 @@ export default function VerificationModal({ isOpen, onClose, onPhoneSubmit, onVe
         if (fullCode.length === 6) {
             setIsLoading(true);
             try {
-                await onVerify(fullCode);
+                const result = await onVerify(fullCode);
+                // If user already exists, show app download step
+                if (result?.userExists) {
+                    setIsLoading(false);
+                    setStep('app-download');
+                }
+                // Otherwise, the parent component will handle the success (e.g., proceed to checkout)
+                // Don't reset loading here - let parent handle it
             } catch (error) {
                 console.error('Verification error:', error);
                 setIsLoading(false);
@@ -351,6 +359,53 @@ export default function VerificationModal({ isOpen, onClose, onPhoneSubmit, onVe
                                         </button>
                                     </div>
                                 </form>
+                            </>
+                        )}
+
+                        {/* App Download Step */}
+                        {step === 'app-download' && (
+                            <>
+                                <h3 className="mil-fs-32 mil-mb-40">Download Our App</h3>
+                                <p className="mil-fs-18 mil-mb-30 mil-opacity-7" style={{ textAlign: 'center', lineHeight: '1.6' }}>
+                                    We apologize, but we only allow the first order to be placed through our website. 
+                                    To create additional orders, please download our mobile app.
+                                </p>
+                                <div style={{ 
+                                    display: 'flex', 
+                                    flexDirection: 'column', 
+                                    gap: '1.5rem',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    marginTop: '2rem',
+                                    marginBottom: '2rem'
+                                }}>
+                                    <a 
+                                        href="#" 
+                                        onClick={(e) => e.preventDefault()}
+                                        style={{ display: 'inline-block' }}
+                                    >
+                                        <Image
+                                            src="/img/GooglePlay.svg"
+                                            alt="Download on Google Play"
+                                            width={180}
+                                            height={60}
+                                            style={{ height: 'auto', maxWidth: '100%' }}
+                                        />
+                                    </a>
+                                    <a 
+                                        href="#" 
+                                        onClick={(e) => e.preventDefault()}
+                                        style={{ display: 'inline-block' }}
+                                    >
+                                        <Image
+                                            src="/img/AppStore.svg"
+                                            alt="Download on App Store"
+                                            width={180}
+                                            height={60}
+                                            style={{ height: 'auto', maxWidth: '100%' }}
+                                        />
+                                    </a>
+                                </div>
                             </>
                         )}
                     </div>

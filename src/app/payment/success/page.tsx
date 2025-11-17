@@ -9,22 +9,96 @@ function PaymentSuccessContent() {
     const sessionId = searchParams.get('session_id');
     const [isLoading, setIsLoading] = useState(true);
     const [isAnimated, setIsAnimated] = useState(false);
+    const [orderCreated, setOrderCreated] = useState(false);
 
     useEffect(() => {
         // Скрываем кнопки чата на странице оплаты
         document.body.classList.add('mil-payment-page-active');
         
-        // Здесь можно проверить статус платежа через API
-        if (sessionId) {
-            console.log('Payment successful. Session ID:', sessionId);
-            setTimeout(() => {
+        // Create order after successful payment
+        const createOrder = async () => {
+            if (!sessionId) {
                 setIsLoading(false);
                 setTimeout(() => setIsAnimated(true), 100);
-            }, 1000);
-        } else {
-            setIsLoading(false);
-            setTimeout(() => setIsAnimated(true), 100);
-        }
+                return;
+            }
+
+            try {
+                console.log('💳 Payment successful. Session ID:', sessionId);
+                
+                // Get session details from Stripe
+                const sessionResponse = await fetch(`/api/stripe/session?session_id=${sessionId}`);
+                if (!sessionResponse.ok) {
+                    throw new Error('Failed to get session details');
+                }
+                
+                const sessionData = await sessionResponse.json();
+                const orderData = sessionData.orderData;
+                const paymentIntentId = sessionData.paymentIntentId;
+                
+                // Get user session from localStorage (stored after verification)
+                const storedSession = localStorage.getItem('supabase_session');
+                if (!storedSession) {
+                    console.warn('⚠️ No stored session found, cannot create order');
+                    setIsLoading(false);
+                    setTimeout(() => setIsAnimated(true), 100);
+                    return;
+                }
+                
+                const session = JSON.parse(storedSession);
+                const userId = session.user?.id;
+                const accessToken = session.access_token;
+                
+                if (!userId || !accessToken) {
+                    console.warn('⚠️ Missing user ID or access token');
+                    setIsLoading(false);
+                    setTimeout(() => setIsAnimated(true), 100);
+                    return;
+                }
+                
+                // Create order in database
+                console.log('📝 Creating order in database...');
+                console.log('📝 Order data:', JSON.stringify(orderData, null, 2));
+                console.log('📝 User ID:', userId);
+                console.log('📝 Payment Intent ID:', paymentIntentId);
+                
+                const orderResponse = await fetch('/api/orders/create', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        userId,
+                        accessToken,
+                        orderData,
+                        paymentIntentId,
+                    }),
+                });
+                
+                const orderResult = await orderResponse.json();
+                
+                if (!orderResponse.ok) {
+                    console.error('❌ Error creating order:', orderResult);
+                    console.error('❌ Error details:', JSON.stringify(orderResult, null, 2));
+                    // Don't fail the page - order creation can be retried
+                } else {
+                    console.log('✅ Order created successfully:', orderResult.order?.id);
+                    console.log('✅ Full order data:', JSON.stringify(orderResult.order, null, 2));
+                    setOrderCreated(true);
+                    // Clear stored session after successful order creation
+                    localStorage.removeItem('supabase_session');
+                }
+                
+            } catch (error) {
+                console.error('💥 Error processing payment success:', error);
+                // Don't fail the page - user has already paid
+            } finally {
+                setIsLoading(false);
+                setTimeout(() => setIsAnimated(true), 100);
+            }
+        };
+
+        createOrder();
 
         return () => {
             document.body.classList.remove('mil-payment-page-active');

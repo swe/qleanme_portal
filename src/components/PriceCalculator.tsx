@@ -181,92 +181,67 @@ export default function PriceCalculator() {
     }, [cleaning, area, bedrooms, bathrooms, otherRooms]);
 
     const totalPrice = useMemo(() => {
-        // New formula for Regular cleaning
-        if (cleaning === 'regular') {
-            const r1 = bedrooms; // количество спален (минимум 1)
-            const r2 = bathrooms; // количество ванных (минимум 1)
-            const r3 = Math.max(0, otherRooms); // количество other rooms (минимум 0)
-            
-            // Calculate a: дополнительные блоки по 50 sqft
-            let a = 0;
-            if (area > getPresetArea) {
-                const difference = area - getPresetArea;
-                // Округляем вниз до ближайшего кратного 50
-                const roundedDifference = Math.floor(difference / 50) * 50;
-                a = roundedDifference / 50;
-            }
-            
-            let price: number;
-            
-            if (propertyType === 'townhouse') {
-                // Formula for Townhouse: Price = r1*35 + r2*35 + r3*15 + 10*a
-                price = r1 * 35 + r2 * 35 + r3 * 15 + 10 * a;
-            } else if (propertyType === 'apartment' || propertyType === 'house') {
-                // Check if Airbnb is selected
-                if (isAirbnb && r2 > 1) {
-                    // Formula for Airbnb with more than 1 bathroom: r1*30 + (r2-1)*30 + r3*15 + 10*a
-                    price = r1 * 30 + (r2 - 1) * 30 + r3 * 15 + 10 * a;
-                } else {
-                    // Formula for Apartment/House (or Airbnb with 1 bathroom): Price = r1*30 + r2*30 + r3*15 + 10*a
-                    price = r1 * 30 + r2 * 30 + r3 * 15 + 10 * a;
-                }
-            } else {
-                // Fallback to old calculation
-                const hourlyRate = hourlyRates[propertyType];
-                const basePrice = estimatedHours * hourlyRate;
-                price = basePrice;
-            }
-            
-            // Apply multipliers based on additional services
-            const hasPet = selectedAddons['pet'];
-            const hasAppliances = selectedAddons['appliances'];
-            const hasWindows = selectedAddons['windows'];
-            
-            const selectedCount = [hasPet, hasAppliances, hasWindows].filter(Boolean).length;
-            
-            if (selectedCount === 0) {
-                return price.toFixed(2);
-            } else if (selectedCount === 3) {
-                return (price * 1.5).toFixed(2);
-            } else if (selectedCount === 1) {
-                return (price * 1.2).toFixed(2);
-            } else if (selectedCount === 2) {
-                return (price * 1.4).toFixed(2);
-            }
-            
-            return price.toFixed(2);
+        // Base formula calculation (same for all cleaning types)
+        const r1 = bedrooms; // количество спален (минимум 1)
+        const r2 = bathrooms; // количество ванных (минимум 1)
+        const r3 = Math.max(0, otherRooms); // количество other rooms (минимум 0)
+        
+        // Calculate a: дополнительные блоки по 50 sqft
+        let a = 0;
+        if (area > getPresetArea) {
+            const difference = area - getPresetArea;
+            // Округляем вниз до ближайшего кратного 50
+            const roundedDifference = Math.floor(difference / 50) * 50;
+            a = roundedDifference / 50;
         }
         
-        // Old calculation for other cases
-        // Calculate base price: hours * hourly rate
-        const hourlyRate = hourlyRates[propertyType];
-        const basePrice = estimatedHours * hourlyRate;
+        let basePrice: number;
+        
+        if (propertyType === 'townhouse') {
+            // Formula for Townhouse: Price = r1*35 + r2*35 + r3*15 + 10*a
+            basePrice = r1 * 35 + r2 * 35 + r3 * 15 + 10 * a;
+        } else if (propertyType === 'apartment' || propertyType === 'house') {
+            // Check if Airbnb is selected
+            if (isAirbnb && r2 > 1) {
+                // Formula for Airbnb with more than 1 bathroom: r1*30 + (r2-1)*30 + r3*15 + 10*a
+                basePrice = r1 * 30 + (r2 - 1) * 30 + r3 * 15 + 10 * a;
+            } else {
+                // Formula for Apartment/House (or Airbnb with 1 bathroom): Price = r1*30 + r2*30 + r3*15 + 10*a
+                basePrice = r1 * 30 + r2 * 30 + r3 * 15 + 10 * a;
+            }
+        } else {
+            // Fallback to old calculation
+            const hourlyRate = hourlyRates[propertyType];
+            basePrice = estimatedHours * hourlyRate;
+        }
+        
+        // Apply cleaning type multipliers
+        let price = basePrice;
+        if (cleaning === 'deep') {
+            price = basePrice * 1.5; // Deep cleaning: 1.5x
+        } else if (cleaning === 'move') {
+            price = basePrice * 2; // Moving cleaning: 2x
+        }
+        // For 'regular', price stays as basePrice (1x)
         
         // Apply multipliers based on additional services
-        if (cleaning !== 'move') {
-            // Count selected additional services (pet, appliances, windows only)
-            const hasPet = selectedAddons['pet'];
-            const hasAppliances = selectedAddons['appliances'];
-            const hasWindows = selectedAddons['windows'];
-            
-            const selectedCount = [hasPet, hasAppliances, hasWindows].filter(Boolean).length;
-            
-            if (selectedCount === 0) {
-                // No additional services: base price only
-                return basePrice.toFixed(2);
-            } else if (selectedCount === 3) {
-                // All three services together: x1.5
-                return (basePrice * 1.5).toFixed(2);
-            } else if (selectedCount === 1) {
-                // One service: x1.2
-                return (basePrice * 1.2).toFixed(2);
-            } else if (selectedCount === 2) {
-                // Two services: x1.2 + x1.2 - base = x1.4
-                return (basePrice * 1.4).toFixed(2);
-            }
+        const hasPet = selectedAddons['pet'];
+        const hasAppliances = selectedAddons['appliances'];
+        const hasWindows = selectedAddons['windows'];
+        
+        const selectedCount = [hasPet, hasAppliances, hasWindows].filter(Boolean).length;
+        
+        if (selectedCount === 0) {
+            return price.toFixed(2);
+        } else if (selectedCount === 3) {
+            return (price * 1.5).toFixed(2);
+        } else if (selectedCount === 1) {
+            return (price * 1.2).toFixed(2);
+        } else if (selectedCount === 2) {
+            return (price * 1.4).toFixed(2);
         }
         
-        return basePrice.toFixed(2);
+        return price.toFixed(2);
     }, [cleaning, propertyType, bedrooms, bathrooms, otherRooms, area, getPresetArea, selectedAddons, estimatedHours, isAirbnb]);
 
     const toggleAddon = (id: string) => {
@@ -282,7 +257,7 @@ export default function PriceCalculator() {
         try {
             setUserPhone(phone);
             
-            // Отправляем код верификации
+            // Отправляем код верификации через Supabase Auth
             const response = await fetch('/api/verification/send-code', {
                 method: 'POST',
                 headers: {
@@ -297,20 +272,17 @@ export default function PriceCalculator() {
                 throw new Error(data.error || 'Failed to send verification code');
             }
             
-            // В режиме разработки показываем код в консоли (если API вернул код)
-            if (data.code) {
-                console.log('Verification code:', data.code);
-            }
+            console.log('✅ Verification code sent successfully');
         } catch (error) {
-            console.error('Error sending verification code:', error);
+            console.error('❌ Error sending verification code:', error);
             alert(error instanceof Error ? error.message : 'Failed to send verification code. Please try again.');
             throw error;
         }
     };
 
-    const handleVerifyCode = async (code: string) => {
+    const handleVerifyCode = async (code: string): Promise<{ userExists?: boolean }> => {
         try {
-            // Проверяем код верификации
+            // Проверяем код верификации через Supabase Auth
             const verifyResponse = await fetch('/api/verification/verify-code', {
                 method: 'POST',
                 headers: {
@@ -326,6 +298,14 @@ export default function PriceCalculator() {
 
             if (!verifyResponse.ok) {
                 throw new Error(verifyData.error || 'Invalid verification code');
+            }
+
+            console.log('✅ Phone verification successful');
+
+            // If user already exists, return early - VerificationModal will show app download step
+            if (verifyData.userExists) {
+                console.log('⚠️ User already exists - showing app download step');
+                return { userExists: true };
             }
 
             // Собираем данные заказа
@@ -365,6 +345,11 @@ export default function PriceCalculator() {
                 throw new Error(data.error || 'Failed to create checkout session');
             }
 
+            // Сохраняем сессию в localStorage для использования на странице success
+            if (verifyData.session) {
+                localStorage.setItem('supabase_session', JSON.stringify(verifyData.session));
+            }
+
             // Закрываем модальное окно верификации
             setIsVerificationModalOpen(false);
 
@@ -374,6 +359,9 @@ export default function PriceCalculator() {
             } else {
                 throw new Error('No checkout URL received');
             }
+
+            // Return success (user doesn't exist, proceeding to checkout)
+            return { userExists: false };
         } catch (error) {
             console.error('Checkout error:', error);
             alert(error instanceof Error ? error.message : 'Failed to proceed to payment. Please try again.');
