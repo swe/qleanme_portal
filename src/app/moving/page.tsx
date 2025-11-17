@@ -134,8 +134,8 @@ export default function MovingPage() {
                         <b className="mil-fs-24">03</b>
                     </div>
                     <BeforeAfterSlider 
-                        beforeImage="/img/a1.jpg"
-                        afterImage="/img/a2.jpg"
+                        beforeImage="/img/beforeafter/moving-before.png"
+                        afterImage="/img/beforeafter/moving-after.png"
                         beforeAlt="Before move-out cleaning"
                         afterAlt="After move-out cleaning"
                     />
