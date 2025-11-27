@@ -24,23 +24,56 @@ export async function GET() {
         }
 
         // Format private key properly for PEM format
-        // Handle escaped newlines (common in environment variables)
+        // Handle escaped newlines (common in environment variables like Vercel)
         privateKey = privateKey.replace(/\\n/g, '\n');
         
-        // Ensure the key has proper PEM headers if they're missing
-        if (!privateKey.includes('BEGIN')) {
-            // If key doesn't have headers, try to add them
-            // This handles cases where only the key content is provided
-            const keyContent = privateKey.replace(/\s+/g, '');
-            privateKey = `-----BEGIN PRIVATE KEY-----\n${keyContent.match(/.{1,64}/g)?.join('\n') || keyContent}\n-----END PRIVATE KEY-----`;
+        // Remove any existing whitespace/newlines to normalize
+        // Then rebuild the key in proper PEM format
+        const hasBeginHeader = privateKey.includes('-----BEGIN');
+        const hasEndHeader = privateKey.includes('-----END');
+        
+        // Extract the key content (remove headers and whitespace)
+        let keyContent = privateKey
+            .replace(/-----BEGIN[^-]+-----/g, '')
+            .replace(/-----END[^-]+-----/g, '')
+            .replace(/\s+/g, '') // Remove all whitespace
+            .trim();
+        
+        // If no key content found, try to use the original
+        if (!keyContent && !hasBeginHeader) {
+            keyContent = privateKey.replace(/\s+/g, '').trim();
         }
-
-        // Validate key format
-        if (!privateKey.includes('BEGIN PRIVATE KEY') || !privateKey.includes('END PRIVATE KEY')) {
-            console.error('Invalid private key format. Key should be in PEM format.');
+        
+        // Validate that we have key content
+        if (!keyContent) {
+            console.error('Invalid private key: No key content found');
             return NextResponse.json(
                 { 
-                    error: 'Invalid private key format. The key must be in PEM format (starting with -----BEGIN PRIVATE KEY-----).' 
+                    error: 'Invalid private key format. Please ensure your MAPKIT_PRIVATE_KEY is a valid PEM-formatted private key.',
+                    details: 'The key should start with "-----BEGIN PRIVATE KEY-----" and end with "-----END PRIVATE KEY-----"'
+                },
+                { status: 500 }
+            );
+        }
+        
+        // Rebuild the key in proper PEM format with correct line breaks
+        // PEM keys should have lines of max 64 characters
+        const formattedContent = keyContent.match(/.{1,64}/g)?.join('\n') || keyContent;
+        privateKey = `-----BEGIN PRIVATE KEY-----\n${formattedContent}\n-----END PRIVATE KEY-----`;
+
+        // Ensure it ends with newline (required for PEM format)
+        if (!privateKey.endsWith('\n')) {
+            privateKey += '\n';
+        }
+        
+        // Final validation - ensure proper PEM format
+        if (!privateKey.startsWith('-----BEGIN PRIVATE KEY-----') || 
+            !privateKey.includes('-----END PRIVATE KEY-----')) {
+            console.error('Invalid private key format after processing');
+            return NextResponse.json(
+                { 
+                    error: 'Invalid private key format. Please ensure your MAPKIT_PRIVATE_KEY is a valid PEM-formatted private key.',
+                    details: 'The key should start with "-----BEGIN PRIVATE KEY-----" and end with "-----END PRIVATE KEY-----"'
                 },
                 { status: 500 }
             );
