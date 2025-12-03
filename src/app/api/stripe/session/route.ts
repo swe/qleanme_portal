@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
         }
 
         const stripe = new Stripe(stripeSecretKey, {
-            apiVersion: '2025-10-29.clover',
+            apiVersion: '2025-11-17.clover',
         });
 
         const { searchParams } = new URL(request.url);
