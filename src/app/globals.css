@@ -1470,6 +1470,25 @@ body.mil-payment-page-active .mil-right-buttons-frame {
   overflow: visible !important;
 }
 
+/* Fix overflow for Cleaning Process step cards */
+.mil-p-f-15 .row {
+  overflow: visible !important;
+  align-items: flex-start;
+}
+
+.mil-p-f-15 .row > [class*="col-"] {
+  overflow: visible !important;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.mil-p-f-15 .mil-step-card {
+  position: relative;
+  width: 100%;
+  flex: 1;
+}
+
 .mil-airbnb-wrapper {
   position: relative;
   overflow: visible !important;

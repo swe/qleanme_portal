@@ -391,6 +391,17 @@ export default function PriceCalculator() {
         const basePrice = basePriceWithoutArea;
         const normalBasePrice = normalBasePriceWithoutArea;
         
+        // Calculate property type surcharge (for townhouse - difference from apartment/house)
+        // Townhouse uses 35 per room, apartment/house uses 30 per room
+        // Difference: (r1*35 + r2*35) - (r1*30 + r2*30) = 5*(r1 + r2)
+        let propertyTypeSurcharge = 0;
+        let basePriceForDisplay = basePrice; // Base price to show in breakdown
+        if (effectivePropertyType === 'townhouse') {
+            const apartmentBasePrice = r1 * 30 + r2 * 30 + r3 * 15;
+            propertyTypeSurcharge = basePrice - apartmentBasePrice;
+            basePriceForDisplay = apartmentBasePrice; // Show apartment price as base, surcharge separately
+        }
+        
         // Calculate Airbnb discount (difference between normal and Airbnb pricing)
         const airbnbDiscount = isAirbnb && r2 > 1 ? normalBasePrice - basePrice : 0;
         
@@ -403,14 +414,18 @@ export default function PriceCalculator() {
             cleaningMultiplier = 2;
         }
         
-        // Base price after cleaning multiplier (for display)
-        const basePriceAfterCleaning = basePrice * cleaningMultiplier;
+        // Base price after cleaning multiplier (for display - use basePriceForDisplay which is apartment price for townhouse)
+        const basePriceAfterCleaning = basePriceForDisplay * cleaningMultiplier;
         
         // Additional area fee also gets multiplied by cleaning multiplier
         const additionalAreaFeeAfterCleaning = additionalAreaFee * cleaningMultiplier;
         
-        // Total price after cleaning and area
-        let priceAfterCleaning = basePriceAfterCleaning + additionalAreaFeeAfterCleaning;
+        // For calculation, we need the full base price (including townhouse surcharge if applicable)
+        // So we use the actual basePrice (which includes townhouse pricing), not basePriceForDisplay
+        const fullBasePriceAfterCleaning = basePrice * cleaningMultiplier;
+        
+        // Total price after cleaning and area (use full base price for correct calculation)
+        let priceAfterCleaning = fullBasePriceAfterCleaning + additionalAreaFeeAfterCleaning;
         
         // Calculate additional services multiplier
         const hasPet = selectedAddons['pet'];
@@ -454,6 +469,7 @@ export default function PriceCalculator() {
             urgentFee: parseFloat(urgentFee.toFixed(2)),
             additionalAreaFee: parseFloat(additionalAreaFeeAfterCleaning.toFixed(2)),
             propertyType: effectivePropertyType,
+            propertyTypeSurcharge: parseFloat((propertyTypeSurcharge * cleaningMultiplier).toFixed(2)),
             airbnbDiscount: parseFloat((airbnbDiscount * cleaningMultiplier).toFixed(2)),
             additionalServicesFee: parseFloat(additionalServicesFee.toFixed(2)),
             platformFee: parseFloat(platformFee.toFixed(2)),

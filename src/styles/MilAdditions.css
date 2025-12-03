@@ -608,6 +608,9 @@ flex
         align-items: flex-end;
     }
 }
+.mil-sm-only {
+    display: none !important;
+}
 @media (max-width: 768px) {
     .mil-sm-flex {
         display: -webkit-box !important;
@@ -616,6 +619,9 @@ flex
     }
     .mil-sm-hidden {
         display: none !important;
+    }
+    .mil-sm-only {
+        display: block !important;
     }
     .mil-sm-row {
         display: -webkit-box;

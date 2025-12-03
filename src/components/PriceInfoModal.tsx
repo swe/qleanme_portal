@@ -7,6 +7,7 @@ interface PriceBreakdown {
     urgentFee: number;
     additionalAreaFee: number;
     propertyType: 'apartment' | 'house' | 'townhouse';
+    propertyTypeSurcharge: number;
     airbnbDiscount: number;
     additionalServicesFee: number;
     platformFee: number;
@@ -52,9 +53,15 @@ export default function PriceInfoModal({ isOpen, onClose, breakdown }: PriceInfo
     // For Airbnb, show base price $30 higher for display purposes
     // The $30 should be multiplied by the cleaning multiplier to match the base price calculation
     const cleaningMultiplier = breakdown.cleaningMultiplier || 1;
-    const displayedBasePrice = breakdown.airbnbDiscount > 0 
-        ? breakdown.basePrice + (30 * cleaningMultiplier)
-        : breakdown.basePrice;
+    let displayedBasePrice = breakdown.basePrice;
+    
+    // For Airbnb, add $30 to base price
+    if (breakdown.airbnbDiscount > 0) {
+        displayedBasePrice = breakdown.basePrice + (30 * cleaningMultiplier);
+    }
+    
+    // For townhouse, ensure base price is shown correctly (should already be apartment price from breakdown)
+    // If propertyTypeSurcharge exists, base price should be breakdown.basePrice (which is already the apartment price)
 
     return (
         <div 
@@ -128,13 +135,23 @@ export default function PriceInfoModal({ isOpen, onClose, breakdown }: PriceInfo
                             )}
 
                             {/* Property Type */}
-                            <div className="mil-price-breakdown-item">
-                                <div className="mil-price-breakdown-item-content">
-                                    <span className="mil-price-breakdown-label">Property type</span>
-                                    <span className="mil-price-breakdown-description">{getPropertyTypeLabel(breakdown.propertyType)}</span>
+                            {breakdown.propertyTypeSurcharge > 0 ? (
+                                <div className="mil-price-breakdown-item">
+                                    <div className="mil-price-breakdown-item-content">
+                                        <span className="mil-price-breakdown-label">Property type</span>
+                                        <span className="mil-price-breakdown-description">{getPropertyTypeLabel(breakdown.propertyType)} - Premium rate</span>
+                                    </div>
+                                    <span className="mil-price-breakdown-value mil-price-breakdown-positive">+${formatPrice(breakdown.propertyTypeSurcharge)}</span>
                                 </div>
-                                <span className="mil-price-breakdown-value mil-price-breakdown-neutral">—</span>
-                            </div>
+                            ) : (
+                                <div className="mil-price-breakdown-item">
+                                    <div className="mil-price-breakdown-item-content">
+                                        <span className="mil-price-breakdown-label">Property type</span>
+                                        <span className="mil-price-breakdown-description">{getPropertyTypeLabel(breakdown.propertyType)}</span>
+                                    </div>
+                                    <span className="mil-price-breakdown-value mil-price-breakdown-neutral">—</span>
+                                </div>
+                            )}
 
                             {/* Airbnb Discount */}
                             {breakdown.airbnbDiscount > 0 && (

@@ -66,43 +66,59 @@ export default function Hero({ onDiscountCardClick }: HeroProps) {
                     <div className="row mil-jcc mil-h-100 mil-aic">
                         <div className="col-lg-10 mil-column mil-aic mil-mb-f mil-scale-img-top" data-value-1="1"
                              data-value-2=".85">
-                            <div className="mil-word-frame">
-                                <svg width="89" height="89" viewBox="0 0 89 89" fill="none"
-                                     xmlns="http://www.w3.org/2000/svg" className="mil-text-star mil-sm-hidden">
-                                    <rect x="42.1406" y="13.0017" width="3.46874" height="62.7841" fill="#F6D62D"/>
-                                    <rect x="13.0078" y="45.2607" width="3.46874" height="62.7841"
-                                          transform="rotate(-90 13.0078 45.2607)" fill="#F6D62D"/>
-                                    <rect x="21.5859" y="22.8096" width="3.46874" height="62.7841"
-                                          transform="rotate(-45 21.5859 22.8096)" fill="#F6D62D"/>
-                                    <rect x="22.8125" y="67.2046" width="3.46874" height="62.7841"
-                                          transform="rotate(-135 22.8125 67.2046)" fill="#F6D62D"/>
-                                </svg>
-                                <h1 className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">Comprehensive</h1>
+                            {/* Desktop version - hidden on mobile */}
+                            <div className="mil-sm-hidden">
+                                <div className="mil-word-frame">
+                                    <svg width="89" height="89" viewBox="0 0 89 89" fill="none"
+                                         xmlns="http://www.w3.org/2000/svg" className="mil-text-star">
+                                        <rect x="42.1406" y="13.0017" width="3.46874" height="62.7841" fill="#F6D62D"/>
+                                        <rect x="13.0078" y="45.2607" width="3.46874" height="62.7841"
+                                              transform="rotate(-90 13.0078 45.2607)" fill="#F6D62D"/>
+                                        <rect x="21.5859" y="22.8096" width="3.46874" height="62.7841"
+                                              transform="rotate(-45 21.5859 22.8096)" fill="#F6D62D"/>
+                                        <rect x="22.8125" y="67.2046" width="3.46874" height="62.7841"
+                                              transform="rotate(-135 22.8125 67.2046)" fill="#F6D62D"/>
+                                    </svg>
+                                    <h1 className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">Comprehensive</h1>
+                                </div>
+                                <div className="mil-word-frame">
+                                    <h1 className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">& Professional <img
+                                        src="img/hero-img.jpg" alt="image"
+                                        className="mil-text-image mil-long"/></h1>
+                                </div>
+                                <div className="mil-word-frame mil-mb-40">
+                                    <h1 className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">
+                                        Home Cleaning in <span 
+                                            key={currentCityIndex}
+                                            className={`mil-city-text ${isVisible ? 'mil-visible' : 'mil-hidden'}`}
+                                        >
+                                            {cities[currentCityIndex]}
+                                        </span>
+                                    </h1>
+                                    <svg width="89" height="89" viewBox="0 0 89 89" fill="none"
+                                         xmlns="http://www.w3.org/2000/svg" className="mil-text-star">
+                                        <rect x="42.1406" y="13.0017" width="3.46874" height="62.7841" fill="#F6D62D"/>
+                                        <rect x="13.0078" y="45.2607" width="3.46874" height="62.7841"
+                                              transform="rotate(-90 13.0078 45.2607)" fill="#F6D62D"/>
+                                        <rect x="21.5859" y="22.8096" width="3.46874" height="62.7841"
+                                              transform="rotate(-45 21.5859 22.8096)" fill="#F6D62D"/>
+                                        <rect x="22.8125" y="67.2046" width="3.46874" height="62.7841"
+                                              transform="rotate(-135 22.8125 67.2046)" fill="#F6D62D"/>
+                                    </svg>
+                                </div>
                             </div>
-                            <div className="mil-word-frame">
-                                <h1 className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">& Professional <img
-                                    src="img/hero-img.jpg" alt="image"
-                                    className="mil-text-image mil-long mil-sm-hidden"/></h1>
-                            </div>
-                            <div className="mil-word-frame mil-mb-40">
-                                <h1 className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">
-                                    Home Cleaning in <span 
-                                        key={currentCityIndex}
-                                        className={`mil-city-text ${isVisible ? 'mil-visible' : 'mil-hidden'}`}
-                                    >
-                                        {cities[currentCityIndex]}
-                                    </span>
-                                </h1>
-                                <svg width="89" height="89" viewBox="0 0 89 89" fill="none"
-                                     xmlns="http://www.w3.org/2000/svg" className="mil-text-star mil-sm-hidden">
-                                    <rect x="42.1406" y="13.0017" width="3.46874" height="62.7841" fill="#F6D62D"/>
-                                    <rect x="13.0078" y="45.2607" width="3.46874" height="62.7841"
-                                          transform="rotate(-90 13.0078 45.2607)" fill="#F6D62D"/>
-                                    <rect x="21.5859" y="22.8096" width="3.46874" height="62.7841"
-                                          transform="rotate(-45 21.5859 22.8096)" fill="#F6D62D"/>
-                                    <rect x="22.8125" y="67.2046" width="3.46874" height="62.7841"
-                                          transform="rotate(-135 22.8125 67.2046)" fill="#F6D62D"/>
-                                </svg>
+                            
+                            {/* Mobile version - only visible on mobile */}
+                            <div className="mil-sm-only mil-column mil-aic">
+                                <div className="mil-word-frame mil-jcc">
+                                    <h1 className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3 mil-tac">Comprehensive</h1>
+                                </div>
+                                <div className="mil-word-frame mil-jcc">
+                                    <h1 className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3 mil-tac">& Professional image</h1>
+                                </div>
+                                <div className="mil-word-frame mil-mb-40 mil-jcc">
+                                    <h1 className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3 mil-tac">Home Cleaning</h1>
+                                </div>
                             </div>
                         </div>
                     </div>
