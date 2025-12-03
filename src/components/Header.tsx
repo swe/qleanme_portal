@@ -88,10 +88,11 @@ export default function Header() {
                     </nav>
                     
                     <div className="mil-right mil-jce">
-                        <div className="mil-tp-phone mil-aic mil-mr-60 mil-sm-mr-15">
+                        {/* Phone number and icon commented out */}
+                        {/* <div className="mil-tp-phone mil-aic mil-mr-60 mil-sm-mr-15">
                             <i className="fa-solid fa-phone mil-icon mil-sm mil-bg-a-2 mil-m-4 mil-mr-15 mil-sm-hidden"></i>
                             <Link href="tel:+18881234567" className="mil-fw-600" data-no-swup>+1 (888) 123-4567</Link>
-                        </div>
+                        </div> */}
                         <Link href="/contact"
                            className="mil-btn mil-lg mil-bg-a-1 mil-br-xl mil-hover-bri-105 mil-icon-btn mil-hover-scale mil-md-hidden">
                             <span>Order cleaning</span>

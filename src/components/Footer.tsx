@@ -131,7 +131,8 @@ export default function Footer() {
                                 <div className="col-6">
                                     <h5 className="mil-fs-22 mil-fw-600 mil-m-3 mil-mb-20">Head Office</h5>
                                     <p className="mil-mb-20">6060 Silver Drive, <br/>Burnaby, BC V5H 0H5</p>
-                                    <p className="mil-up-text mil-a-1">+1 (888) 123-45678</p>
+                                    {/* Phone number commented out */}
+                                    {/* <p className="mil-up-text mil-a-1">+1 (888) 123-45678</p> */}
                                 </div>
                             </div>
                         </div>

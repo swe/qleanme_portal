@@ -6,14 +6,14 @@ import Image from 'next/image';
 import PriceInfoModal from './PriceInfoModal';
 import VerificationModal from './VerificationModal';
 
-type PropertyType = 'apartment' | 'house' | 'townhouse';
+type PropertyType = 'apartment' | 'house' | 'townhouse' | null;
 
-type CleaningId = 'regular' | 'deep' | 'move';
+type CleaningId = 'regular' | 'deep' | 'move' | null;
 
 type CleaningOption = {
     id: CleaningId;
     label: string;
-    data: Record<PropertyType, number>;
+    data: Record<Exclude<PropertyType, null>, number>;
 };
 
 const CLEANINGS: CleaningOption[] = [
@@ -47,8 +47,8 @@ const ADDONS: Addon[] = [
 export default function PriceCalculator() {
     const [isSelectOpen, setIsSelectOpen] = useState(false);
     const [isPropertyTypeOpen, setIsPropertyTypeOpen] = useState(false);
-    const [cleaning, setCleaning] = useState<CleaningId>('regular');
-    const [propertyType, setPropertyType] = useState<PropertyType>('apartment');
+    const [cleaning, setCleaning] = useState<CleaningId>(null);
+    const [propertyType, setPropertyType] = useState<PropertyType>(null);
     const [area, setArea] = useState<number>(900);
     const [bedrooms, setBedrooms] = useState<number>(1);
     const [bathrooms, setBathrooms] = useState<number>(1);
@@ -58,10 +58,22 @@ export default function PriceCalculator() {
     const [serviceTime, setServiceTime] = useState<string>("");
     const [isDateOpen, setIsDateOpen] = useState<boolean>(false);
     const [isTimeOpen, setIsTimeOpen] = useState<boolean>(false);
+    const [addressSuggestions, setAddressSuggestions] = useState<Array<{id: string; placeName: string; address: string; coordinates: [number, number]}>>([]);
+    const [isAddressDropdownOpen, setIsAddressDropdownOpen] = useState<boolean>(false);
+    const [isLoadingAddresses, setIsLoadingAddresses] = useState<boolean>(false);
+    const addressInputRef = useState<HTMLInputElement | null>(null)[0];
     const [isAirbnb, setIsAirbnb] = useState<boolean>(false);
     const [isPriceInfoModalOpen, setIsPriceInfoModalOpen] = useState<boolean>(false);
     const [isVerificationModalOpen, setIsVerificationModalOpen] = useState<boolean>(false);
     const [userPhone, setUserPhone] = useState<string>("");
+    const [validationErrors, setValidationErrors] = useState<{
+        cleaning?: boolean;
+        propertyType?: boolean;
+        serviceAddress?: boolean;
+        serviceDate?: boolean;
+        serviceTime?: boolean;
+    }>({});
+    const [showValidationMessage, setShowValidationMessage] = useState<boolean>(false);
     const [viewMonth, setViewMonth] = useState<Date>(() => {
         const d = new Date();
         d.setDate(1);
@@ -128,7 +140,7 @@ export default function PriceCalculator() {
     }, [bedrooms, bathrooms]);
 
     const selectedCleaning = useMemo(
-        () => CLEANINGS.find(c => c.id === cleaning)!,
+        () => cleaning ? CLEANINGS.find(c => c.id === cleaning)! : null,
         [cleaning]
     );
 
@@ -149,7 +161,7 @@ export default function PriceCalculator() {
     }, [bedrooms, bathrooms]);
 
     // Hourly rates by property type
-    const hourlyRates: Record<PropertyType, number> = {
+    const hourlyRates: Record<Exclude<PropertyType, null>, number> = {
         apartment: 30,
         house: 36,
         townhouse: 34,
@@ -158,13 +170,15 @@ export default function PriceCalculator() {
     // Calculate estimated work hours based on parameters
     const estimatedHours = useMemo(() => {
         // Base hours depending on cleaning type
-        const baseHoursByCleaning: Record<CleaningId, number> = {
+        const baseHoursByCleaning: Record<Exclude<CleaningId, null>, number> = {
             regular: 2,
             deep: 3,
             move: 4,
         };
         
-        let hours = baseHoursByCleaning[cleaning];
+        // Use 'regular' as default if cleaning is null
+        const effectiveCleaning = cleaning || 'regular';
+        let hours = baseHoursByCleaning[effectiveCleaning];
         
         // Add hours based on area (sqm)
         const areaSqm = area / 10.7639;
@@ -197,10 +211,13 @@ export default function PriceCalculator() {
         
         let basePrice: number;
         
-        if (propertyType === 'townhouse') {
+        // Use 'apartment' as default if propertyType is null
+        const effectivePropertyType = propertyType || 'apartment';
+        
+        if (effectivePropertyType === 'townhouse') {
             // Formula for Townhouse: Price = r1*35 + r2*35 + r3*15 + 10*a
             basePrice = r1 * 35 + r2 * 35 + r3 * 15 + 10 * a;
-        } else if (propertyType === 'apartment' || propertyType === 'house') {
+        } else if (effectivePropertyType === 'apartment' || effectivePropertyType === 'house') {
             // Check if Airbnb is selected
             if (isAirbnb && r2 > 1) {
                 // Formula for Airbnb with more than 1 bathroom: r1*30 + (r2-1)*30 + r3*15 + 10*a
@@ -211,15 +228,17 @@ export default function PriceCalculator() {
             }
         } else {
             // Fallback to old calculation
-            const hourlyRate = hourlyRates[propertyType];
+            const hourlyRate = hourlyRates[effectivePropertyType];
             basePrice = estimatedHours * hourlyRate;
         }
         
         // Apply cleaning type multipliers
+        // Use 'regular' as default if cleaning is null
+        const effectiveCleaning = cleaning || 'regular';
         let price = basePrice;
-        if (cleaning === 'deep') {
+        if (effectiveCleaning === 'deep') {
             price = basePrice * 1.5; // Deep cleaning: 1.5x
-        } else if (cleaning === 'move') {
+        } else if (effectiveCleaning === 'move') {
             price = basePrice * 2; // Moving cleaning: 2x
         }
         // For 'regular', price stays as basePrice (1x)
@@ -250,6 +269,52 @@ export default function PriceCalculator() {
 
     const handleOrderServices = (e: React.FormEvent) => {
         e.preventDefault();
+        
+        // Validate form
+        const errors: typeof validationErrors = {};
+        let hasErrors = false;
+        
+        if (cleaning === null) {
+            errors.cleaning = true;
+            hasErrors = true;
+        }
+        
+        if (propertyType === null) {
+            errors.propertyType = true;
+            hasErrors = true;
+        }
+        
+        if (!serviceAddress.trim()) {
+            errors.serviceAddress = true;
+            hasErrors = true;
+        }
+        
+        if (!serviceDate) {
+            errors.serviceDate = true;
+            hasErrors = true;
+        }
+        
+        if (!serviceTime) {
+            errors.serviceTime = true;
+            hasErrors = true;
+        }
+        
+        if (hasErrors) {
+            setValidationErrors(errors);
+            setShowValidationMessage(true);
+            // Scroll to first error
+            setTimeout(() => {
+                const firstErrorField = document.querySelector('.mil-field-error');
+                if (firstErrorField) {
+                    firstErrorField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, 100);
+            return;
+        }
+        
+        // Clear errors if validation passes
+        setValidationErrors({});
+        setShowValidationMessage(false);
         setIsVerificationModalOpen(true);
     };
 
@@ -309,9 +374,11 @@ export default function PriceCalculator() {
             }
 
             // Собираем данные заказа
+            const propertyTypeLabel = propertyType === null ? 'Apartment' : propertyType === 'apartment' ? 'Apartment' : propertyType === 'house' ? 'House' : 'Townhouse';
+            const effectiveCleaningLabel = cleaning === null ? 'Regular cleaning' : cleaningLabel;
             const orderData = {
-                cleaning: cleaningLabel,
-                propertyType: propertyType === 'apartment' ? 'Apartment' : propertyType === 'house' ? 'House' : 'Townhouse',
+                cleaning: effectiveCleaningLabel,
+                propertyType: propertyTypeLabel,
                 area: area,
                 bedrooms: bedrooms,
                 bathrooms: bathrooms,
@@ -323,7 +390,7 @@ export default function PriceCalculator() {
                 selectedAddons: Object.keys(selectedAddons).filter(key => selectedAddons[key]),
                 totalPrice: totalPrice,
                 phone: userPhone,
-                description: `${cleaningLabel} - ${propertyType === 'apartment' ? 'Apartment' : propertyType === 'house' ? 'House' : 'Townhouse'} (${area} sqft, ${bedrooms} bed, ${bathrooms} bath)`,
+                description: `${effectiveCleaningLabel} - ${propertyTypeLabel} (${area} sqft, ${bedrooms} bed, ${bathrooms} bath)`,
             };
 
             // Создаем Stripe Checkout Session
@@ -370,7 +437,7 @@ export default function PriceCalculator() {
         }
     };
 
-    const cleaningLabel = selectedCleaning.label;
+    const cleaningLabel = selectedCleaning ? selectedCleaning.label : 'Select service';
 
     return (
         <section className="mil-p-0-15 mil-relative">
@@ -440,20 +507,23 @@ export default function PriceCalculator() {
                     <form onSubmit={handleOrderServices}>
                         <div className="row mil-aic mil-jcb mil-mb-15">
                             <div className="col-12 col-md-3 mil-sm-mb-15">
-                                <div className={`mil-input-frame mil-custom-select ${isSelectOpen ? 'mil-active' : ''}`}>
+                                <div className={`mil-input-frame mil-custom-select mil-field-error ${isSelectOpen ? 'mil-active' : ''} ${validationErrors.cleaning ? 'mil-has-error' : ''}`}>
                                     <div
-                                        className="mil-select-button mil-br-md mil-bg-m-4"
+                                        className={`mil-select-button mil-br-md mil-bg-m-4 ${validationErrors.cleaning ? 'mil-error-border' : ''}`}
                                         onClick={() => {
                                             setIsSelectOpen(v => !v);
                                             setIsPropertyTypeOpen(false);
                                             setIsDateOpen(false);
                                             setIsTimeOpen(false);
+                                            if (validationErrors.cleaning) {
+                                                setValidationErrors(prev => ({ ...prev, cleaning: false }));
+                                            }
                                         }}
                                         role="button"
                                         aria-haspopup="listbox"
                                         aria-expanded={isSelectOpen}
                                     >
-                                        <span className="mil-selected-value mil-fs-18 mil-fw-600 mil-m-1">{cleaningLabel}</span>
+                                        <span className="mil-selected-value mil-fs-18 mil-fw-600 mil-m-1">{cleaning === null ? 'Select service' : cleaningLabel}</span>
                                     </div>
                                     <ul className="mil-select-dropdown mil-cleaning-type mil-br-md" role="listbox">
                                         {CLEANINGS.map(opt => (
@@ -463,7 +533,13 @@ export default function PriceCalculator() {
                                                         type="radio"
                                                         name="cleaning"
                                                         checked={cleaning === opt.id}
-                                                        onChange={() => { setCleaning(opt.id); setIsSelectOpen(false); }}
+                                                        onChange={() => { 
+                                                        setCleaning(opt.id); 
+                                                        setIsSelectOpen(false);
+                                                        if (validationErrors.cleaning) {
+                                                            setValidationErrors(prev => ({ ...prev, cleaning: false }));
+                                                        }
+                                                    }}
                                                     />
                                                     <span>{opt.label}</span>
                                                 </label>
@@ -475,14 +551,17 @@ export default function PriceCalculator() {
                             </div>
                             <div className="col-12 col-md-3 mil-sm-mb-15">
                 {/* Date dropdown */}
-                <div className={`mil-input-frame mil-custom-select mil-small-select ${isDateOpen ? 'mil-active' : ''}`}>
+                <div className={`mil-input-frame mil-custom-select mil-small-select mil-field-error ${isDateOpen ? 'mil-active' : ''} ${validationErrors.serviceDate ? 'mil-has-error' : ''}`}>
                     <div 
-                        className="mil-select-button mil-br-md mil-bg-m-4" 
+                        className={`mil-select-button mil-br-md mil-bg-m-4 ${validationErrors.serviceDate ? 'mil-error-border' : ''}`}
                         onClick={() => {
                             setIsDateOpen(v => !v);
                             setIsTimeOpen(false);
                             setIsSelectOpen(false);
                             setIsPropertyTypeOpen(false);
+                            if (validationErrors.serviceDate) {
+                                setValidationErrors(prev => ({ ...prev, serviceDate: false }));
+                            }
                         }}
                     >
                         <span className="mil-selected-value mil-fs-18 mil-fw-600 mil-m-1">
@@ -567,7 +646,10 @@ export default function PriceCalculator() {
                                             disabled={!inMonth || disabled}
                                             onClick={() => { 
                                                 setServiceDate(label); 
-                                                setIsDateOpen(false); 
+                                                setIsDateOpen(false);
+                                                if (validationErrors.serviceDate) {
+                                                    setValidationErrors(prev => ({ ...prev, serviceDate: false }));
+                                                }
                                             }}
                                             className={`mil-date-picker-day ${
                                                 !inMonth ? 'mil-out-of-month' : ''
@@ -586,14 +668,17 @@ export default function PriceCalculator() {
             </div>
             <div className="col-12 col-md-3 mil-sm-mb-15">
                 {/* Time dropdown */}
-                <div className={`mil-input-frame mil-custom-select ${isTimeOpen ? 'mil-active' : ''}`}>
+                <div className={`mil-input-frame mil-custom-select mil-field-error ${isTimeOpen ? 'mil-active' : ''} ${validationErrors.serviceTime ? 'mil-has-error' : ''}`}>
                     <div
-                        className="mil-select-button mil-br-md mil-bg-m-4"
+                        className={`mil-select-button mil-br-md mil-bg-m-4 ${validationErrors.serviceTime ? 'mil-error-border' : ''}`}
                         onClick={()=>{
                             setIsTimeOpen(v=>!v);
                             setIsDateOpen(false);
                             setIsSelectOpen(false);
                             setIsPropertyTypeOpen(false);
+                            if (validationErrors.serviceTime) {
+                                setValidationErrors(prev => ({ ...prev, serviceTime: false }));
+                            }
                         }}
                         role="button"
                         aria-haspopup="listbox"
@@ -609,7 +694,13 @@ export default function PriceCalculator() {
                                         type="radio"
                                         name="time-slot"
                                         checked={serviceTime===t}
-                                        onChange={()=>{ setServiceTime(t); setIsTimeOpen(false); }}
+                                        onChange={()=>{ 
+                                            setServiceTime(t); 
+                                            setIsTimeOpen(false);
+                                            if (validationErrors.serviceTime) {
+                                                setValidationErrors(prev => ({ ...prev, serviceTime: false }));
+                                            }
+                                        }}
                                     />
                                     <span>{t}</span>
                                 </label>
@@ -620,21 +711,24 @@ export default function PriceCalculator() {
                 </div>
             </div>
                             <div className="col-12 col-md-2 mil-sm-mb-15">
-                                <div className={`mil-input-frame mil-custom-select ${isPropertyTypeOpen ? 'mil-active' : ''}`}>
+                                <div className={`mil-input-frame mil-custom-select mil-field-error ${isPropertyTypeOpen ? 'mil-active' : ''} ${validationErrors.propertyType ? 'mil-has-error' : ''}`}>
                                     <div
-                                        className="mil-select-button mil-br-md mil-bg-m-4"
+                                        className={`mil-select-button mil-br-md mil-bg-m-4 ${validationErrors.propertyType ? 'mil-error-border' : ''}`}
                                         onClick={() => {
                                             setIsPropertyTypeOpen(v => !v);
                                             setIsSelectOpen(false);
                                             setIsDateOpen(false);
                                             setIsTimeOpen(false);
+                                            if (validationErrors.propertyType) {
+                                                setValidationErrors(prev => ({ ...prev, propertyType: false }));
+                                            }
                                         }}
                                         role="button"
                                         aria-haspopup="listbox"
                                         aria-expanded={isPropertyTypeOpen}
                                     >
                                         <span className="mil-selected-value mil-fs-18 mil-fw-600 mil-m-1">
-                                            {propertyType === 'apartment' ? 'Apartment' : propertyType === 'house' ? 'House' : 'Townhouse'}
+                                            {propertyType === null ? 'Select property' : propertyType === 'apartment' ? 'Apartment' : propertyType === 'house' ? 'House' : 'Townhouse'}
                                         </span>
                                     </div>
                                     <ul className="mil-select-dropdown mil-cleaning-type mil-br-md" role="listbox">
@@ -644,7 +738,13 @@ export default function PriceCalculator() {
                                                     type="radio"
                                                     name="property"
                                                     checked={propertyType === 'apartment'}
-                                                    onChange={() => { setPropertyType('apartment'); setIsPropertyTypeOpen(false); }}
+                                                    onChange={() => { 
+                                                        setPropertyType('apartment'); 
+                                                        setIsPropertyTypeOpen(false);
+                                                        if (validationErrors.propertyType) {
+                                                            setValidationErrors(prev => ({ ...prev, propertyType: false }));
+                                                        }
+                                                    }}
                                                 />
                                                 <span>Apartment</span>
                                             </label>
@@ -655,7 +755,13 @@ export default function PriceCalculator() {
                                                     type="radio"
                                                     name="property"
                                                     checked={propertyType === 'house'}
-                                                    onChange={() => { setPropertyType('house'); setIsPropertyTypeOpen(false); }}
+                                                    onChange={() => { 
+                                                        setPropertyType('house'); 
+                                                        setIsPropertyTypeOpen(false);
+                                                        if (validationErrors.propertyType) {
+                                                            setValidationErrors(prev => ({ ...prev, propertyType: false }));
+                                                        }
+                                                    }}
                                                 />
                                                 <span>House</span>
                                             </label>
@@ -666,7 +772,13 @@ export default function PriceCalculator() {
                                                     type="radio"
                                                     name="property"
                                                     checked={propertyType === 'townhouse'}
-                                                    onChange={() => { setPropertyType('townhouse'); setIsPropertyTypeOpen(false); }}
+                                                    onChange={() => { 
+                                                        setPropertyType('townhouse'); 
+                                                        setIsPropertyTypeOpen(false);
+                                                        if (validationErrors.propertyType) {
+                                                            setValidationErrors(prev => ({ ...prev, propertyType: false }));
+                                                        }
+                                                    }}
                                                 />
                                                 <span>Townhouse</span>
                                             </label>
@@ -675,8 +787,8 @@ export default function PriceCalculator() {
                                     <i className="fa-solid fa-chevron-down mil-a-2"></i>
                                 </div>
                             </div>
-                            <div className="col-12 col-md-1 mil-sm-mb-15">
-                                <label className={`mil-service-item mil-custom-checkbox mil-airbnb-checkbox mil-br-md ${isAirbnb ? 'mil-checked' : ''}`}>
+                            <div className="col-12 col-md-1 mil-sm-mb-15 mil-airbnb-wrapper">
+                                <label className={`mil-service-item mil-custom-checkbox mil-airbnb-checkbox mil-br-md mil-airbnb-tooltip-container ${isAirbnb ? 'mil-checked' : ''}`}>
                                     <input
                                         type="checkbox"
                                         className="mil-additional-service"
@@ -684,6 +796,7 @@ export default function PriceCalculator() {
                                         onChange={() => setIsAirbnb(v => !v)}
                                     />
                                     <span className="mil-service-name mil-fs-18"><i className="fa-brands fa-airbnb mil-airbnb-colour"></i></span>
+                                    <span className="mil-airbnb-tooltip">Airbnb Property</span>
                                 </label>
                             </div>
                         </div>
@@ -693,14 +806,23 @@ export default function PriceCalculator() {
                                 <div className="mil-calc-panel mil-br-md mil-mb-15">
                                     <div className="mil-aic mil-mb-30 mil-service-address-container">
                                         <label htmlFor="service-address" className="mil-m-1 mil-fw-600 mil-mr-30 mil-fs-18">Service address:</label>
-                                        <input
-                                            id="service-address"
-                                            type="text"
-                                            className="mil-input-frame mil-br-md mil-service-address-input"
-                                            placeholder="Street, City, ZIP"
-                                            value={serviceAddress}
-                                            onChange={(e) => setServiceAddress(e.target.value)}
-                                        />
+                                        <div className="mil-service-address-input-wrapper">
+                                            <input
+                                                id="service-address"
+                                                type="text"
+                                                className={`mil-service-address-input mil-field-error ${validationErrors.serviceAddress ? 'mil-error-border' : ''}`}
+                                                placeholder="Street, City, ZIP"
+                                                value={serviceAddress}
+                                                onChange={(e) => {
+                                                    setServiceAddress(e.target.value);
+                                                    if (validationErrors.serviceAddress) {
+                                                        setValidationErrors(prev => ({ ...prev, serviceAddress: false }));
+                                                    }
+                                                }}
+                                                autoComplete="street-address"
+                                            />
+                                            <i className="far fa-solid fa-location-dot"></i>
+                                        </div>
                                     </div>
                                 </div>
                                 <div className="mil-calc-panel mil-br-md mil-mb-15">
@@ -811,6 +933,15 @@ export default function PriceCalculator() {
                                 );
                             })}
                         </div>
+                        )}
+
+                        {showValidationMessage && (
+                            <div className="mil-validation-message mil-br-md mil-mb-15">
+                                <div className="mil-validation-content">
+                                    <i className="fa-solid fa-circle-exclamation mil-validation-icon"></i>
+                                    <span className="mil-validation-text">Please fill in all required fields to continue</span>
+                                </div>
+                            </div>
                         )}
 
                         <div className="mil-total-price mil-bg-m-4 mil-br-md">

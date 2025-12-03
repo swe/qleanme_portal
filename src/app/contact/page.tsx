@@ -351,8 +351,25 @@ export default function ContactPage() {
                             </div>
                             <div className="col-lg-4 mil-tac mil-mb-60">
                                 <img src="/img/addons/DeepCleaning.png" alt="icon" className="mil-card-icon mil-mb-30" />
-                                <h3 className="mil-fs-30 mil-mb-20 mil-lh-110">Call</h3>
-                                <span className="prose"><a href="tel:+18881234567" className="mil-fs-18 mil-mb-5 mil-tdn">+1 (888) 123-4567</a></span>
+                                <h3 className="mil-fs-30 mil-mb-20 mil-lh-110">Chat</h3>
+                                <span className="prose">
+                                    <a 
+                                        href="#" 
+                                        className="mil-fs-18 mil-mb-5 mil-tdn mil-hover-a-1"
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            // Try to open Tawk.to chat via API if available
+                                            if (typeof window !== 'undefined' && (window as any).Tawk_API) {
+                                                (window as any).Tawk_API.maximize();
+                                            } else {
+                                                // Fallback: open chat URL in new window
+                                                window.open('https://tawk.to/chat/69178ac2d46f6219570f8a93/1ja1vc20j', '_blank');
+                                            }
+                                        }}
+                                    >
+                                        Open Support Chat
+                                    </a>
+                                </span>
                                 <p className="mil-fs-15 mil-italic">8AM - 8PM, PST</p>
                             </div>
                             <div className="col-lg-4 mil-tac mil-mb-60">
