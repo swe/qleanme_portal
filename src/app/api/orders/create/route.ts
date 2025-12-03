@@ -34,7 +34,15 @@ export async function POST(request: NextRequest) {
 
         // Parse address from serviceAddress string
         // Format: "Street, City, ZIP" or "Street, City, Province ZIP" or "Street, City, Province, ZIP"
-        const parseAddress = (addressString: string) => {
+        const parseAddress = (addressString: string): {
+            street_address: string;
+            city: string;
+            province: string;
+            postal_code: string;
+            country: string;
+            apartment?: string;
+            buzzer?: string;
+        } => {
             if (!addressString || addressString.trim() === '') {
                 return {
                     street_address: '',
