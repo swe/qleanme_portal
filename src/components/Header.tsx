@@ -32,6 +32,9 @@ export default function Header() {
             }
         };
 
+        // Проверяем начальную позицию скролла при монтировании
+        handleScroll();
+
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);

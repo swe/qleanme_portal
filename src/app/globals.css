@@ -311,6 +311,29 @@
   justify-content: center;
 }
 
+.mil-time-past {
+  cursor: not-allowed !important;
+  pointer-events: auto;
+}
+
+.mil-time-past:hover,
+.mil-time-past:focus,
+.mil-time-past:active {
+  background-color: transparent !important;
+  cursor: not-allowed !important;
+}
+
+.mil-time-past input[type="radio"] {
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
+.mil-time-picker-grid li:hover .mil-time-past,
+.mil-time-picker-grid li:focus .mil-time-past {
+  background-color: transparent !important;
+  cursor: not-allowed !important;
+}
+
 .mil-property-type-container {
   display: flex;
   justify-content: center;
@@ -371,11 +394,223 @@
   color: #5A8CF5;
   pointer-events: none;
   transition: all 0.3s ease;
+  z-index: 1;
 }
 
 .mil-service-address-input-wrapper input:focus + i {
   color: #5A8CF5;
   opacity: 1;
+}
+
+.mil-service-address-input-wrapper.mil-relative {
+  position: relative;
+}
+
+.mil-address-loading {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.6rem;
+  color: #5A8CF5;
+  pointer-events: none;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+.mil-address-suggestions {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  border: solid 0.1rem rgba(135, 146, 164, 0.3);
+  border-radius: 0.8rem;
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  max-height: 30rem;
+  overflow-y: auto;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mil-address-suggestion-item {
+  display: flex;
+  align-items: center;
+  padding: 1.2rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: solid 0.1rem rgba(135, 146, 164, 0.1);
+}
+
+.mil-address-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.mil-address-suggestion-item:hover {
+  background-color: #f8f9fa;
+}
+
+.mil-address-suggestion-item:active {
+  background-color: #e9ecef;
+}
+
+.mil-suggestion-text {
+  font-size: 1.5rem;
+  color: #323842;
+  line-height: 1.5;
+  font-family: "Outfit", sans-serif;
+  flex: 1;
+  word-break: break-word;
+}
+
+/* Scrollbar styling for suggestions dropdown */
+.mil-address-suggestions::-webkit-scrollbar {
+  width: 0.6rem;
+}
+
+.mil-address-suggestions::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 0.4rem;
+}
+
+.mil-address-suggestions::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 0.4rem;
+}
+
+.mil-address-suggestions::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Address details fields */
+.mil-address-details {
+  padding: 0;
+  animation: fadeIn 0.4s cubic-bezier(0, 0, 0.3642, 1);
+  width: 100%;
+}
+
+.mil-address-details-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mil-address-details-container .row {
+  width: 100%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Address row transition */
+.mil-address-row-transition {
+  transition: all 0.5s cubic-bezier(0, 0, 0.3642, 1);
+}
+
+/* Address column transition animation */
+.mil-address-column-transition {
+  transition: all 0.5s cubic-bezier(0, 0, 0.3642, 1);
+}
+
+/* Buzzer/Unit column slide animation */
+.mil-buzzer-column-transition {
+  animation: slideInFromRight 0.5s cubic-bezier(0, 0, 0.3642, 1) forwards;
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(-3rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.mil-address-detail-field.mil-mb-20 {
+  margin-bottom: 2rem;
+}
+
+.mil-g-15 {
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 1.5rem;
+}
+
+.mil-g-10 {
+  --bs-gutter-x: 1rem;
+  --bs-gutter-y: 1rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mil-address-detail-field {
+  width: 100%;
+}
+
+.mil-address-detail-field label {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: #323842;
+  font-family: "Outfit", sans-serif;
+}
+
+.mil-address-detail-field label.mil-fs-14 {
+  font-size: 1.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.mil-address-detail-field label.mil-mb-8 {
+  margin-bottom: 0.8rem;
+}
+
+.mil-address-detail-input {
+  width: 100%;
+  height: 4.8rem;
+  padding: 0 1.4rem;
+  border: solid 0.1rem rgba(135, 146, 164, 0.3);
+  border-radius: 0.8rem;
+  outline: none;
+  font-size: 1.5rem;
+  font-family: "Outfit", sans-serif;
+  background-color: #f8f9fa;
+  transition: all 0.3s cubic-bezier(0, 0, 0.3642, 1);
+  color: #323842;
+}
+
+.mil-address-detail-input:hover {
+  border-color: rgba(135, 146, 164, 0.5);
+}
+
+.mil-address-detail-input:focus {
+  border-color: #5A8CF5;
+  box-shadow: 0 0 0 0.2rem rgba(90, 140, 245, 0.15);
+  background-color: #fff;
+}
+
+.mil-address-detail-input::placeholder {
+  color: #8792a4;
+  opacity: 0.8;
 }
 
 .mil-area-slider-container {
@@ -553,16 +788,32 @@
   color: #323842 !important;
 }
 
-/* Dropdown menu - always white text on desktop */
+/* Выпадающее меню - цвет текста ссылок:
+   - На десктопе: всегда белый (независимо от цвета верхнего уровня)
+   - На мобильной версии: черный (см. @media ниже)
+*/
 .mil-main-menu ul li ul li a {
   color: #fff !important;
 }
 
+/* Гарантируем белый цвет для всех возможных комбинаций на десктопе */
 .mil-top-panel .mil-main-menu ul li ul li a {
   color: #fff !important;
 }
 
 .mil-top-panel.mil-scroll .mil-main-menu ul li ul li a {
+  color: #fff !important;
+}
+
+.mil-top-panel.mil-home-page .mil-main-menu ul li ul li a {
+  color: #fff !important;
+}
+
+.mil-top-panel.mil-home-page:not(.mil-scroll) .mil-main-menu ul li ul li a {
+  color: #fff !important;
+}
+
+.mil-top-panel.mil-home-page.mil-scroll .mil-main-menu ul li ul li a {
   color: #fff !important;
 }
 
@@ -574,7 +825,19 @@
   color: #fff !important;
 }
 
-.mil-top-panel.mil-home-page .mil-main-menu ul li ul li a {
+.mil-tp-invert .mil-top-panel .mil-main-menu ul li ul li a {
+  color: #fff !important;
+}
+
+.mil-tp-invert .mil-top-panel.mil-scroll .mil-main-menu ul li ul li a {
+  color: #fff !important;
+}
+
+.mil-tp-invert .mil-top-panel .mil-main-menu.mil-scroll ul li ul li a {
+  color: #fff !important;
+}
+
+.mil-tp-invert .mil-top-panel:not(.mil-home-page) .mil-main-menu ul li ul li a {
   color: #fff !important;
 }
 
@@ -628,6 +891,10 @@
     color: #323842 !important;
   }
   
+  .mil-tp-invert .mil-top-panel .mil-main-menu.mil-scroll ul li ul li a {
+    color: #323842 !important;
+  }
+  
   .mil-top-panel.mil-home-page .mil-main-menu ul li a {
     color: #323842 !important;
   }
@@ -637,6 +904,10 @@
   }
   
   .mil-top-panel.mil-home-page .mil-main-menu ul li ul li a {
+    color: #323842 !important;
+  }
+  
+  .mil-top-panel.mil-home-page.mil-scroll .mil-main-menu ul li ul li a {
     color: #323842 !important;
   }
   

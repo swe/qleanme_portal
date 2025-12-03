@@ -71,6 +71,14 @@ export async function POST(request: NextRequest) {
         };
 
         const parsedAddress = parseAddress(orderData.serviceAddress || '');
+        
+        // Add apartment and buzzer from orderData if provided
+        if (orderData.apartment) {
+            parsedAddress.apartment = orderData.apartment;
+        }
+        if (orderData.buzzer) {
+            parsedAddress.buzzer = orderData.buzzer;
+        }
 
         // Map cleaning type to service type name (must match database exactly)
         const getServiceTypeName = (cleaning: string) => {

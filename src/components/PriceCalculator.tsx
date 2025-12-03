@@ -61,7 +61,10 @@ export default function PriceCalculator() {
     const [addressSuggestions, setAddressSuggestions] = useState<Array<{id: string; placeName: string; address: string; coordinates: [number, number]}>>([]);
     const [isAddressDropdownOpen, setIsAddressDropdownOpen] = useState<boolean>(false);
     const [isLoadingAddresses, setIsLoadingAddresses] = useState<boolean>(false);
-    const addressInputRef = useState<HTMLInputElement | null>(null)[0];
+    const [isAddressSelected, setIsAddressSelected] = useState<boolean>(false);
+    const [showBuzzerUnit, setShowBuzzerUnit] = useState<boolean>(false);
+    const [apartment, setApartment] = useState<string>("");
+    const [buzzer, setBuzzer] = useState<string>("");
     const [isAirbnb, setIsAirbnb] = useState<boolean>(false);
     const [isPriceInfoModalOpen, setIsPriceInfoModalOpen] = useState<boolean>(false);
     const [isVerificationModalOpen, setIsVerificationModalOpen] = useState<boolean>(false);
@@ -121,6 +124,56 @@ export default function PriceCalculator() {
         }
         return slots;
     }, []);
+
+    // Check if a time slot is in the past for the selected date
+    const isTimeSlotPast = useMemo(() => {
+        if (!serviceDate) return () => false;
+        
+        // Parse serviceDate (format: "YYYY-MM-DD")
+        const [year, month, day] = serviceDate.split('-').map(Number);
+        const selectedDate = new Date(year, month - 1, day);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        selectedDate.setHours(0, 0, 0, 0);
+        
+        const isToday = selectedDate.getTime() === today.getTime();
+        
+        if (!isToday) return () => false;
+        
+        const now = new Date();
+        const currentHour = now.getHours();
+        const currentMinute = now.getMinutes();
+        
+        return (timeSlot: string): boolean => {
+            // Parse time slot (e.g., "7:00 AM" or "2:00 PM")
+            const match = timeSlot.match(/(\d+):00\s+(AM|PM)/);
+            if (!match) return false;
+            
+            let hour = parseInt(match[1], 10);
+            const period = match[2];
+            
+            // Convert to 24-hour format
+            if (period === 'PM' && hour !== 12) {
+                hour += 12;
+            } else if (period === 'AM' && hour === 12) {
+                hour = 0;
+            }
+            
+            // Check if this time has passed
+            if (hour < currentHour) return true;
+            if (hour === currentHour && 0 < currentMinute) return true;
+            
+            return false;
+        };
+    }, [serviceDate]);
+
+    // Reset selected time if it's in the past
+    useEffect(() => {
+        if (serviceDate && serviceTime && isTimeSlotPast(serviceTime)) {
+            setServiceTime("");
+        }
+    }, [serviceDate, serviceTime, isTimeSlotPast]);
+
     const [selectedAddons, setSelectedAddons] = useState<Record<string, boolean>>({});
 
     // Auto-set area based on bedrooms and bathrooms configuration
@@ -138,6 +191,65 @@ export default function PriceCalculator() {
         }
         // For other combinations, keep current area value (no change)
     }, [bedrooms, bathrooms]);
+
+    // Fetch address suggestions from Mapbox API with debounce
+    useEffect(() => {
+        if (!serviceAddress || serviceAddress.trim().length < 3) {
+            setAddressSuggestions([]);
+            setIsAddressDropdownOpen(false);
+            return;
+        }
+
+        const timeoutId = setTimeout(async () => {
+            try {
+                setIsLoadingAddresses(true);
+                const response = await fetch(`/api/mapbox/geocoding?q=${encodeURIComponent(serviceAddress)}`);
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch address suggestions');
+                }
+
+                const data = await response.json();
+                setAddressSuggestions(data.suggestions || []);
+                setIsAddressDropdownOpen(data.suggestions && data.suggestions.length > 0);
+            } catch (error) {
+                console.error('Error fetching address suggestions:', error);
+                setAddressSuggestions([]);
+                setIsAddressDropdownOpen(false);
+            } finally {
+                setIsLoadingAddresses(false);
+            }
+        }, 300); // 300ms debounce
+
+        return () => clearTimeout(timeoutId);
+    }, [serviceAddress]);
+
+    // Close dropdown when clicking outside
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            const target = event.target as HTMLElement;
+            if (!target.closest('.mil-service-address-input-wrapper')) {
+                setIsAddressDropdownOpen(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
+
+    // Handle buzzer/unit panel visibility after address selection animation
+    useEffect(() => {
+        if (isAddressSelected) {
+            // Wait for address column animation to complete (0.5s) before showing buzzer/unit panel
+            const timer = setTimeout(() => {
+                setShowBuzzerUnit(true);
+            }, 500);
+            return () => clearTimeout(timer);
+        } else {
+            // Hide immediately when address is deselected
+            setShowBuzzerUnit(false);
+        }
+    }, [isAddressSelected]);
 
     const selectedCleaning = useMemo(
         () => cleaning ? CLEANINGS.find(c => c.id === cleaning)! : null,
@@ -194,74 +306,166 @@ export default function PriceCalculator() {
         return Math.max(1, hours); // Minimum 1 hour
     }, [cleaning, area, bedrooms, bathrooms, otherRooms]);
 
-    const totalPrice = useMemo(() => {
-        // Base formula calculation (same for all cleaning types)
-        const r1 = bedrooms; // количество спален (минимум 1)
-        const r2 = bathrooms; // количество ванных (минимум 1)
-        const r3 = Math.max(0, otherRooms); // количество other rooms (минимум 0)
+    // Check if selected date/time is within 72 hours from now
+    const isWithin72Hours = useMemo(() => {
+        if (!serviceDate || !serviceTime) return false;
         
-        // Calculate a: дополнительные блоки по 50 sqft
+        try {
+            // Parse serviceDate (format: "YYYY-MM-DD")
+            const [year, month, day] = serviceDate.split('-').map(Number);
+            
+            // Parse serviceTime (format: "H:00 AM/PM")
+            const match = serviceTime.match(/(\d+):00\s+(AM|PM)/);
+            if (!match) return false;
+            
+            let hour = parseInt(match[1], 10);
+            const period = match[2];
+            
+            // Convert to 24-hour format
+            if (period === 'PM' && hour !== 12) {
+                hour += 12;
+            } else if (period === 'AM' && hour === 12) {
+                hour = 0;
+            }
+            
+            // Create Date object for selected date and time
+            const selectedDateTime = new Date(year, month - 1, day, hour, 0, 0, 0);
+            const now = new Date();
+            
+            // Calculate difference in milliseconds
+            const diffMs = selectedDateTime.getTime() - now.getTime();
+            
+            // Convert to hours
+            const diffHours = diffMs / (1000 * 60 * 60);
+            
+            // Check if within 72 hours and in the future
+            return diffHours > 0 && diffHours <= 72;
+        } catch (error) {
+            console.error('Error parsing date/time:', error);
+            return false;
+        }
+    }, [serviceDate, serviceTime]);
+
+    // Calculate price breakdown for detailed display
+    const priceBreakdown = useMemo(() => {
+        const r1 = bedrooms;
+        const r2 = bathrooms;
+        const r3 = Math.max(0, otherRooms);
+        
+        // Calculate additional area blocks
         let a = 0;
+        let additionalAreaFee = 0;
         if (area > getPresetArea) {
             const difference = area - getPresetArea;
-            // Округляем вниз до ближайшего кратного 50
             const roundedDifference = Math.floor(difference / 50) * 50;
             a = roundedDifference / 50;
+            additionalAreaFee = 10 * a;
         }
         
-        let basePrice: number;
-        
-        // Use 'apartment' as default if propertyType is null
         const effectivePropertyType = propertyType || 'apartment';
         
+        // Calculate base price without additional area
+        let basePriceWithoutArea: number;
+        let normalBasePriceWithoutArea: number; // For Airbnb discount calculation
+        
         if (effectivePropertyType === 'townhouse') {
-            // Formula for Townhouse: Price = r1*35 + r2*35 + r3*15 + 10*a
-            basePrice = r1 * 35 + r2 * 35 + r3 * 15 + 10 * a;
+            basePriceWithoutArea = r1 * 35 + r2 * 35 + r3 * 15;
+            normalBasePriceWithoutArea = basePriceWithoutArea; // Same for townhouse
         } else if (effectivePropertyType === 'apartment' || effectivePropertyType === 'house') {
-            // Check if Airbnb is selected
             if (isAirbnb && r2 > 1) {
-                // Formula for Airbnb with more than 1 bathroom: r1*30 + (r2-1)*30 + r3*15 + 10*a
-                basePrice = r1 * 30 + (r2 - 1) * 30 + r3 * 15 + 10 * a;
+                // Airbnb formula: r1*30 + (r2-1)*30 + r3*15
+                basePriceWithoutArea = r1 * 30 + (r2 - 1) * 30 + r3 * 15;
+                // Normal formula for comparison
+                normalBasePriceWithoutArea = r1 * 30 + r2 * 30 + r3 * 15;
             } else {
-                // Formula for Apartment/House (or Airbnb with 1 bathroom): Price = r1*30 + r2*30 + r3*15 + 10*a
-                basePrice = r1 * 30 + r2 * 30 + r3 * 15 + 10 * a;
+                basePriceWithoutArea = r1 * 30 + r2 * 30 + r3 * 15;
+                normalBasePriceWithoutArea = basePriceWithoutArea;
             }
         } else {
-            // Fallback to old calculation
             const hourlyRate = hourlyRates[effectivePropertyType];
-            basePrice = estimatedHours * hourlyRate;
+            basePriceWithoutArea = estimatedHours * hourlyRate;
+            normalBasePriceWithoutArea = basePriceWithoutArea;
         }
+        
+        // Base price (without additional area - area is shown separately)
+        const basePrice = basePriceWithoutArea;
+        const normalBasePrice = normalBasePriceWithoutArea;
+        
+        // Calculate Airbnb discount (difference between normal and Airbnb pricing)
+        const airbnbDiscount = isAirbnb && r2 > 1 ? normalBasePrice - basePrice : 0;
         
         // Apply cleaning type multipliers
-        // Use 'regular' as default if cleaning is null
         const effectiveCleaning = cleaning || 'regular';
-        let price = basePrice;
+        let cleaningMultiplier = 1;
         if (effectiveCleaning === 'deep') {
-            price = basePrice * 1.5; // Deep cleaning: 1.5x
+            cleaningMultiplier = 1.5;
         } else if (effectiveCleaning === 'move') {
-            price = basePrice * 2; // Moving cleaning: 2x
+            cleaningMultiplier = 2;
         }
-        // For 'regular', price stays as basePrice (1x)
         
-        // Apply multipliers based on additional services
+        // Base price after cleaning multiplier (for display)
+        const basePriceAfterCleaning = basePrice * cleaningMultiplier;
+        
+        // Additional area fee also gets multiplied by cleaning multiplier
+        const additionalAreaFeeAfterCleaning = additionalAreaFee * cleaningMultiplier;
+        
+        // Total price after cleaning and area
+        let priceAfterCleaning = basePriceAfterCleaning + additionalAreaFeeAfterCleaning;
+        
+        // Calculate additional services multiplier
         const hasPet = selectedAddons['pet'];
         const hasAppliances = selectedAddons['appliances'];
         const hasWindows = selectedAddons['windows'];
-        
         const selectedCount = [hasPet, hasAppliances, hasWindows].filter(Boolean).length;
         
-        if (selectedCount === 0) {
-            return price.toFixed(2);
-        } else if (selectedCount === 3) {
-            return (price * 1.5).toFixed(2);
-        } else if (selectedCount === 1) {
-            return (price * 1.2).toFixed(2);
+        let priceAfterServices = priceAfterCleaning;
+        let additionalServicesFee = 0;
+        if (selectedCount === 1) {
+            priceAfterServices = priceAfterCleaning * 1.2;
+            additionalServicesFee = priceAfterServices - priceAfterCleaning;
         } else if (selectedCount === 2) {
-            return (price * 1.4).toFixed(2);
+            priceAfterServices = priceAfterCleaning * 1.4;
+            additionalServicesFee = priceAfterServices - priceAfterCleaning;
+        } else if (selectedCount === 3) {
+            priceAfterServices = priceAfterCleaning * 1.5;
+            additionalServicesFee = priceAfterServices - priceAfterCleaning;
         }
         
-        return price.toFixed(2);
-    }, [cleaning, propertyType, bedrooms, bathrooms, otherRooms, area, getPresetArea, selectedAddons, estimatedHours, isAirbnb]);
+        // Calculate urgent fee (25% of price before urgent fee)
+        let urgentFee = 0;
+        if (isWithin72Hours) {
+            urgentFee = priceAfterServices * 0.25;
+        }
+        
+        // Total price (platform fee is already included in base price)
+        const totalPrice = priceAfterServices + urgentFee;
+        
+        // Platform fee is already included in base price, so we calculate it for display only
+        // The base price shown already includes 5% platform fee
+        // If basePrice = priceWithoutFee * 1.05, then platformFee = basePrice * (0.05 / 1.05)
+        // But we need to calculate from the original base price before cleaning multiplier
+        const basePriceWithoutCleaning = basePrice;
+        const platformFeeInBase = basePriceWithoutCleaning * (0.05 / 1.05);
+        // Apply cleaning multiplier to platform fee for display
+        const platformFee = platformFeeInBase * cleaningMultiplier;
+        
+        return {
+            basePrice: parseFloat(basePriceAfterCleaning.toFixed(2)),
+            urgentFee: parseFloat(urgentFee.toFixed(2)),
+            additionalAreaFee: parseFloat(additionalAreaFeeAfterCleaning.toFixed(2)),
+            propertyType: effectivePropertyType,
+            airbnbDiscount: parseFloat((airbnbDiscount * cleaningMultiplier).toFixed(2)),
+            additionalServicesFee: parseFloat(additionalServicesFee.toFixed(2)),
+            platformFee: parseFloat(platformFee.toFixed(2)),
+            platformFeePercent: 5,
+            totalPrice: parseFloat(totalPrice.toFixed(2)),
+            cleaningMultiplier: cleaningMultiplier,
+        };
+    }, [cleaning, propertyType, bedrooms, bathrooms, otherRooms, area, getPresetArea, selectedAddons, estimatedHours, isAirbnb, isWithin72Hours]);
+
+    const totalPrice = useMemo(() => {
+        return priceBreakdown.totalPrice.toFixed(2);
+    }, [priceBreakdown]);
 
     const toggleAddon = (id: string) => {
         setSelectedAddons(prev => ({ ...prev, [id]: !prev[id] }));
@@ -376,6 +580,9 @@ export default function PriceCalculator() {
             // Собираем данные заказа
             const propertyTypeLabel = propertyType === null ? 'Apartment' : propertyType === 'apartment' ? 'Apartment' : propertyType === 'house' ? 'House' : 'Townhouse';
             const effectiveCleaningLabel = cleaning === null ? 'Regular cleaning' : cleaningLabel;
+            
+            // Формируем адрес (без комментария, только основной адрес)
+            // apartment и buzzer будут переданы отдельно и сохранены в БД
             const orderData = {
                 cleaning: effectiveCleaningLabel,
                 propertyType: propertyTypeLabel,
@@ -383,7 +590,9 @@ export default function PriceCalculator() {
                 bedrooms: bedrooms,
                 bathrooms: bathrooms,
                 otherRooms: otherRooms,
-                serviceAddress: serviceAddress,
+                serviceAddress: serviceAddress, // Только основной адрес без комментариев
+                apartment: apartment.trim() || undefined,
+                buzzer: buzzer.trim() || undefined,
                 serviceDate: serviceDate,
                 serviceTime: serviceTime,
                 isAirbnb: isAirbnb,
@@ -687,25 +896,41 @@ export default function PriceCalculator() {
                         <span className="mil-selected-value mil-fs-18 mil-fw-600 mil-m-1">{serviceTime ? serviceTime : 'Select time'}</span>
                     </div>
                     <ul className="mil-select-dropdown mil-cleaning-type mil-br-md mil-time-picker-grid" role="listbox" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem' }}>
-                        {timeSlots.map(t => (
-                            <li key={t} style={{ textAlign: 'center' }}>
-                                <label className="mil-fs-16 mil-cleaning-type-label" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                                    <input
-                                        type="radio"
-                                        name="time-slot"
-                                        checked={serviceTime===t}
-                                        onChange={()=>{ 
-                                            setServiceTime(t); 
-                                            setIsTimeOpen(false);
-                                            if (validationErrors.serviceTime) {
-                                                setValidationErrors(prev => ({ ...prev, serviceTime: false }));
-                                            }
+                        {timeSlots.map(t => {
+                            const isPast = isTimeSlotPast(t);
+                            return (
+                                <li key={t} style={{ textAlign: 'center' }}>
+                                    <label 
+                                        className={`mil-fs-16 mil-cleaning-type-label ${isPast ? 'mil-time-past' : ''}`} 
+                                        style={{ 
+                                            display: 'flex', 
+                                            justifyContent: 'center', 
+                                            alignItems: 'center'
                                         }}
-                                    />
-                                    <span>{t}</span>
-                                </label>
-                            </li>
-                        ))}
+                                    >
+                                        <input
+                                            type="radio"
+                                            name="time-slot"
+                                            checked={serviceTime===t}
+                                            disabled={isPast}
+                                            onChange={()=>{ 
+                                                if (!isPast) {
+                                                    setServiceTime(t); 
+                                                    setIsTimeOpen(false);
+                                                    if (validationErrors.serviceTime) {
+                                                        setValidationErrors(prev => ({ ...prev, serviceTime: false }));
+                                                    }
+                                                }
+                                            }}
+                                        />
+                                        <span style={{ 
+                                            color: isPast ? '#e0e0e0' : 'inherit',
+                                            textDecoration: isPast ? 'line-through' : 'none'
+                                        }}>{t}</span>
+                                    </label>
+                                </li>
+                            );
+                        })}
                     </ul>
                     <i className="fa-solid fa-chevron-down mil-a-2"></i>
                 </div>
@@ -801,107 +1026,186 @@ export default function PriceCalculator() {
                             </div>
                         </div>
 
-                        <div className="row mil-aic mil-h-100">
-                            <div className="col-12 col-md-9">
-                                <div className="mil-calc-panel mil-br-md mil-mb-15">
-                                    <div className="mil-aic mil-mb-30 mil-service-address-container">
-                                        <label htmlFor="service-address" className="mil-m-1 mil-fw-600 mil-mr-30 mil-fs-18">Service address:</label>
-                                        <div className="mil-service-address-input-wrapper">
-                                            <input
-                                                id="service-address"
-                                                type="text"
-                                                className={`mil-service-address-input mil-field-error ${validationErrors.serviceAddress ? 'mil-error-border' : ''}`}
-                                                placeholder="Street, City, ZIP"
-                                                value={serviceAddress}
-                                                onChange={(e) => {
-                                                    setServiceAddress(e.target.value);
-                                                    if (validationErrors.serviceAddress) {
-                                                        setValidationErrors(prev => ({ ...prev, serviceAddress: false }));
-                                                    }
-                                                }}
-                                                autoComplete="street-address"
-                                            />
-                                            <i className="far fa-solid fa-location-dot"></i>
-                                        </div>
+                        {/* First row: Address | (Buzzer/Unit if selected) | Rooms */}{/* Main row wrapper */}
+<div className="row mil-aic mil-mb-15">
+    {/* Left column: Address + Area Slider stacked */}
+    <div className="col-12 col-md-9">
+        {/* Address row with conditional Unit/Buzzer */}
+        <div className="row mil-mb-15 mil-address-row-transition">
+            <div className={`col-12 ${isAddressSelected ? 'col-md-8' : 'col-md-12'} mil-address-column-transition`}>
+                <div className="mil-calc-panel mil-br-md">
+                    <div className="mil-aic mil-mb-30 mil-service-address-container">
+                        <label htmlFor="service-address" className="mil-m-1 mil-fw-600 mil-mr-30 mil-fs-18">Address:</label>
+                        <div className="mil-service-address-input-wrapper mil-relative">
+                            <input
+                                id="service-address"
+                                type="text"
+                                className={`mil-service-address-input mil-field-error ${validationErrors.serviceAddress ? 'mil-error-border' : ''}`}
+                                placeholder="Start typing your address..."
+                                value={serviceAddress}
+                                onChange={(e) => {
+                                    setServiceAddress(e.target.value);
+                                    if (isAddressSelected && !addressSuggestions.some(s => s.placeName === e.target.value)) {
+                                        setIsAddressSelected(false);
+                                    }
+                                    if (validationErrors.serviceAddress) {
+                                        setValidationErrors(prev => ({ ...prev, serviceAddress: false }));
+                                    }
+                                }}
+                                onFocus={() => {
+                                    if (addressSuggestions.length > 0) {
+                                        setIsAddressDropdownOpen(true);
+                                    }
+                                }}
+                                autoComplete="off"
+                            />
+                            {isLoadingAddresses && (
+                                <i className="fa-solid fa-spinner fa-spin mil-address-loading"></i>
+                            )}
+                            {!isLoadingAddresses && (
+                                <i className="far fa-solid fa-location-dot"></i>
+                            )}
+                            {isAddressDropdownOpen && addressSuggestions.length > 0 && (
+                                <ul className="mil-address-suggestions mil-br-md">
+                                    {addressSuggestions.map((suggestion) => (
+                                        <li
+                                            key={suggestion.id}
+                                            onClick={() => {
+                                                setServiceAddress(suggestion.placeName);
+                                                setIsAddressSelected(true);
+                                                setIsAddressDropdownOpen(false);
+                                                setAddressSuggestions([]);
+                                                if (validationErrors.serviceAddress) {
+                                                    setValidationErrors(prev => ({ ...prev, serviceAddress: false }));
+                                                }
+                                            }}
+                                            className="mil-address-suggestion-item"
+                                        >
+                                            <span className="mil-suggestion-text">{suggestion.placeName}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Unit/Buzzer (conditional) */}
+            {showBuzzerUnit && (
+                <div className="col-12 col-md-4 mil-buzzer-column-transition">
+                    <div className="mil-calc-panel mil-br-md">
+                        <div className="mil-aic mil-mb-30 mil-address-details-container">
+                            <div className="row mil-g-10" style={{ width: '100%', margin: 0 }}>
+                                <div className="col-6">
+                                    <div className="mil-address-detail-field">
+                                        <input
+                                            id="apartment"
+                                            type="text"
+                                            className="mil-address-detail-input"
+                                            placeholder="Unit #"
+                                            value={apartment}
+                                            onChange={(e) => setApartment(e.target.value)}
+                                        />
                                     </div>
                                 </div>
-                                <div className="mil-calc-panel mil-br-md mil-mb-15">
-                                    <div className="mil-area-slider mil-aic mil-mb-30 mil-area-slider-container">
-                                        <label htmlFor="area" className="mil-m-1 mil-fw-600 mil-mr-30 mil-fs-18">Area (approx.):</label>
-                                        <div className="mil-custom-range-slider mil-custom-range-slider-wrapper">
-                                            <input
-                                                type="range"
-                                                id="area"
-                                                name="area"
-                                                min={380}
-                                                max={1800}
-                                                step={10}
-                                                value={area}
-                                                onChange={(e) => setArea(parseInt(e.target.value, 10))}
-                                            />
-                                        </div>
-                                        <span id="area-value" className="mil-value mil-m-1 mil-fw-600 mil-fs-18">{area === 1800 ? '1800+' : area} sqft</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="col-12 col-md-3">
-                                <div className="mil-calc-panel-2 mil-br-md mil-mb-15">
-                                    <div className="mil-rooms mil-w-100">
-                                        <div className="row">
-                                            <div className="col-12 mil-mb-15">
-                                                <div className="mil-aic mil-jcb">
-                                                    <div className="mil-aic">
-                                                        <i className="fa-solid fa-bed mil-a-2 mil-bed-icon"></i>
-                                                        <span className="mil-m-1 mil-fw-600 mil-fs-18">Bedrooms:</span>
-                                                    </div>
-                                                    <div className="mil-bedrooms mil-aic">
-                                                        <button type="button" className="mil-room-btn" onClick={() => setBedrooms(v => Math.max(1, v - 1))}>−</button>
-                                                        <span id="bedrooms-count" className="mil-room-count">{bedrooms}</span>
-                                                        <button type="button" className="mil-room-btn" onClick={() => setBedrooms(v => Math.min(10, v + 1))}>+</button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div className="col-12 mil-mb-15">
-                                                <div className="mil-aic mil-jcb">
-                                                    <div className="mil-aic">
-                                                        <i className="fa-solid fa-toilet mil-a-2 mil-toilet-icon"></i>
-                                                        <span className="mil-m-1 mil-fw-600 mil-fs-18">Bathrooms:</span>
-                                                    </div>
-                                                    <div className="mil-bathrooms mil-aic">
-                                                        <button type="button" className="mil-room-btn" onClick={() => setBathrooms(v => Math.max(1, v - 1))}>−</button>
-                                                        <span id="bathrooms-count" className="mil-room-count">{bathrooms}</span>
-                                                        <button type="button" className="mil-room-btn" onClick={() => setBathrooms(v => Math.min(10, v + 1))}>+</button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div className="col-12 mil-mb-15">
-                                                <div className="mil-aic mil-jcb">
-                                                    <div className="mil-aic">
-                                                        <i className="fa-solid fa-couch mil-a-2 mil-couch-icon"></i>
-                                                        <span className="mil-m-1 mil-fw-600 mil-fs-18">Other rooms:</span>
-                                                        <span
-                                                            className="mil-sup-info"
-                                                            title="Other enclosed rooms (e.g., den, office)."
-                                                            role="button"
-                                                            onClick={(e) => { e.preventDefault(); alert('Other rooms include enclosed spaces like a den or office.'); }}
-                                                        >
-                                                            ?
-                                                        </span>
-                                                    </div>
-                                                    <div className="mil-aic">
-                                                        <button type="button" className="mil-room-btn" onClick={() => setOtherRooms(v => Math.max(0, v - 1))}>−</button>
-                                                        <span className="mil-room-count mil-room-count-spacing">{otherRooms}</span>
-                                                        <button type="button" className="mil-room-btn" onClick={() => setOtherRooms(v => Math.min(10, v + 1))}>+</button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                <div className="col-6">
+                                    <div className="mil-address-detail-field">
+                                        <input
+                                            id="buzzer"
+                                            type="text"
+                                            className="mil-address-detail-input"
+                                            placeholder="Buzzer"
+                                            value={buzzer}
+                                            onChange={(e) => setBuzzer(e.target.value)}
+                                        />
                                     </div>
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            )}
+        </div>
 
-                        {cleaning !== 'move' && (
+        {/* Area Slider - always full width within col-md-9 */}
+        <div className="mil-calc-panel mil-br-md mil-mb-15">
+            <div className="mil-area-slider mil-aic mil-mb-30 mil-area-slider-container">
+                <label htmlFor="area" className="mil-m-1 mil-fw-600 mil-mr-30 mil-fs-18">Area (approx.):</label>
+                <div className="mil-custom-range-slider mil-custom-range-slider-wrapper">
+                    <input
+                        type="range"
+                        id="area"
+                        name="area"
+                        min={380}
+                        max={1800}
+                        step={10}
+                        value={area}
+                        onChange={(e) => setArea(parseInt(e.target.value, 10))}
+                    />
+                </div>
+                <span id="area-value" className="mil-value mil-m-1 mil-fw-600 mil-fs-18">{area === 1800 ? '1800+' : area} sqft</span>
+            </div>
+        </div>
+    </div>
+
+    {/* Right column: Rooms (full height) */}
+    <div className="col-12 col-md-3">
+        <div className="mil-calc-panel-2 mil-br-md mil-mb-15 mil-h-100">
+            <div className="mil-rooms mil-w-100">
+                <div className="row">
+                    <div className="col-12 mil-mb-15">
+                        <div className="mil-aic mil-jcb">
+                            <div className="mil-aic">
+                                <i className="fa-solid fa-bed mil-a-2 mil-bed-icon"></i>
+                                <span className="mil-m-1 mil-fw-600 mil-fs-18">Bedrooms:</span>
+                            </div>
+                            <div className="mil-bedrooms mil-aic">
+                                <button type="button" className="mil-room-btn" onClick={() => setBedrooms(v => Math.max(1, v - 1))}>−</button>
+                                <span id="bedrooms-count" className="mil-room-count">{bedrooms}</span>
+                                <button type="button" className="mil-room-btn" onClick={() => setBedrooms(v => Math.min(10, v + 1))}>+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="col-12 mil-mb-15">
+                        <div className="mil-aic mil-jcb">
+                            <div className="mil-aic">
+                                <i className="fa-solid fa-toilet mil-a-2 mil-toilet-icon"></i>
+                                <span className="mil-m-1 mil-fw-600 mil-fs-18">Bathrooms:</span>
+                            </div>
+                            <div className="mil-bathrooms mil-aic">
+                                <button type="button" className="mil-room-btn" onClick={() => setBathrooms(v => Math.max(1, v - 1))}>−</button>
+                                <span id="bathrooms-count" className="mil-room-count">{bathrooms}</span>
+                                <button type="button" className="mil-room-btn" onClick={() => setBathrooms(v => Math.min(10, v + 1))}>+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="col-12 mil-mb-15">
+                        <div className="mil-aic mil-jcb">
+                            <div className="mil-aic">
+                                <i className="fa-solid fa-couch mil-a-2 mil-couch-icon"></i>
+                                <span className="mil-m-1 mil-fw-600 mil-fs-18">Other rooms:</span>
+                                <span
+                                    className="mil-sup-info"
+                                    title="Other enclosed rooms (e.g., den, office)."
+                                    role="button"
+                                    onClick={(e) => { e.preventDefault(); alert('Other rooms include enclosed spaces like a den or office.'); }}
+                                >
+                                    ?
+                                </span>
+                            </div>
+                            <div className="mil-aic">
+                                <button type="button" className="mil-room-btn" onClick={() => setOtherRooms(v => Math.max(0, v - 1))}>−</button>
+                                <span className="mil-room-count mil-room-count-spacing">{otherRooms}</span>
+                                <button type="button" className="mil-room-btn" onClick={() => setOtherRooms(v => Math.min(10, v + 1))}>+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>                        {cleaning !== 'move' && (
                         <div className="row g-3 mil-mb-15">
                             {ADDONS.map(add => {
                                 const isUnavailable = !!add.unavailable;
@@ -978,7 +1282,8 @@ export default function PriceCalculator() {
             </div>
             <PriceInfoModal 
                 isOpen={isPriceInfoModalOpen} 
-                onClose={() => setIsPriceInfoModalOpen(false)} 
+                onClose={() => setIsPriceInfoModalOpen(false)}
+                breakdown={priceBreakdown}
             />
             <VerificationModal 
                 isOpen={isVerificationModalOpen} 
