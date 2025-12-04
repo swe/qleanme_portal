@@ -78,7 +78,7 @@ export async function POST(request: NextRequest) {
                 exists: userCheck.exists,
                 hasUser: !!userCheck.user,
                 hasError: !!userCheck.error,
-                errorMessage: userCheck.error?.message,
+                errorMessage: (userCheck.error as any)?.message,
                 errorCode: (userCheck.error as any)?.code
             });
             
