@@ -117,7 +117,7 @@ export async function POST(request: NextRequest) {
             if (registrationResult.error) {
                 console.error('❌ Error creating client:', registrationResult.error);
                 console.error('❌ Error details:', {
-                    message: registrationResult.error?.message,
+                    message: (registrationResult.error as any)?.message,
                     code: (registrationResult.error as any)?.code,
                     details: (registrationResult.error as any)?.details
                 });
@@ -127,7 +127,7 @@ export async function POST(request: NextRequest) {
                     message: 'Code verified successfully, but user registration failed',
                     userExists: false,
                     registrationError: true,
-                    registrationErrorMessage: registrationResult.error?.message,
+                    registrationErrorMessage: (registrationResult.error as any)?.message,
                     session: {
                         access_token: result.data.session.access_token,
                         user: {
