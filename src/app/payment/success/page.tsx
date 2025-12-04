@@ -79,7 +79,11 @@ function PaymentSuccessContent() {
                 
                 if (!orderResponse.ok) {
                     console.error('❌ Error creating order:', orderResult);
-                    console.error('❌ Error details:', JSON.stringify(orderResult, null, 2));
+                    console.error('❌ Error message:', orderResult.error);
+                    console.error('❌ Error details:', orderResult.details);
+                    console.error('❌ Full error response:', JSON.stringify(orderResult, null, 2));
+                    console.error('❌ Response status:', orderResponse.status);
+                    console.error('❌ Response status text:', orderResponse.statusText);
                     // Don't fail the page - order creation can be retried
                 } else {
                     console.log('✅ Order created successfully:', orderResult.order?.id);

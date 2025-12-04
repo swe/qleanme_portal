@@ -5,8 +5,8 @@
 Для работы верификации номера телефона через Supabase Auth необходимо добавить следующие переменные в файл `.env.local`:
 
 ```env
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_ANON_KEY=your-anon-key
 SUPABASE_SERVICE_ROLE_KEY=your-service-role-key  # Optional, but recommended for user creation
 ```
 
@@ -16,8 +16,8 @@ SUPABASE_SERVICE_ROLE_KEY=your-service-role-key  # Optional, but recommended for
 2. Выберите ваш проект
 3. Перейдите в **Settings** → **API**
 4. Скопируйте:
-   - **Project URL** → `NEXT_PUBLIC_SUPABASE_URL`
-   - **anon public** key → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - **Project URL** → `SUPABASE_URL`
+   - **anon public** key → `SUPABASE_ANON_KEY`
 
 ## Настройка Phone Auth в Supabase
 

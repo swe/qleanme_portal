@@ -1,14 +1,20 @@
 import { createClient } from '@supabase/supabase-js';
 
 // Validate environment variables
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY; // Optional, for admin operations
 
 if (!supabaseUrl || !supabaseAnonKey) {
   throw new Error(
-    'Missing Supabase environment variables. Please set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in your .env.local file.'
+    'Missing Supabase environment variables. Please set SUPABASE_URL and SUPABASE_ANON_KEY in your .env.local file.'
   );
+}
+
+// Warn if service key is not set (important for production)
+if (!supabaseServiceKey) {
+  console.warn('⚠️ SUPABASE_SERVICE_ROLE_KEY is not set. Some operations may fail due to RLS policies.');
+  console.warn('⚠️ Please set SUPABASE_SERVICE_ROLE_KEY in your environment variables for production.');
 }
 
 // Initialize Supabase client for client-side usage
@@ -103,29 +109,141 @@ export const verifyPhoneOTP = async (phone: string, token: string) => {
   }
 };
 
-// Check if user exists in database
-export const checkUserExists = async (userId: string) => {
+// Helper function to ensure client record exists
+const ensureClientRecordExists = async (userId: string, supabaseClient: any) => {
   try {
-    const supabaseClient = createServerSupabaseClient();
+    // Check if client record already exists
+    const { data: existingClient, error: checkClientError } = await supabaseClient
+      .from('clients')
+      .select('id, user_id')
+      .eq('user_id', userId)
+      .maybeSingle();
     
-    // Check if user exists in all_users table
-    const { data, error } = await supabaseClient
-      .from('all_users')
-      .select('id, full_name, user_type')
-      .eq('id', userId)
+    if (existingClient && !checkClientError) {
+      console.log('✅ Client record already exists:', { id: existingClient.id, user_id: existingClient.user_id });
+      return existingClient;
+    }
+    
+    // Create client record if it doesn't exist
+    console.log('📝 Creating client record...');
+    const { data: newClient, error: clientError } = await supabaseClient
+      .from('clients')
+      .insert({ user_id: userId })
+      .select()
       .single();
     
-    if (error && error.code !== 'PGRST116') { // PGRST116 = not found
-      console.error('Error checking user existence:', error);
+    if (clientError) {
+      // If it's a duplicate error, try to fetch the existing record
+      if (clientError.code === '23505') {
+        console.log('⚠️ Client record already exists (duplicate key), fetching...');
+        const { data: existingClient2, error: fetchError } = await supabaseClient
+          .from('clients')
+          .select('id, user_id')
+          .eq('user_id', userId)
+          .maybeSingle();
+        
+        if (existingClient2 && !fetchError) {
+          console.log('✅ Found existing client record:', existingClient2);
+          return existingClient2;
+        }
+      }
+      
+      console.error('❌ Error creating client record:', clientError);
+      console.error('❌ Error code:', clientError.code);
+      console.error('❌ Error message:', clientError.message);
+      // Don't fail - user is still created
+      return null;
+    } else {
+      console.log('✅ Client record created:', { id: newClient?.id, user_id: newClient?.user_id });
+      return newClient;
+    }
+  } catch (error) {
+    console.error('💥 Error in ensureClientRecordExists:', error);
+    return null;
+  }
+};
+
+// Check if user exists in database
+export const checkUserExists = async (userId: string, accessToken?: string) => {
+  try {
+    console.log('🔍 Checking if user exists:', userId);
+    console.log('🔑 Service key available:', !!supabaseServiceKey);
+    console.log('🔑 Access token available:', !!accessToken);
+    
+    // Use service role key if available (bypasses RLS), otherwise use anon key with access token
+    const clientKey = supabaseServiceKey || supabaseAnonKey;
+    const usingServiceKey = !!supabaseServiceKey;
+    
+    const supabaseClient = createClient(supabaseUrl, clientKey, {
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false,
+      },
+      global: {
+        headers: usingServiceKey ? {} : (accessToken ? {
+          Authorization: `Bearer ${accessToken}`,
+        } : {}),
+      },
+    });
+    
+    // Check if user exists in all_users table
+    // Use maybeSingle() instead of single() to avoid errors when no rows found
+    const { data, error } = await supabaseClient
+      .from('all_users')
+      .select('id, full_name, user_type, phone_number, email')
+      .eq('id', userId)
+      .maybeSingle();
+    
+    if (error) {
+      // Other errors (RLS, permissions, etc.)
+      console.error('❌ Error checking user existence:', error);
+      console.error('❌ Error code:', error.code);
+      console.error('❌ Error message:', error.message);
+      console.error('❌ Error details:', (error as any)?.details);
+      console.error('❌ Error hint:', (error as any)?.hint);
+      
+      // If we have service key but still get error, it might be a different issue
+      // Try alternative approach - check auth.users table
+      if (usingServiceKey) {
+        console.log('🔄 Service key available but query failed, trying alternative check...');
+        // Try without .single() to see if we get any results
+        const { data: altData, error: altError } = await supabaseClient
+          .from('all_users')
+          .select('id, full_name, user_type, phone_number, email')
+          .eq('id', userId)
+          .limit(1);
+        
+        if (altData && altData.length > 0 && !altError) {
+          console.log('✅ Found user with alternative query:', altData[0]);
+          return { exists: true, user: altData[0], error: null };
+        }
+      }
+      
       return { exists: false, error };
     }
     
-    // User exists if we got data and has a full_name (complete profile)
-    const exists = data && data.full_name && data.full_name.trim() !== '';
+    // If no data and no error, user doesn't exist
+    if (!data) {
+      console.log('ℹ️ User not found in database');
+      return { exists: false, user: null, error: null };
+    }
+    
+    console.log('📋 User data found:', { 
+      id: data?.id, 
+      hasFullName: !!data?.full_name, 
+      fullName: data?.full_name,
+      phoneNumber: data?.phone_number,
+      userType: data?.user_type
+    });
+    
+    // User exists if we got data (regardless of full_name - user might be in the process of registration)
+    const exists = !!data && !!data.id;
+    
+    console.log('✅ User exists check result:', exists);
     
     return { exists, user: data, error: null };
   } catch (error) {
-    console.error('Error in checkUserExists:', error);
+    console.error('💥 Error in checkUserExists:', error);
     return { exists: false, error };
   }
 };
@@ -133,70 +251,155 @@ export const checkUserExists = async (userId: string) => {
 // Register new client user (simplified version for web portal)
 export const registerNewClient = async (userId: string, phoneNumber: string, accessToken: string) => {
   try {
-    console.log('📝 Registering new client:', { userId, phoneNumber });
+    console.log('📝 Registering new client:', { 
+      userId, 
+      phoneNumber,
+      phoneNumberLength: phoneNumber?.length,
+      hasServiceKey: !!supabaseServiceKey,
+      hasAccessToken: !!accessToken 
+    });
+    
+    // Validate phone number format (should be digits only, no +1 prefix)
+    const cleanedPhone = phoneNumber.replace(/\D/g, '');
+    if (cleanedPhone.length !== 10) {
+      console.error('❌ Invalid phone number format:', phoneNumber, '-> cleaned:', cleanedPhone);
+      return { 
+        data: null, 
+        error: new Error(`Invalid phone number format. Expected 10 digits, got ${cleanedPhone.length}`) 
+      };
+    }
     
     // Use service role key if available (bypasses RLS), otherwise use access token
     const clientKey = supabaseServiceKey || supabaseAnonKey;
+    const usingServiceKey = !!supabaseServiceKey;
+    
+    console.log('🔑 Using client key type:', usingServiceKey ? 'SERVICE_ROLE_KEY' : 'ANON_KEY');
+    
     const supabaseClient = createClient(supabaseUrl, clientKey, {
       auth: {
         autoRefreshToken: false,
         persistSession: false,
       },
       global: {
-        headers: supabaseServiceKey ? {} : {
+        headers: usingServiceKey ? {} : {
           Authorization: `Bearer ${accessToken}`,
         },
       },
     });
     
     // Check if user record already exists in all_users table
+    console.log('🔍 Checking if user already exists in all_users...');
     const { data: existingUser, error: checkError } = await supabaseClient
       .from('all_users')
-      .select('id')
+      .select('id, phone_number, user_type, full_name, email')
       .eq('id', userId)
-      .single();
+      .maybeSingle();
     
     if (existingUser && !checkError) {
-      console.log('⚠️ User already exists in all_users');
+      console.log('⚠️ User already exists in all_users:', existingUser);
+      // Ensure client record exists
+      await ensureClientRecordExists(userId, supabaseClient);
       return { data: existingUser, error: null };
     }
     
+    if (checkError) {
+      console.error('❌ Error checking existing user:', checkError);
+      // Try to find by phone number as fallback
+      console.log('🔄 Trying to find user by phone number as fallback...');
+      const { data: userByPhone, error: phoneError } = await supabaseClient
+        .from('all_users')
+        .select('id, phone_number, user_type, full_name, email')
+        .eq('phone_number', cleanedPhone)
+        .maybeSingle();
+      
+      if (userByPhone && !phoneError) {
+        console.log('✅ Found user by phone number:', userByPhone);
+        await ensureClientRecordExists(userId, supabaseClient);
+        return { data: userByPhone, error: null };
+      }
+      
+      // If we still have an error and no user found, return the error
+      return { data: null, error: checkError };
+    }
+    
     // Create user record in all_users table
+    // Use temporary unique email based on userId to satisfy NOT NULL constraint
+    // Email will be updated later when user provides it
+    const tempEmail = `temp-${userId}@qleanme.temp`;
+    const userData = {
+      id: userId,
+      phone_number: cleanedPhone, // Format: digits only (no +1 prefix)
+      user_type: 'client',
+      full_name: '', // Will be filled later in the app
+      email: tempEmail, // Temporary unique email to satisfy NOT NULL constraint
+    };
+    
+    console.log('📝 Inserting user data:', userData);
+    
     const { data: newUser, error: insertError } = await supabaseClient
       .from('all_users')
-      .insert({
-        id: userId,
-        phone_number: phoneNumber, // Format: digits only (no +1 prefix)
-        user_type: 'client',
-        full_name: '', // Will be filled later in the app
-        email: '', // Will be filled later in the app
-      })
+      .insert(userData)
       .select()
       .single();
     
     if (insertError) {
       console.error('❌ Error inserting into all_users:', insertError);
+      console.error('❌ Error code:', insertError.code);
+      console.error('❌ Error message:', insertError.message);
+      console.error('❌ Error details:', insertError.details);
+      console.error('❌ Error hint:', insertError.hint);
+      
+      // If it's a duplicate key error or NOT NULL constraint error, try to find the existing user
+      if (insertError.code === '23505' || insertError.code === '23502') {
+        console.log(`🔄 ${insertError.code === '23505' ? 'Duplicate key' : 'NOT NULL constraint'} error - trying to find existing user...`);
+        
+        // Try by ID first
+        const { data: existingUserById, error: findByIdError } = await supabaseClient
+          .from('all_users')
+          .select('id, phone_number, user_type, full_name, email')
+          .eq('id', userId)
+          .maybeSingle();
+        
+        if (existingUserById && !findByIdError) {
+          console.log('✅ Found existing user by ID after error:', existingUserById);
+          await ensureClientRecordExists(userId, supabaseClient);
+          return { data: existingUserById, error: null };
+        }
+        
+        // Try by phone number
+        const { data: existingUserByPhone, error: findError } = await supabaseClient
+          .from('all_users')
+          .select('id, phone_number, user_type, full_name, email')
+          .eq('phone_number', cleanedPhone)
+          .maybeSingle();
+        
+        if (existingUserByPhone && !findError) {
+          console.log('✅ Found existing user by phone after error:', existingUserByPhone);
+          await ensureClientRecordExists(userId, supabaseClient);
+          return { data: existingUserByPhone, error: null };
+        }
+      }
+      
       return { data: null, error: insertError };
     }
     
-    console.log('✅ all_users record created:', newUser);
+    console.log('✅ all_users record created:', { 
+      id: newUser?.id, 
+      phone_number: newUser?.phone_number,
+      user_type: newUser?.user_type 
+    });
     
-    // Create client record
-    const { error: clientError } = await supabaseClient
-      .from('clients')
-      .insert({ user_id: userId });
-    
-    if (clientError) {
-      console.warn('⚠️ Error creating client record:', clientError);
-      // Don't fail if client record creation fails - user is still created
-    } else {
-      console.log('✅ Client record created');
-    }
+    // Ensure client record exists
+    await ensureClientRecordExists(userId, supabaseClient);
     
     console.log('✅ Client registration completed successfully');
     return { data: newUser, error: null };
   } catch (error) {
     console.error('💥 Error in registerNewClient:', error);
+    if (error instanceof Error) {
+      console.error('💥 Error message:', error.message);
+      console.error('💥 Error stack:', error.stack);
+    }
     return { data: null, error };
   }
 };
@@ -385,17 +588,31 @@ export const addClientAddressForOrder = async (
       },
     });
     
-    // Get client ID
-    const { data: client, error: clientError } = await supabaseClient
-      .from('clients')
-      .select('id')
-      .eq('user_id', userId)
-      .single();
+    // Get client ID - ensure it exists
+    let client = await ensureClientRecordExists(userId, supabaseClient);
     
-    if (clientError || !client) {
-      console.error('❌ Client not found:', clientError);
-      return { data: null, error: clientError || new Error('Client profile not found') };
+    if (!client) {
+      // Try to fetch it again
+      const { data: fetchedClient, error: fetchError } = await supabaseClient
+        .from('clients')
+        .select('id')
+        .eq('user_id', userId)
+        .maybeSingle();
+      
+      if (fetchedClient && !fetchError) {
+        client = fetchedClient;
+      } else {
+        console.error('❌ Client not found when creating address:', {
+          userId,
+          error: fetchError,
+          errorCode: (fetchError as any)?.code,
+          errorMessage: (fetchError as any)?.message,
+        });
+        return { data: null, error: fetchError || new Error('Client profile not found and could not be created') };
+      }
     }
+    
+    console.log('✅ Client found/created for address creation:', client.id);
     
     // Create temporary address for order
     const addressData = {
@@ -422,7 +639,14 @@ export const addClientAddressForOrder = async (
       .single();
     
     if (error) {
-      console.error('❌ Error creating address:', error);
+      console.error('❌ Error creating address:', {
+        error,
+        errorCode: (error as any)?.code,
+        errorMessage: (error as any)?.message,
+        errorDetails: (error as any)?.details,
+        errorHint: (error as any)?.hint,
+        addressData,
+      });
       return { data: null, error };
     }
     
@@ -463,35 +687,58 @@ export const createCleaningOrder = async (
   accessToken: string
 ) => {
   try {
-    console.log('📝 Creating cleaning order:', orderData);
+    console.log('📝 Creating cleaning order:', {
+      userId,
+      hasServiceKey: !!supabaseServiceKey,
+      serviceTypeName: orderData.serviceTypeName,
+      totalPrice: orderData.totalPrice,
+      hasAddress: !!orderData.address,
+    });
     
     // Use service role key if available, otherwise use access token
     const clientKey = supabaseServiceKey || supabaseAnonKey;
+    const usingServiceKey = !!supabaseServiceKey;
+    
+    console.log('🔑 Using client key type:', usingServiceKey ? 'SERVICE_ROLE_KEY' : 'ANON_KEY');
+    
     const supabaseClient = createClient(supabaseUrl, clientKey, {
       auth: {
         autoRefreshToken: false,
         persistSession: false,
       },
       global: {
-        headers: supabaseServiceKey ? {} : {
+        headers: usingServiceKey ? {} : {
           Authorization: `Bearer ${accessToken}`,
         },
       },
     });
     
-    // Get client ID
-    const { data: client, error: clientError } = await supabaseClient
-      .from('clients')
-      .select('id')
-      .eq('user_id', userId)
-      .single();
+    // Get client ID - ensure it exists
+    console.log('🔍 Looking up client for user:', userId);
+    let client = await ensureClientRecordExists(userId, supabaseClient);
     
-    if (clientError || !client) {
-      console.error('❌ Client not found:', clientError);
-      return { data: null, error: clientError || new Error('Client profile not found') };
+    if (!client) {
+      // Try to fetch it again
+      const { data: fetchedClient, error: fetchError } = await supabaseClient
+        .from('clients')
+        .select('id')
+        .eq('user_id', userId)
+        .maybeSingle();
+      
+      if (fetchedClient && !fetchError) {
+        client = fetchedClient;
+      } else {
+        console.error('❌ Client not found and could not be created:', {
+          userId,
+          error: fetchError,
+          errorCode: (fetchError as any)?.code,
+          errorMessage: (fetchError as any)?.message,
+        });
+        return { data: null, error: fetchError || new Error('Client profile not found and could not be created') };
+      }
     }
     
-    console.log('✅ Client found:', client.id);
+    console.log('✅ Client found/created:', client.id);
     
     // Create address
     const addressResult = await addClientAddressForOrder(userId, orderData.address, accessToken);
@@ -555,7 +802,11 @@ export const createCleaningOrder = async (
     
     if (orderError) {
       console.error('❌ Error creating order:', orderError);
-      console.error('❌ Error details:', JSON.stringify(orderError, null, 2));
+      console.error('❌ Error code:', (orderError as any)?.code);
+      console.error('❌ Error message:', (orderError as any)?.message);
+      console.error('❌ Error details:', (orderError as any)?.details);
+      console.error('❌ Error hint:', (orderError as any)?.hint);
+      console.error('❌ Full error object:', JSON.stringify(orderError, null, 2));
       console.error('❌ Order data that failed:', JSON.stringify(orderInsertData, null, 2));
       return { data: null, error: orderError };
     }
@@ -594,7 +845,11 @@ export const createCleaningOrder = async (
     return { data: order, error: null };
   } catch (error) {
     console.error('💥 Error creating cleaning order:', error);
-    return { data: null, error };
+    if (error instanceof Error) {
+      console.error('💥 Error message:', error.message);
+      console.error('💥 Error stack:', error.stack);
+    }
+    return { data: null, error: error instanceof Error ? error : new Error(String(error)) };
   }
 };
 

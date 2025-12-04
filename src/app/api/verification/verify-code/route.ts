@@ -23,7 +23,11 @@ export async function POST(request: NextRequest) {
 
         // Convert phone to E.164 format for Supabase
         const e164Phone = formatPhoneToE164(phone);
-        console.log('🔐 Verifying OTP for:', e164Phone);
+        console.log('🔐 Verifying OTP for:', {
+            originalPhone: phone,
+            e164Phone: e164Phone,
+            codeLength: code?.length
+        });
 
         // Verify OTP via Supabase Auth
         const result = await verifyPhoneOTP(e164Phone, code);
@@ -55,10 +59,28 @@ export async function POST(request: NextRequest) {
         }
 
         console.log('✅ Verification successful');
+        console.log('📋 Session data:', {
+            hasSession: !!result.data?.session,
+            userId: result.data?.session?.user?.id,
+            userPhone: result.data?.session?.user?.phone,
+            hasAccessToken: !!result.data?.session?.access_token
+        });
         
         // Check if user already exists in database
         if (result.data?.session?.user?.id) {
-            const userCheck = await checkUserExists(result.data.session.user.id);
+            const userId = result.data.session.user.id;
+            const accessToken = result.data.session.access_token;
+            console.log('🔍 Checking if user exists in database:', userId);
+            
+            const userCheck = await checkUserExists(userId, accessToken);
+            
+            console.log('📋 User check result:', {
+                exists: userCheck.exists,
+                hasUser: !!userCheck.user,
+                hasError: !!userCheck.error,
+                errorMessage: userCheck.error?.message,
+                errorCode: (userCheck.error as any)?.code
+            });
             
             if (userCheck.exists) {
                 console.log('⚠️ User already exists in database');
@@ -79,20 +101,33 @@ export async function POST(request: NextRequest) {
             // User doesn't exist, create new client
             console.log('📝 User does not exist, creating new client...');
             const phoneForDb = formatPhoneForDatabase(e164Phone);
+            console.log('📱 Phone number for database:', {
+                original: phone,
+                e164: e164Phone,
+                forDb: phoneForDb,
+                length: phoneForDb?.length
+            });
+            
             const registrationResult = await registerNewClient(
-                result.data.session.user.id,
+                userId,
                 phoneForDb,
                 result.data.session.access_token
             );
             
             if (registrationResult.error) {
                 console.error('❌ Error creating client:', registrationResult.error);
+                console.error('❌ Error details:', {
+                    message: registrationResult.error?.message,
+                    code: (registrationResult.error as any)?.code,
+                    details: (registrationResult.error as any)?.details
+                });
                 // Still return success - user is verified, registration can be retried
                 return NextResponse.json({
                     success: true,
                     message: 'Code verified successfully, but user registration failed',
                     userExists: false,
                     registrationError: true,
+                    registrationErrorMessage: registrationResult.error?.message,
                     session: {
                         access_token: result.data.session.access_token,
                         user: {
@@ -103,7 +138,12 @@ export async function POST(request: NextRequest) {
                 }, { status: 200 });
             }
             
-            console.log('✅ New client created successfully');
+            console.log('✅ New client created successfully:', {
+                userId: registrationResult.data?.id,
+                phoneNumber: registrationResult.data?.phone_number
+            });
+        } else {
+            console.warn('⚠️ No session data after verification');
         }
         
         // Return session data if available

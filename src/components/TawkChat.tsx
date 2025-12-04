@@ -6,7 +6,7 @@ interface TawkChatProps {
 }
 
 export default function TawkChat({ 
-  chatUrl = process.env.NEXT_PUBLIC_TAWK_CHAT_URL || "https://tawk.to/chat/69178ac2d46f6219570f8a93/1ja1vc20j",
+  chatUrl = process.env.TAWK_CHAT_URL || "https://tawk.to/chat/69178ac2d46f6219570f8a93/1ja1vc20j",
   isOpen
 }: TawkChatProps) {
   return (

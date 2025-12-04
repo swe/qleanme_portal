@@ -13,10 +13,17 @@ export async function POST(request: NextRequest) {
 
         console.log('📦 Received order creation request:', {
             hasUserId: !!userId,
+            userId: userId,
             hasAccessToken: !!accessToken,
+            accessTokenLength: accessToken?.length,
             hasOrderData: !!orderData,
             hasPaymentIntentId: !!paymentIntentId,
+            paymentIntentId: paymentIntentId,
             orderDataKeys: orderData ? Object.keys(orderData) : [],
+            orderDataCleaning: orderData?.cleaning,
+            orderDataServiceAddress: orderData?.serviceAddress,
+            orderDataBedrooms: orderData?.bedrooms,
+            orderDataBathrooms: orderData?.bathrooms,
         });
 
         if (!userId || !accessToken || !orderData || !paymentIntentId) {
@@ -168,8 +175,36 @@ export async function POST(request: NextRequest) {
 
         if (result.error) {
             console.error('❌ Error creating order:', result.error);
+            console.error('❌ Error type:', typeof result.error);
+            console.error('❌ Error details:', JSON.stringify(result.error, null, 2));
+            
+            // Extract detailed error information
+            let errorMessage = 'Failed to create order';
+            let errorDetails: any = null;
+            
+            if (result.error instanceof Error) {
+                errorMessage = result.error.message;
+                errorDetails = {
+                    message: result.error.message,
+                    name: result.error.name,
+                    stack: result.error.stack,
+                };
+            } else if (typeof result.error === 'object' && result.error !== null) {
+                const errorObj = result.error as any;
+                errorMessage = errorObj.message || errorMessage;
+                errorDetails = {
+                    code: errorObj.code,
+                    message: errorObj.message,
+                    details: errorObj.details,
+                    hint: errorObj.hint,
+                };
+            }
+            
             return NextResponse.json(
-                { error: result.error instanceof Error ? result.error.message : 'Failed to create order' },
+                { 
+                    error: errorMessage,
+                    details: errorDetails,
+                },
                 { status: 500 }
             );
         }
