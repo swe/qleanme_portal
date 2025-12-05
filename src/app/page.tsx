@@ -17,17 +17,6 @@ export default function Home() {
   const [isDiscountPopupOpen, setIsDiscountPopupOpen] = useState(false);
   const [popupClicked, setPopupClicked] = useState(false);
 
-  // Автоматическое открытие через 20 секунд (закомментировано)
-  // useEffect(() => {
-  //   if (!popupClicked) {
-  //     const timer = setTimeout(() => {
-  //       setIsDiscountPopupOpen(true);
-  //     }, 20000);
-  
-  //     return () => clearTimeout(timer);
-  //   }
-  // }, [popupClicked]);
-
   const handleDiscountCardClick = () => {
     setPopupClicked(true);
     setIsDiscountPopupOpen(true);

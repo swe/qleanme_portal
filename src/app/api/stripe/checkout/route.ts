@@ -26,7 +26,6 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // Create Stripe Checkout Session
         const session = await stripe.checkout.sessions.create({
             payment_method_types: ['card'],
             line_items: [
@@ -37,7 +36,7 @@ export async function POST(request: NextRequest) {
                             name: 'Cleaning Service',
                             description: orderData?.description || 'Professional cleaning service',
                         },
-                        unit_amount: Math.round(amount * 100), // Convert to cents
+                        unit_amount: Math.round(amount * 100),
                     },
                     quantity: 1,
                 },
@@ -52,7 +51,6 @@ export async function POST(request: NextRequest) {
 
         return NextResponse.json({ sessionId: session.id, url: session.url });
     } catch (error) {
-        console.error('Stripe checkout error:', error);
         return NextResponse.json(
             { error: error instanceof Error ? error.message : 'Failed to create checkout session' },
             { status: 500 }

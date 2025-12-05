@@ -24,14 +24,11 @@ export async function POST(request: NextRequest) {
 
         // Convert phone to E.164 format for Supabase
         const e164Phone = formatPhoneToE164(phone);
-        console.log('📱 Sending OTP to:', e164Phone);
 
         // Send OTP via Supabase Auth
         const result = await signInWithPhone(e164Phone, 'client'); // Default to client for web portal
 
         if (result.error) {
-            console.error('❌ Phone submission error:', result.error);
-            
             // Handle specific Supabase errors
             let errorMessage = 'Failed to send verification code. Please try again.';
             
@@ -56,8 +53,6 @@ export async function POST(request: NextRequest) {
                 { status: 400 }
             );
         }
-
-        console.log('✅ Verification code sent successfully');
         
         return NextResponse.json({
             success: true,
@@ -65,7 +60,6 @@ export async function POST(request: NextRequest) {
         }, { status: 200 });
 
     } catch (error) {
-        console.error('💥 Error sending verification code:', error);
         return NextResponse.json(
             { error: 'Internal server error. Please try again later.' },
             { status: 500 }

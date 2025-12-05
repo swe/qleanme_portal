@@ -20,7 +20,6 @@ export default function ContactPage() {
     const [buttonText, setButtonText] = useState('Send requests');
     const selectRef = useRef<HTMLDivElement>(null);
 
-    // Close select when clicking outside
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
             if (selectRef.current && !selectRef.current.contains(event.target as Node)) {
@@ -89,7 +88,6 @@ export default function ContactPage() {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         
-        // Validate required fields
         if (!formData.name || !formData.email || !phoneValue) {
             alert('Please fill in all required fields (Name, Email, Phone)');
             return;
@@ -137,7 +135,6 @@ export default function ContactPage() {
             }, 3000);
 
         } catch (error) {
-            console.error('Error submitting form:', error);
             const errorMessage = error instanceof Error ? error.message : 'An error occurred. Please try again later.';
             alert(`Error: ${errorMessage}`);
             setButtonText('Send requests');
@@ -358,11 +355,9 @@ export default function ContactPage() {
                                         className="mil-fs-18 mil-mb-5 mil-tdn mil-hover-a-1"
                                         onClick={(e) => {
                                             e.preventDefault();
-                                            // Try to open Tawk.to chat via API if available
                                             if (typeof window !== 'undefined' && (window as any).Tawk_API) {
                                                 (window as any).Tawk_API.maximize();
                                             } else {
-                                                // Fallback: open chat URL in new window
                                                 window.open('https://tawk.to/chat/69178ac2d46f6219570f8a93/1ja1vc20j', '_blank');
                                             }
                                         }}

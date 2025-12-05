@@ -11,28 +11,7 @@ export async function POST(request: NextRequest) {
             paymentIntentId 
         } = body;
 
-        console.log('📦 Received order creation request:', {
-            hasUserId: !!userId,
-            userId: userId,
-            hasAccessToken: !!accessToken,
-            accessTokenLength: accessToken?.length,
-            hasOrderData: !!orderData,
-            hasPaymentIntentId: !!paymentIntentId,
-            paymentIntentId: paymentIntentId,
-            orderDataKeys: orderData ? Object.keys(orderData) : [],
-            orderDataCleaning: orderData?.cleaning,
-            orderDataServiceAddress: orderData?.serviceAddress,
-            orderDataBedrooms: orderData?.bedrooms,
-            orderDataBathrooms: orderData?.bathrooms,
-        });
-
         if (!userId || !accessToken || !orderData || !paymentIntentId) {
-            console.error('❌ Missing required fields:', {
-                userId: !!userId,
-                accessToken: !!accessToken,
-                orderData: !!orderData,
-                paymentIntentId: !!paymentIntentId,
-            });
             return NextResponse.json(
                 { error: 'Missing required fields: userId, accessToken, orderData, paymentIntentId' },
                 { status: 400 }
@@ -139,17 +118,6 @@ export async function POST(request: NextRequest) {
         const scheduledDate = combineDateTime(orderData.serviceDate, orderData.serviceTime);
         const additionalServices = mapAddonNames(orderData.selectedAddons || []);
 
-        console.log('📋 Prepared order data:', {
-            serviceTypeName,
-            scheduledDate,
-            additionalServices,
-            parsedAddress,
-            bedrooms: orderData.bedrooms,
-            bathrooms: orderData.bathrooms,
-            otherRooms: orderData.otherRooms,
-            totalPrice: orderData.totalPrice,
-        });
-
         // Create order
         const result = await createCleaningOrder(
             userId,
@@ -174,10 +142,6 @@ export async function POST(request: NextRequest) {
         );
 
         if (result.error) {
-            console.error('❌ Error creating order:', result.error);
-            console.error('❌ Error type:', typeof result.error);
-            console.error('❌ Error details:', JSON.stringify(result.error, null, 2));
-            
             // Extract detailed error information
             let errorMessage = 'Failed to create order';
             let errorDetails: any = null;
@@ -208,8 +172,6 @@ export async function POST(request: NextRequest) {
                 { status: 500 }
             );
         }
-
-        console.log('✅ Order created successfully:', result.data?.id);
         
         return NextResponse.json({
             success: true,
@@ -217,7 +179,6 @@ export async function POST(request: NextRequest) {
         }, { status: 200 });
 
     } catch (error) {
-        console.error('💥 Error in create order API:', error);
         return NextResponse.json(
             { error: 'Internal server error. Please try again later.' },
             { status: 500 }

@@ -6,10 +6,63 @@ import React, { useEffect, useState } from "react";
 
 export default function Footer() {
     const [isClient, setIsClient] = useState(false);
+    const [email, setEmail] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+    const [errorMessage, setErrorMessage] = useState('');
 
     useEffect(() => {
         setIsClient(true);
     }, []);
+
+    const handleSubscribe = async (e: React.FormEvent) => {
+        e.preventDefault();
+        
+        if (!email || !email.trim()) {
+            setErrorMessage('Please enter your email');
+            setSubmitStatus('error');
+            return;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            setErrorMessage('Please enter a valid email address');
+            setSubmitStatus('error');
+            return;
+        }
+
+        setIsSubmitting(true);
+        setErrorMessage('');
+        setSubmitStatus('idle');
+
+        try {
+            const response = await fetch('/api/telegram/subscribe', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email: email.trim() }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Failed to subscribe');
+            }
+
+            setSubmitStatus('success');
+            setEmail('');
+            
+            setTimeout(() => {
+                setSubmitStatus('idle');
+            }, 3000);
+        } catch (error) {
+            setSubmitStatus('error');
+            setErrorMessage(error instanceof Error ? error.message : 'Failed to subscribe. Please try again.');
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
 
     return (
         <footer>
@@ -36,19 +89,47 @@ export default function Footer() {
                                     </Link>
                                     <p className="mil-mb-30 mil-fs-18">Subscribe our newsletter</p>
                                     {isClient ? (
-                                        // Рендерим форму только на клиенте
-                                        <form className="mil-subscribe">
-                                            <input type="email" className="mil-bg-m-1 mil-br-xl" placeholder="Your email"
-                                                   id="subscribe" name="subscribe"/>
-                                            <button type="submit" className="mil-bg-a-1"><i
-                                                className="fa-solid fa-arrow-right"></i></button>
+                                        <form className="mil-subscribe" onSubmit={handleSubscribe}>
+                                            <input 
+                                                type="email" 
+                                                className="mil-bg-m-1 mil-br-xl" 
+                                                placeholder="Your email"
+                                                id="subscribe" 
+                                                name="subscribe"
+                                                value={email}
+                                                onChange={(e) => setEmail(e.target.value)}
+                                                disabled={isSubmitting}
+                                                required
+                                            />
+                                            <button 
+                                                type="submit" 
+                                                className="mil-bg-a-1"
+                                                disabled={isSubmitting}
+                                            >
+                                                {isSubmitting ? (
+                                                    <i className="fa-solid fa-spinner fa-spin"></i>
+                                                ) : submitStatus === 'success' ? (
+                                                    <i className="fa-solid fa-check"></i>
+                                                ) : (
+                                                    <i className="fa-solid fa-arrow-right"></i>
+                                                )}
+                                            </button>
                                         </form>
                                     ) : (
-                                        // На сервере рендерим заглушку
                                         <div className="mil-subscribe">
                                             <div className="mil-bg-m-1 mil-br-xl mil-subscribe-placeholder"></div>
                                             <div className="mil-bg-a-1 mil-subscribe-button-placeholder"></div>
                                         </div>
+                                    )}
+                                    {submitStatus === 'error' && errorMessage && (
+                                        <p className="mil-fs-14 mil-mt-10" style={{ color: '#ff4444' }}>
+                                            {errorMessage}
+                                        </p>
+                                    )}
+                                    {submitStatus === 'success' && (
+                                        <p className="mil-fs-14 mil-mt-10" style={{ color: '#4caf50' }}>
+                                            Thank you for subscribing!
+                                        </p>
                                     )}
                                 </div>
                             </div>

@@ -4038,6 +4038,7 @@ blog
 .mil-blog-card .mil-descr h5, .mil-blog-card .mil-descr p {
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     /* Обмеження до 2 рядків */
     -webkit-box-orient: vertical;
     overflow: hidden;

@@ -24,7 +24,6 @@ export default function VerificationModal({ isOpen, onClose, onPhoneSubmit, onVe
     const totalSteps = 3;
     const currentStep = step === 'phone' ? 1 : step === 'verification' ? 2 : 3;
 
-    // Форматирование телефона в формат +1 (XXX) XXX-XXXX
     const formatUsPhone = useCallback((raw: string) => {
         const digits = raw.replace(/\D/g, "");
         const national = digits.replace(/^1/, "").slice(0, 10);
@@ -49,7 +48,6 @@ export default function VerificationModal({ isOpen, onClose, onPhoneSubmit, onVe
         return out;
     }, []);
 
-    // Сброс при закрытии
     useEffect(() => {
         if (!isOpen) {
             setStep('phone');
@@ -122,7 +120,7 @@ export default function VerificationModal({ isOpen, onClose, onPhoneSubmit, onVe
             setStep('verification');
             setCode(['', '', '', '', '', '']); // Сбрасываем код
         } catch (error) {
-            console.error('Phone submission error:', error);
+            // Handle error silently
         } finally {
             setIsLoading(false);
         }
@@ -139,7 +137,7 @@ export default function VerificationModal({ isOpen, onClose, onPhoneSubmit, onVe
                 codeInputRefs.current[0]?.focus();
             }, 100);
         } catch (error) {
-            console.error('Resend code error:', error);
+            // Handle error silently
         } finally {
             setIsResending(false);
         }
@@ -205,7 +203,6 @@ export default function VerificationModal({ isOpen, onClose, onPhoneSubmit, onVe
                 // Otherwise, the parent component will handle the success (e.g., proceed to checkout)
                 // Don't reset loading here - let parent handle it
             } catch (error) {
-                console.error('Verification error:', error);
                 setIsLoading(false);
             }
         }

@@ -69,7 +69,6 @@ export default function AppleMap({ latitude, longitude, title = 'QleanMe Locatio
                     const errorDetails = errorData.details ? `\n\nDetails: ${errorData.details}` : '';
                     setError(`${errorMessage}${errorDetails}`);
                     setIsLoading(false);
-                    console.error('MapKit API error:', errorData);
                     return;
                 }
 
@@ -101,7 +100,6 @@ export default function AppleMap({ latitude, longitude, title = 'QleanMe Locatio
             } catch (err) {
                 setError('Failed to load MapKit configuration');
                 setIsLoading(false);
-                console.error('Error loading MapKit:', err);
             }
         }
 
@@ -144,7 +142,6 @@ export default function AppleMap({ latitude, longitude, title = 'QleanMe Locatio
             } catch (err) {
                 setError('Failed to initialize map');
                 setIsLoading(false);
-                console.error('MapKit initialization error:', err);
             }
         }
 

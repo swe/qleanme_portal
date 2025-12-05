@@ -43,7 +43,6 @@ export default function VerificationCodeModal({ isOpen, onClose, onVerify, phone
             const newCode = [...code];
             newCode[index] = digit;
             setCode(newCode);
-            console.log('Verification code:', newCode.join(''));
 
             // Автоматический переход к следующему полю
             if (index < 5 && inputRefs.current[index + 1]) {
@@ -53,7 +52,6 @@ export default function VerificationCodeModal({ isOpen, onClose, onVerify, phone
             const newCode = [...code];
             newCode[index] = '';
             setCode(newCode);
-            console.log('Verification code:', newCode.join(''));
         }
     }, [code]);
 
@@ -77,7 +75,6 @@ export default function VerificationCodeModal({ isOpen, onClose, onVerify, phone
                 newCode[i] = pastedData[i];
             }
             setCode(newCode);
-            console.log('Verification code:', newCode.join(''));
             // Фокус на следующее пустое поле или последнее поле, если все заполнено
             const nextIndex = Math.min(pastedData.length, 5);
             setTimeout(() => {
@@ -90,12 +87,10 @@ export default function VerificationCodeModal({ isOpen, onClose, onVerify, phone
         e.preventDefault();
         const fullCode = code.join('');
         if (fullCode.length === 6) {
-            console.log('Final verification code:', fullCode);
             setIsLoading(true);
             try {
                 await onVerify(fullCode);
             } catch (error) {
-                console.error('Verification error:', error);
                 setIsLoading(false);
             }
         }

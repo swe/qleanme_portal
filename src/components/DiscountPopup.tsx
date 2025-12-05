@@ -16,7 +16,6 @@ export default function DiscountPopup({ isOpen, onClose }: DiscountPopupProps) {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [buttonText, setButtonText] = useState('Get it now');
 
-    // Форматирование телефона в формат +1 (XXX) XXX-XXXX
     const formatUsPhone = useCallback((raw: string) => {
         const digits = raw.replace(/\D/g, "");
         const national = digits.replace(/^1/, "").slice(0, 10);
@@ -105,7 +104,6 @@ export default function DiscountPopup({ isOpen, onClose }: DiscountPopupProps) {
             }, 2000);
 
         } catch (error) {
-            console.error('Error submitting form:', error);
             const errorMessage = error instanceof Error ? error.message : 'An error occurred. Please try again later.';
             alert(`Error: ${errorMessage}`);
             setButtonText('Get it now');

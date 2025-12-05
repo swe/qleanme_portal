@@ -98,7 +98,6 @@ export default function PriceCalculator() {
     }, []);
 
     const daysGrid = useMemo(() => {
-        // Build a 6x7 grid for the current viewMonth
         const firstDay = new Date(viewMonth);
         const startWeekday = (firstDay.getDay() + 6) % 7; // make Monday=0
         const gridStart = new Date(firstDay);
@@ -213,7 +212,6 @@ export default function PriceCalculator() {
                 setAddressSuggestions(data.suggestions || []);
                 setIsAddressDropdownOpen(data.suggestions && data.suggestions.length > 0);
             } catch (error) {
-                console.error('Error fetching address suggestions:', error);
                 setAddressSuggestions([]);
                 setIsAddressDropdownOpen(false);
             } finally {
@@ -341,7 +339,6 @@ export default function PriceCalculator() {
             // Check if within 72 hours and in the future
             return diffHours > 0 && diffHours <= 72;
         } catch (error) {
-            console.error('Error parsing date/time:', error);
             return false;
         }
     }, [serviceDate, serviceTime]);
@@ -556,10 +553,7 @@ export default function PriceCalculator() {
             if (!response.ok) {
                 throw new Error(data.error || 'Failed to send verification code');
             }
-            
-            console.log('✅ Verification code sent successfully');
         } catch (error) {
-            console.error('❌ Error sending verification code:', error);
             alert(error instanceof Error ? error.message : 'Failed to send verification code. Please try again.');
             throw error;
         }
@@ -585,11 +579,8 @@ export default function PriceCalculator() {
                 throw new Error(verifyData.error || 'Invalid verification code');
             }
 
-            console.log('✅ Phone verification successful');
-
             // If user already exists, return early - VerificationModal will show app download step
             if (verifyData.userExists) {
-                console.log('⚠️ User already exists - showing app download step');
                 return { userExists: true };
             }
 
@@ -655,7 +646,6 @@ export default function PriceCalculator() {
             // Return success (user doesn't exist, proceeding to checkout)
             return { userExists: false };
         } catch (error) {
-            console.error('Checkout error:', error);
             alert(error instanceof Error ? error.message : 'Failed to proceed to payment. Please try again.');
             setIsVerificationModalOpen(false);
             throw error;
