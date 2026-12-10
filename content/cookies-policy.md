@@ -10,7 +10,7 @@ We don't set advertising or analytics cookies. The site works without any cookie
 
 - **Live chat (tawk.to).** The chat window only loads when you open it. Once it does, tawk.to sets cookies so the conversation stays with you if you move between pages. See the [tawk.to privacy policy](https://www.tawk.to/privacy-policy/).
 - **Payments (Stripe).** When you go to checkout, you're on Stripe's secure page, and Stripe sets cookies there for fraud prevention. See the [Stripe privacy policy](https://stripe.com/privacy).
-- **Map (Apple Maps).** The map on our contact page comes from Apple and may store technical data in your browser. See [Apple's privacy policy](https://www.apple.com/legal/privacy/).
+- **Map (OpenStreetMap).** The map on our contact page is loaded from openstreetmap.org, which receives your IP address like any website you visit. See the [OpenStreetMap Foundation privacy policy](https://osmfoundation.org/wiki/Privacy_Policy).
 
 ## Turning cookies off
 
@@ -18,4 +18,4 @@ You can block or delete cookies in your browser settings. The site will still wo
 
 ## Questions
 
-Email [support@qlean.me](mailto:support@qlean.me). For how we handle personal information generally, see our [Privacy Policy](/privacy).
+Email [{{email}}](mailto:{{email}}). For how we handle personal information generally, see our [Privacy Policy](/privacy).

@@ -8,6 +8,7 @@ import MeetTheTeam from '@/components/MeetTheTeam';
 import FAQ from '@/components/FAQ';
 import Footer from '@/components/Footer';
 import { faq } from '@/content/faq';
+import { foundersReady } from '@/content/site';
 import { faqJsonLd } from '@/lib/seo';
 
 export default function Home() {
@@ -21,7 +22,7 @@ export default function Home() {
                 <Reviews number="03" />
                 <Samples number="04" />
                 <MeetTheTeam number="05" />
-                <FAQ number="06" />
+                <FAQ number={foundersReady ? '06' : '05'} />
             </main>
             <Footer />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faq)) }} />

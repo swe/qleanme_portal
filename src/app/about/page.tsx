@@ -4,7 +4,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
 import MeetTheTeam from '@/components/MeetTheTeam';
-import { founders, site } from '@/content/site';
+import { founders, foundersReady, site } from '@/content/site';
 
 export const metadata: Metadata = {
     title: 'About us',
@@ -13,7 +13,9 @@ export const metadata: Metadata = {
     alternates: { canonical: '/about' },
 };
 
-const [visionary, technologist, investor] = founders;
+const [visionary, technologist, investor] = founders.map((founder, i) =>
+    foundersReady ? founder.name : ['One of us', 'Another', 'The third'][i]
+);
 
 export default function AboutPage() {
     return (
@@ -45,17 +47,17 @@ export default function AboutPage() {
 
                                     <h2>Who does what</h2>
                                     <p>
-                                        <strong>{visionary.name}</strong> decides what &quot;clean&quot; means here. That
+                                        <strong>{visionary}</strong> decides what &quot;clean&quot; means here. That
                                         sounds vague until you see the checklist, which is long, and specific about
                                         things like the top of the fridge.
                                     </p>
                                     <p>
-                                        <strong>{technologist.name}</strong> built the booking system and the price
+                                        <strong>{technologist}</strong> built the booking system and the price
                                         calculator, so you can see what it costs without calling anyone. If something on
                                         the site doesn&apos;t work, it goes straight to them.
                                     </p>
                                     <p>
-                                        <strong>{investor.name}</strong> has spent years backing service businesses and
+                                        <strong>{investor}</strong> has spent years backing service businesses and
                                         watching which ones last. The answer is usually boring: fair prices, cleaners who
                                         are paid properly, and not growing faster than the team can handle. That&apos;s
                                         the plan here too.

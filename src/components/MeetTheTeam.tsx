@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { founders } from '@/content/site';
+import { founders, foundersReady } from '@/content/site';
 import SectionTitle from './SectionTitle';
 
 function initials(name: string) {
@@ -14,6 +14,8 @@ function initials(name: string) {
 }
 
 export default function MeetTheTeam({ number }: { number?: string }) {
+    if (!foundersReady) return null;
+
     return (
         <section className="mil-p-0-15" id="founders" aria-labelledby="founders-title">
             <div className="container">

@@ -35,6 +35,7 @@ Only the people and services we need to do the job:
 - **Twilio**, if we text you a verification code
 - **Telegram**, which our team uses to receive new bookings and messages internally
 - **tawk.to**, if you use the live chat
+- **Geoapify and OpenStreetMap (Nominatim)**, which receive the address you type so we can suggest matches; they don't get your name or contact details
 - **our hosting provider**, which stores the website and its logs
 
 Some of these companies store data outside Canada, including in the United States. When that happens, your information may be accessible to authorities in that country under its laws.
@@ -58,7 +59,7 @@ You can ask us to:
 - delete your information, unless we're legally required to keep it
 - stop using it for marketing
 
-Email [support@qlean.me](mailto:support@qlean.me) with "Privacy" in the subject line. We'll reply within 30 days. If you're not happy with our answer, you can contact the [Office of the Information and Privacy Commissioner for BC](https://www.oipc.bc.ca/) or the [Office of the Privacy Commissioner of Canada](https://www.priv.gc.ca/).
+Email [{{email}}](mailto:{{email}}) with "Privacy" in the subject line. We'll reply within 30 days. If you're not happy with our answer, you can contact the [Office of the Information and Privacy Commissioner for BC](https://www.oipc.bc.ca/) or the [Office of the Privacy Commissioner of Canada](https://www.priv.gc.ca/).
 
 ## Changes
 
@@ -67,5 +68,5 @@ If we change this policy in a way that matters, we'll update the date at the top
 ## Contact
 
 Workbelt Automation Inc. (operating as QleanMe)
-3012 Murray Street, Port Moody, BC V3H 2C5
-[support@qlean.me](mailto:support@qlean.me)
+{{address}}
+[{{email}}](mailto:{{email}})

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Header from './Header';
 import Footer from './Footer';
 import PageHero from './PageHero';
+import { site } from '@/content/site';
 
 const LEGAL_LINKS = [
     { href: '/privacy', label: 'Privacy Policy' },
@@ -17,9 +18,22 @@ interface LegalPageProps {
     file: string;
 }
 
-/** Renders a markdown file from /content. The files are ours, not user input. */
+const { street, city, region, postalCode } = site.address;
+const FACTS: Record<string, string> = {
+    address: `${street}, ${city}, ${region} ${postalCode}`,
+    email: site.email,
+    phone: site.phone.display,
+    cancelHours: String(site.cancellationNoticeHours),
+    reCleanHours: String(site.reCleanWindowHours),
+};
+
+/** Renders a markdown file from /content. The files are ours, not user input. {{fact}} tokens come from site.ts. */
 export default async function LegalPage({ title, file }: LegalPageProps) {
-    const markdown = await readFile(join(process.cwd(), 'content', file), 'utf-8');
+    const source = await readFile(join(process.cwd(), 'content', file), 'utf-8');
+    const markdown = source.replace(/\{\{(\w+)\}\}/g, (token, key: string) => {
+        if (!(key in FACTS)) throw new Error(`Unknown fact ${token} in content/${file}`);
+        return FACTS[key];
+    });
     const html = await marked.parse(markdown);
 
     return (

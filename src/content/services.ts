@@ -1,4 +1,5 @@
 import type { CleaningId } from '@/lib/pricing';
+import { site } from './site';
 
 export interface ServiceContent {
     id: CleaningId;
@@ -58,7 +59,7 @@ export const services: Record<CleaningId, ServiceContent> = {
             { title: 'You book', text: 'Pick your home size and a time. The price includes tax and doesn\'t change.' },
             { title: 'We confirm', text: 'The day before, we check access details and anything special.' },
             { title: 'We clean', text: 'We bring the supplies and text when we\'re on the way.' },
-            { title: 'You check', text: 'Something missed? Tell us within 24 hours and we come back.' },
+            { title: 'You check', text: `Something missed? Tell us within ${site.reCleanWindowHours} hours and we come back.` },
         ],
     },
     deep: {
@@ -88,7 +89,7 @@ export const services: Record<CleaningId, ServiceContent> = {
             { title: 'You book', text: 'Tell us the size of the place. Deep cleans are priced by the work involved.' },
             { title: 'We confirm', text: 'We ask about problem spots so we bring the right products.' },
             { title: 'We clean', text: 'Usually a few hours. For bigger homes we send two people.' },
-            { title: 'You check', text: 'Walk through it. If something isn\'t right, we fix it within 24 hours.' },
+            { title: 'You check', text: `Walk through it. If something isn't right, tell us within ${site.reCleanWindowHours} hours and we fix it.` },
         ],
     },
     move: {
@@ -122,7 +123,7 @@ export const services: Record<CleaningId, ServiceContent> = {
             { title: 'You book', text: 'Pick the day after your movers. We\'ll work around the elevator booking.' },
             { title: 'We confirm', text: 'We sort out keys or a lockbox with you or your property manager.' },
             { title: 'We clean', text: 'Top to bottom, inside everything. Most places take half a day.' },
-            { title: 'You check', text: 'If the landlord flags anything within 24 hours, we come back and fix it.' },
+            { title: 'You check', text: `If the landlord flags anything within ${site.reCleanWindowHours} hours, we come back and fix it.` },
         ],
     },
 };

@@ -14,8 +14,8 @@ You pay by card when you book, through Stripe. Your booking is confirmed once th
 
 ## 3. Changing or cancelling
 
-- More than 24 hours before your start time: change or cancel for free, full refund.
-- Less than 24 hours before: we may keep up to 50% of the price, because the cleaner has already turned down other work for that slot.
+- More than {{cancelHours}} hours before your start time: change or cancel for free, full refund.
+- Less than {{cancelHours}} hours before: we may keep up to 50% of the price, because the cleaner has already turned down other work for that slot.
 - If we can't get in when we arrive (nobody home, wrong code, no access to the building) and can't reach you within 30 minutes, it counts as a late cancellation.
 
 If **we** have to cancel or move your booking, you get a full refund or a new time that suits you. Your choice.
@@ -35,7 +35,7 @@ We don't move furniture heavier than one person can safely lift, clean above wha
 
 ## 6. If you're not happy
 
-Tell us within 24 hours of the clean, with a photo if you can. We'll come back and redo the areas that weren't right, free. If a re-clean doesn't fix it, we'll refund the part of the price that covers those areas.
+Tell us within {{reCleanHours}} hours of the clean, with a photo if you can. We'll come back and redo the areas that weren't right, free. If a re-clean doesn't fix it, we'll refund the part of the price that covers those areas.
 
 ## 7. Breakages and damage
 
@@ -60,5 +60,5 @@ These terms are governed by the laws of British Columbia and of Canada. If we ca
 ## Contact
 
 Workbelt Automation Inc. (operating as QleanMe)
-3012 Murray Street, Port Moody, BC V3H 2C5
-[support@qlean.me](mailto:support@qlean.me)
+{{address}}
+[{{email}}](mailto:{{email}})

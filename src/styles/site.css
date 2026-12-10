@@ -1542,3 +1542,27 @@ label.q-service:hover {
         padding: 3rem;
     }
 }
+
+/* Live chat panel: iframe fills the space above the cookie notice */
+.mil-right-buttons-frame .mil-tawk-chat-container.mil-active {
+    display: flex;
+    flex-direction: column;
+}
+.mil-tawk-chat-container .mil-tawk-chat-iframe {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+}
+.q-chat-notice {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    padding: 0.8rem 1.4rem;
+    font-size: 1.3rem;
+    line-height: 1.4;
+    color: var(--q-grey);
+}
+.q-chat-notice a {
+    color: var(--q-blue-dark);
+    text-decoration: underline;
+}
