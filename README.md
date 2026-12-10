@@ -9,12 +9,16 @@ pnpm install
 cp .env.example .env.local   # fill in what you need, everything is optional locally
 pnpm dev                     # http://localhost:3000
 pnpm check                   # typecheck, lint, unit tests, build
+pnpm test:e2e                # build, then Playwright on iPhone, Pixel and desktop, with an axe WCAG 2.2 AA scan
 ```
+
+The end-to-end tests mock Stripe, Telegram, SMS and address lookups, so they never touch a real service. First run: `pnpm exec playwright install chromium webkit`.
 
 ## Where things live
 
-- `src/content/site.ts`: every business fact (phone, address, hours, areas, founders, reviews). Change it here and it updates everywhere, including structured data.
-- `src/content/services.ts`, `faq.ts`, `plans.ts`: page copy.
+- `src/content/site.ts`: every business fact (phone, address, hours, areas, founders, reviews, re-clean and cancellation windows). Change it here and it updates everywhere, including the legal pages (`{{address}}`, `{{email}}`, `{{cancelHours}}` and `{{reCleanHours}}` in `content/*.md`) and structured data.
+- `src/content/services.ts`, `faq.ts`, `plans.ts`, `areas.ts`: page copy. Each entry in `areas.ts` becomes a page at `/areas/<slug>` and a footer link.
+- `src/components/icons/`: the inline SVG icons. To add one, copy its path from `node_modules/@fortawesome/fontawesome-free/svgs` into `paths.ts`.
 - `src/lib/pricing.ts`: the price formula, shared by the calculator and the checkout API. Prices include GST. The server recalculates every price, so the browser can't change what gets charged.
 - `content/*.md`: privacy, terms and cookies drafts. Have a lawyer review them before launch.
 
@@ -41,8 +45,17 @@ Neither service knows apartment numbers, so the unit has its own field, shown fo
 
 ## Before launch
 
-- Founder names, photos and bios in `site.ts` (currently `[Founder 1 name]` and so on).
-- Replace the placeholder reviews in `site.ts` with real ones, with the customer's permission. They are kept out of search-engine data.
+- Founder names, photos and bios in `site.ts` (currently `[Founder 1 name]` and so on). The founders section stays hidden until all three have real names.
+- Add real reviews to `reviews` in `site.ts`, each with the customer's permission and a link to where they posted it. Until then the home page says plainly that we're new.
 - Turn on `verifiedClaims` (insurance, WorkSafeBC, background checks) only once you can show proof. The FAQ adds those answers automatically.
 - Confirm weekly plan prices and rules in `plans.ts`.
 - Legal review of `content/*.md`.
+
+## Going live
+
+1. In Vercel, import the GitHub repo. Set every variable from `.env.example` for Production (live Stripe keys) and Preview (Stripe test keys). Leave `GEOAPIFY_API_KEY` out of git; it only belongs in Vercel and `.env.local`.
+2. Add the `qlean.me` domain and set `NEXT_PUBLIC_SITE_URL=https://qlean.me`.
+3. In Stripe (live mode), add a webhook to `https://qlean.me/api/stripe/webhook` for `checkout.session.completed` and copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
+4. Smoke test on production: book the cheapest clean with a real card, check the Telegram message and the receipt, then refund it in Stripe.
+5. In Google Search Console, verify the domain and submit `https://qlean.me/sitemap.xml`. Claim the Google Business Profile with exactly the name, address and phone in `site.ts`.
+6. If something breaks, promote the previous deployment in Vercel (Deployments, then "Promote to Production"). Watch the Vercel logs and the Stripe dashboard for the first 48 hours.
