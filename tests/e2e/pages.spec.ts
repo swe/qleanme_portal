@@ -2,11 +2,11 @@ import { expect, test } from '@playwright/test';
 import { areas } from '../../src/content/areas';
 
 const PAGES = [
-    { path: '/', heading: /life's dirty/i },
+    { path: '/', heading: /clean place/i },
     { path: '/regular', heading: /regular/i },
     { path: '/deep', heading: /deep/i },
     { path: '/moving', heading: /move/i },
-    { path: '/subscription', heading: /recurring/i },
+    { path: '/subscription', heading: /plan|weekly/i },
     { path: '/about', heading: /about/i },
     { path: '/contact', heading: /contact|touch|talk/i },
     { path: '/privacy', heading: /privacy/i },

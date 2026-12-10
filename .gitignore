@@ -438,3 +438,10 @@ $RECYCLE.BIN/
 **/xcshareddata/WorkspaceSettings.xcsettings
 
 # End of https://www.toptal.com/developers/gitignore/api/macos,windows,jetbrains+all,swift,xcode,react,node
+
+!.env.example
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/

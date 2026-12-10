@@ -10,7 +10,7 @@ export default function NotFound() {
             <main id="main" className="mil-payment-page">
                 <div className="mil-payment-container">
                     <div className="mil-payment-content mil-animated">
-                        <h1 className="mil-fs-48 mil-fw-700 mil-m-1 mil-mb-15">Nothing to clean here.</h1>
+                        <h1 className="mil-fs-48 mil-fw-700 mil-m-1 mil-mb-15">Nothing here</h1>
                         <p className="mil-fs-20 mil-m-2 mil-mb-40">
                             That page doesn&apos;t exist, or it moved. The good stuff is on the home page.
                         </p>
@@ -20,7 +20,7 @@ export default function NotFound() {
                                 <Icon name="arrow-right" className="mil-bg-m-1 mil-a-1" />
                             </Link>
                             <Link href="/#booking" className="mil-btn mil-bg-m-3 mil-br-xl mil-hover-bri-105">
-                                Book a clean
+                                See your price
                             </Link>
                         </div>
                     </div>

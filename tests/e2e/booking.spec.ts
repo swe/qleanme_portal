@@ -28,7 +28,7 @@ async function mockApis(page: Page) {
 async function fillFirstStep(page: Page) {
     const booking = page.locator('#booking');
     await booking.scrollIntoViewIfNeeded();
-    await booking.getByLabel('When should we come over?').fill(bookingWindow().min);
+    await booking.getByLabel('Date', { exact: true }).fill(bookingWindow().min);
     await booking.getByLabel('Arrival time').selectOption('10:00 AM');
     await expect(booking.getByLabel('Unit number')).toHaveCount(0);
     await booking.getByLabel('Address', { exact: true }).fill('1000 Beach');
@@ -80,7 +80,7 @@ test('missing details are flagged before going on', async ({ page }) => {
     const booking = page.locator('#booking');
     await booking.scrollIntoViewIfNeeded();
     await booking.locator('.q-calc-next, .q-bk-bar button').filter({ visible: true }).first().click();
-    await expect(booking.getByLabel('When should we come over?')).toHaveAttribute('aria-invalid', 'true');
+    await expect(booking.getByLabel('Date', { exact: true })).toHaveAttribute('aria-invalid', 'true');
     await expect(booking.getByLabel('Your name')).toHaveCount(0);
 });
 

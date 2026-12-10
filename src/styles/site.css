@@ -1,5 +1,5 @@
 /* -------------------------------------------
-Cleaningus additions on top of the template.
+QleanMe additions on top of the template.
 Brand: dark #323842, grey #5f6b7d, light #f3f4f6, yellow #EDCE29, blue #3a68cf (darkened from #5A8CF5 and #8792a4 to pass WCAG AA contrast).
 Template sizing is rem-based on a 8-9px root, so 1rem is roughly 8px.
 ------------------------------------------- */
@@ -313,61 +313,6 @@ body {
 }
 .q-promise h3 {
     margin-bottom: 1.5rem;
-}
-
-/* Lowercase wordmark, used where the brand is set in type rather than written in a sentence */
-.q-footer-wordmark {
-    margin: 0 0 1rem;
-    font-size: 3.2rem;
-    font-weight: 700;
-    letter-spacing: -0.05rem;
-    line-height: 1;
-    color: #fff;
-}
-
-/* Closing call to action and the recurring-plans teaser */
-.q-final-cta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 3rem;
-    padding: 5rem;
-}
-.q-final-cta .mil-btn {
-    flex: 0 0 auto;
-}
-.q-final-cta-kicker {
-    margin: 0 0 1rem;
-    font-size: 1.4rem;
-    font-weight: 600;
-    letter-spacing: 0.1rem;
-    text-transform: uppercase;
-    color: var(--q-yellow);
-}
-.q-final-cta-text {
-    margin: 0;
-    color: rgba(255, 255, 255, 0.85);
-}
-.q-recurring p {
-    margin: 0;
-}
-@media (max-width: 768px) {
-    .q-final-cta {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 3rem;
-    }
-}
-
-/* "A little extra." block under the service cards */
-.q-extras {
-    margin-top: 3rem;
-    padding: 4rem;
-}
-@media (max-width: 768px) {
-    .q-extras {
-        padding: 3rem;
-    }
 }
 
 /* FAQ: grid rows animate to the answer's real height, so long answers never clip */
@@ -698,12 +643,12 @@ address {
     right: -10rem;
 }
 .q-home-title .mil-text-star.q-star-start {
-    top: -30%;
-    left: -17%;
+    top: -35%;
+    left: -10%;
 }
 .q-home-title .mil-text-star.q-star-end {
-    bottom: -12%;
-    right: -19%;
+    bottom: -20%;
+    right: -12%;
 }
 .q-home-title .mil-text-image {
     vertical-align: middle;
@@ -711,24 +656,6 @@ address {
 .q-home-intro {
     max-width: 64rem;
     margin: 0 auto 4rem;
-    color: rgba(255, 255, 255, 0.85);
-}
-.q-home-sub {
-    margin: 0 0 2.4rem;
-    font-size: 3.2rem;
-    font-weight: 600;
-    line-height: 1.2;
-    text-align: center;
-    color: var(--q-yellow);
-}
-.q-home-intro-line {
-    display: inline-block;
-    margin-top: 1rem;
-}
-.q-hero-micro {
-    margin: 2rem 0 0;
-    font-size: 1.6rem;
-    text-align: center;
     color: rgba(255, 255, 255, 0.85);
 }
 .q-hero-actions {
@@ -1683,62 +1610,6 @@ label.q-service:hover {
 .q-areas a:hover {
     text-decoration: underline;
 }
-.q-area-tip {
-    height: 100%;
-}
-/* Cards in a row are all as tall as the tallest one */
-.q-plain-list .mil-step-card {
-    height: 100%;
-}
-.q-service-card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-.q-service-card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
-}
-.q-service-card-head .mil-m-1 {
-    white-space: nowrap;
-}
-.q-service-card-blurb {
-    flex: 1;
-}
-.q-service-card-btn {
-    align-self: flex-start;
-}
-.q-neighbourhoods li {
-    display: flex;
-}
-.q-neighbourhood {
-    flex: 1;
-    padding: 2.4rem 3rem;
-}
-.q-neighbourhood strong {
-    display: block;
-    font-size: 2rem;
-    color: var(--q-dark);
-    margin-bottom: 0.6rem;
-}
-.q-neighbourhood span {
-    display: block;
-    font-size: 1.7rem;
-    line-height: 1.5;
-}
-.q-prep li {
-    margin-bottom: 1.2rem;
-}
-/* Longer section titles wrap on phones instead of pushing the page sideways */
-@media (max-width: 576px) {
-    .mil-section-title h2 {
-        white-space: normal;
-        flex-shrink: 0;
-        max-width: calc(100% - 6rem);
-    }
-}
 
 /* Decorative section numbers are drawn by CSS so they stay out of the text layer */
 .q-section-number::after {
@@ -1846,15 +1717,11 @@ li > a.mil-a-2,
     .q-prose h3 {
         font-size: 18px;
     }
-    .q-neighbourhood strong {
-        font-size: 16px;
-    }
     .mil-fs-16,
     .mil-main-menu ul li > a,
     .mil-main-menu ul li.mil-has-children > .q-menu-toggle {
         font-size: 15px;
     }
-    .q-neighbourhood span,
     .q-note,
     .q-service-title,
     .q-areas li,

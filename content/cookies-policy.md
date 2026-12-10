@@ -1,35 +1,28 @@
-# Cookies Policy
+_Last updated: December 2026_
 
-## What Are Cookies
+Cookies are small files a website stores in your browser. We use as few as we can.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cookies are small text files that are placed on your computer or mobile device when you visit a website.
+## Cookies we set
 
-## How We Use Cookies
+We don't set advertising or analytics cookies. The site works without any cookies of ours at all.
 
-Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. We use cookies for the following purposes:
+We do keep one small note in your browser's local storage: if you close the first-booking discount popup, we remember that so it doesn't keep coming back. It never leaves your device. Clearing your browser data removes it.
 
-### Essential Cookies
-These cookies are necessary for the website to function properly. They enable core functionality such as security, network management, and accessibility.
+## Cookies set by services we use
 
-### Analytics Cookies
-Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. These cookies help us understand how visitors interact with our website.
+- **Live chat (tawk.to).** The chat window only loads when you open it. Once it does, tawk.to sets cookies so the conversation stays with you if you move between pages. See the [tawk.to privacy policy](https://www.tawk.to/privacy-policy/).
+- **Payments (Stripe).** When you go to checkout, you're on Stripe's secure page, and Stripe sets cookies there for fraud prevention. See the [Stripe privacy policy](https://stripe.com/privacy).
+- **Map (OpenStreetMap).** The map on our contact page is loaded from openstreetmap.org, which receives your IP address like any website you visit. It doesn't set tracking cookies. See the [OpenStreetMap Foundation privacy policy](https://osmfoundation.org/wiki/Privacy_Policy).
+- **Directions (Google Maps).** Nothing from Google loads on our site. If you click "Directions", you go to Google Maps, and Google's own [cookie rules](https://policies.google.com/technologies/cookies) apply there.
 
-### Marketing Cookies
-These cookies are used to track visitors across websites to display relevant advertisements.
+## Services that don't set cookies
 
-## Managing Cookies
+Address suggestions (Mapbox, Geoapify, OpenStreetMap's Nominatim), text verification codes (Twilio) and our hosting (Vercel) all run through our server, so they don't put anything in your browser. Our fonts and icons are hosted on our own site.
 
-You can control and/or delete cookies as you wish. You can delete all cookies that are already on your computer and you can set most browsers to prevent them from being placed.
+## Turning cookies off
 
-## Third-Party Cookies
+You can block or delete cookies in your browser settings. The site will still work. The chat may forget your conversation, and Stripe may ask you to confirm your payment again.
 
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+## Questions
 
-## Changes to This Policy
-
-We may update this Cookies Policy from time to time. We will notify you of any changes by posting the new Cookies Policy on this page.
-
-## Contact Us
-
-If you have any questions about our use of cookies, please contact us at cookies@example.com.
-
+Email [{{email}}](mailto:{{email}}). For how we handle personal information generally, see our [Privacy Policy](/privacy).

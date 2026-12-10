@@ -8,12 +8,12 @@ export default function Reviews({ number }: { number?: string }) {
             <section className="mil-p-0-15" id="reviews" aria-labelledby="reviews-title">
                 <div className="container">
                     <SectionTitle id="reviews-title" number={number}>
-                        Don&apos;t just take our word for it.
+                        Reviews
                     </SectionTitle>
                     <p className="mil-fs-20 mil-lh-160 q-measure">
-                        There&apos;s nothing here yet, because we&apos;re new and we won&apos;t make reviews up. After your
-                        clean, we&apos;ll ask for an honest review on Google. Good or bad, it&apos;ll show up here with a
-                        link to the original. And if something&apos;s off, we&apos;ll make it right.
+                        We&apos;re new, so there aren&apos;t many reviews yet, and we won&apos;t make any up. After your
+                        clean we&apos;ll ask you to leave an honest one on Google. Good or bad, it&apos;ll show up here
+                        with a link to the original.
                     </p>
                 </div>
             </section>
@@ -24,7 +24,7 @@ export default function Reviews({ number }: { number?: string }) {
         <section className="mil-p-0-15" id="reviews" aria-labelledby="reviews-title">
             <div className="container">
                 <SectionTitle id="reviews-title" number={number}>
-                    Don&apos;t just take our word for it.
+                    What people say
                 </SectionTitle>
                 <ul className="q-reviews">
                     {reviews.map((review) => (

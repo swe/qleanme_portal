@@ -7,14 +7,13 @@
  */
 
 export const site = {
-    name: 'Cleaningus',
-    /** Cleaningus is the operating name of this company. Confirm the trade name is registered before launch. */
+    name: 'QleanMe',
+    /** QleanMe is the operating name of this company. */
     legalName: 'Workbelt Automation Inc.',
-    /** Still the old qlean.me domain. Swap it (and `email` below) once the Cleaningus domain and mailbox exist. */
     url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://qlean.me',
-    tagline: 'Life\'s dirty. We get it.',
+    tagline: 'Home cleaning across Metro Vancouver.',
     description:
-        'Professional home cleaning in Metro Vancouver. Regular, deep and move-out cleans for condos, apartments and houses, booked online in minutes.',
+        'Regular, deep and move-out home cleaning in Port Moody, Coquitlam, Burnaby, Vancouver, Richmond and Surrey. See your price with tax included and book online in a minute.',
 
     phone: {
         display: '1 (877) 235-0829',

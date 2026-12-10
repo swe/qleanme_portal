@@ -1,47 +1,47 @@
-<<<<<<< Updated upstream
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QleanMe website
 
-## Getting Started
-=======
-# Cleaningus website
+Marketing site and online booking for QleanMe, the home cleaning brand of Workbelt Automation Inc. Built with Next.js (App Router), React, Stripe Checkout and zod.
 
-Marketing site and online booking for Cleaningus (formerly QleanMe), the home cleaning brand of Workbelt Automation Inc. Built with Next.js (App Router), React, Stripe Checkout and zod.
->>>>>>> Stashed changes
-
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+cp .env.example .env.local   # fill in what you need, everything is optional locally
+pnpm dev                     # http://localhost:3000
+pnpm check                   # typecheck, lint, unit tests, build
+pnpm test:e2e                # build, then Playwright on iPhone, Pixel and desktop, with an axe WCAG 2.2 AA scan
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The end-to-end tests mock Stripe, Telegram, SMS and address lookups, so they never touch a real service. First run: `pnpm exec playwright install chromium webkit`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/content/site.ts`: every business fact (phone, address, hours, areas, founders, reviews, re-clean and cancellation windows). Change it here and it updates everywhere, including the legal pages (`{{address}}`, `{{email}}`, `{{cancelHours}}` and `{{reCleanHours}}` in `content/*.md`) and structured data.
+- `src/content/services.ts`, `faq.ts`, `plans.ts`, `areas.ts`: page copy. Each entry in `areas.ts` becomes a page at `/areas/<slug>` and a footer link.
+- `src/components/icons/`: the inline SVG icons. To add one, copy its path from `node_modules/@fortawesome/fontawesome-free/svgs` into `paths.ts`.
+- `src/lib/pricing.ts`: the price formula, shared by the calculator and the checkout API. Prices include GST. The server recalculates every price, so the browser can't change what gets charged.
+- `content/*.md`: privacy, terms and cookies drafts. Have a lawyer review them before launch.
 
-## Learn More
+## Services to configure
 
-To learn more about Next.js, take a look at the following resources:
+| What | Env vars | Without it |
+| --- | --- | --- |
+| Payments | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Checkout shows "call us" instead |
+| Leads and paid orders to Telegram | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TELEGRAM_TOPIC_ID` | Contact form shows the email address instead |
+| SMS check before payment | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID`, `VERIFICATION_TOKEN_SECRET` | Step is skipped |
+| Address suggestions | `MAPBOX_ACCESS_TOKEN`, optional backup `GEOAPIFY_API_KEY` | Falls back to Nominatim, which matches whole words only |
+| Live chat | `NEXT_PUBLIC_TAWK_CHAT_URL` | Uses the default Tawk link |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Map and address search
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The contact page shows an embedded OpenStreetMap map. It needs no key.
 
-## Deploy on Vercel
+The booking form suggests addresses as you type, through `/api/address/suggest`, which runs on our server so the key never reaches the browser:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **With `MAPBOX_ACCESS_TOKEN`:** uses the [Mapbox Geocoding API](https://docs.mapbox.com/api/search/geocode/) (v6), which matches half-typed words and adds the postal code. Like the first version of the site, it only searches Greater Vancouver out to the Fraser Valley, shows up to five matches and includes streets as well as exact addresses. Picking a street without a number puts the cursor at the start and asks for the house number. Mapbox requires the "© Mapbox" credit shown under the suggestions.
+- **With `GEOAPIFY_API_KEY`:** used if Mapbox isn't set up, fails or finds nothing. [Geoapify](https://myprojects.geoapify.com)'s autocomplete works the same way. The free plan covers 3,000 lookups a day and asks for the "Powered by Geoapify" credit.
+- **No key, or both are down:** uses the public Nominatim server, limited to Metro Vancouver. Its rules allow one request a second, so the server queues and caches lookups. It only matches complete words.
 
-<<<<<<< Updated upstream
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-=======
 None of these services knows apartment numbers. As in the first version of the calculator, Unit # and Buzzer fields slide in next to the address once one is picked from the list (or typed and left). The unit is required for an apartment or condo and optional otherwise; the buzzer is always optional and goes to Stripe and Telegram on its own line. If a customer types the unit into the address anyway ("Apt 304, 1000 Beach Ave", "1000 Beach Ave #304", "304-1000 Beach"), `src/lib/address.ts` moves it into the Unit field and the building is looked up without it. Stripe, Telegram and the receipt get the full address as Canada Post writes it ("304-1000 Beach Avenue, Vancouver, BC V6E 4M2"), and Telegram also lists the unit on its own line.
 
 ## Before launch
@@ -49,9 +49,7 @@ None of these services knows apartment numbers. As in the first version of the c
 - Founder photos (`photo` in `site.ts`; cards show initials until then) and Vlad's bio.
 - Add real reviews to `reviews` in `site.ts`, each with the customer's permission and a link to where they posted it. Until then the home page says plainly that we're new.
 - Turn on `verifiedClaims` (insurance, WorkSafeBC, background checks) only once you can show proof. The FAQ adds those answers automatically.
-- Confirm recurring plan prices and rules in `plans.ts`.
-- Work through `COPY-REVIEW.md`: facts in the new Cleaningus copy that need confirming, plus anything that disagrees with something else on the site.
-- The domain (`qlean.me`) and support email are still the old ones. Swap them in `site.ts`, `.env.example` and the going-live steps below once the Cleaningus domain exists.
+- Confirm weekly plan prices and rules in `plans.ts`.
 - Legal review of `content/*.md`.
 
 ## Going live
@@ -62,4 +60,3 @@ None of these services knows apartment numbers. As in the first version of the c
 4. Smoke test on production: book the cheapest clean with a real card, check the Telegram message and the receipt, then refund it in Stripe.
 5. In Google Search Console, verify the domain and submit `https://qlean.me/sitemap.xml`. Claim the Google Business Profile with exactly the name, address and phone in `site.ts`.
 6. If something breaks, promote the previous deployment in Vercel (Deployments, then "Promote to Production"). Watch the Vercel logs and the Stripe dashboard for the first 48 hours.
->>>>>>> Stashed changes

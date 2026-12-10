@@ -4,7 +4,7 @@ import SectionTitle from './SectionTitle';
 
 function initials(name: string) {
     const clean = name.replace(/[[\]]/g, '').trim();
-    if (!clean || clean.toLowerCase().startsWith('founder')) return 'C';
+    if (!clean || clean.toLowerCase().startsWith('founder')) return 'Q';
     return clean
         .split(/\s+/)
         .map((part) => part[0])
@@ -20,10 +20,11 @@ export default function MeetTheTeam({ number }: { number?: string }) {
         <section className="mil-p-0-15" id="founders" aria-labelledby="founders-title">
             <div className="container">
                 <SectionTitle id="founders-title" number={number}>
-                    Meet the people behind the clean.
+                    The three of us
                 </SectionTitle>
                 <p className="mil-fs-20 mil-lh-160 mil-mb-60 q-measure">
-                    Cleaningus is run by Workbelt Automation Inc. Three founders, one goal: fewer weekends spent scrubbing.
+                    QleanMe is run by Workbelt Automation Inc., and it&apos;s small on purpose. There are three founders,
+                    and you can reach any of us.
                 </p>
                 <div className="row">
                     {founders.map((founder) => (

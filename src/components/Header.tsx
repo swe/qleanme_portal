@@ -1,11 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
-<<<<<<< Updated upstream
 import Image from "next/image";
-=======
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
 import Icon from '@/components/icons/Icon';
 
@@ -13,95 +11,93 @@ const SERVICES = [
     { href: "/regular", label: "Regular cleaning" },
     { href: "/deep", label: "Deep cleaning" },
     { href: "/moving", label: "Move in/out cleaning" },
-    { href: "/subscription", label: "Recurring plans" },
+    { href: "/subscription", label: "Weekly plans" },
 ];
 
 const PAGES = [
     { href: "/about", label: "About us" },
     { href: "/contact", label: "Contact" },
 ];
->>>>>>> Stashed changes
 
 export default function Header() {
-    const [isMenuActive, setIsMenuActive] = useState(false);
-    const [isScrolled, setIsScrolled] = useState(false);
     const pathname = usePathname();
+    const [isScrolled, setIsScrolled] = useState(false);
+    const [menu, setMenu] = useState<{ open: boolean; path: string }>({ open: false, path: pathname });
+    const [servicesOpen, setServicesOpen] = useState(false);
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-    // Определяем, на главной странице ли
-    const isHomePage = pathname === '/';
-
-    // Определяем, на странице ли /regular, /deep или /moving
-    const isRegularPage = pathname === '/regular';
-    const isDeepPage = pathname === '/deep';
-    const isMovingPage = pathname === '/moving';
-
-    // Определяем, на странице ли About или Contact
-    const isAboutPage = pathname === '/about';
-    const isContactPage = pathname === '/contact';
+    const isMenuOpen = menu.open && menu.path === pathname;
+    const isServicePage = SERVICES.some((s) => s.href === pathname);
+    const isHomePage = pathname === "/";
 
     useEffect(() => {
-        // Эффект скролла - изменение стилей при прокрутке
-        const handleScroll = () => {
-            if (window.scrollY > 10) {
-                setIsScrolled(true);
-            } else {
-                setIsScrolled(false);
-            }
-        };
-
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
+        const onScroll = () => setIsScrolled(window.scrollY > 10);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
-    const toggleMenu = () => {
-        setIsMenuActive(!isMenuActive);
-    };
+    useEffect(() => {
+        if (!isMenuOpen) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+                setMenu({ open: false, path: pathname });
+                menuButtonRef.current?.focus();
+            }
+        };
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+    }, [isMenuOpen, pathname]);
 
-    const closeMenu = () => {
-        setIsMenuActive(false);
-    };
+    const closeMenu = () => setMenu({ open: false, path: pathname });
 
     return (
-        <header className={`mil-top-panel ${isScrolled ? 'mil-scroll' : ''} ${isRegularPage || isDeepPage || isMovingPage ? 'mil-dark-text' : ''} ${isHomePage ? 'mil-home-page' : ''}`}>
+        <header
+            className={`mil-top-panel ${isScrolled ? "mil-scroll" : ""} ${isServicePage ? "mil-dark-text" : ""} ${isHomePage ? "mil-home-page" : ""}`}
+        >
             <div className="container">
                 <div className="mil-tp-content">
                     <div className="mil-left">
-                        <Link href="/" className="mil-logo mil-hover-bri-105">
-                            <Image 
-                                src="/img/QleanLogo.png" 
-                                alt="QleanMe Logo" 
-                                width={120} 
-                                height={40}
-                            />
+                        <Link href="/" className="mil-logo mil-hover-bri-105" aria-label={`${site.name} home`}>
+                            <Image src="/img/logo.png" alt={site.name} width={512} height={512} priority sizes="96px" className="q-header-logo" />
                         </Link>
                     </div>
-                    
-                    <nav className={`mil-main-menu ${isMenuActive ? 'mil-active' : ''}`}>
-                        <ul id="swupMenu" className="mil-menu-transition mil-aic mil-m-4">
-                            <li className={pathname === '/' ? 'mil-current' : ''}>
-                                <Link href="/" onClick={closeMenu}>Home</Link>
+
+                    <nav
+                        id="main-menu"
+                        className={`mil-main-menu ${isMenuOpen ? "mil-active" : ""}`}
+                        aria-label="Main"
+                    >
+                        <ul className="mil-menu-transition mil-aic mil-m-4">
+                            <li className={isHomePage ? "mil-current" : ""}>
+                                <Link href="/" onClick={closeMenu} aria-current={isHomePage ? "page" : undefined}>
+                                    Home
+                                </Link>
                             </li>
-                            <li className={`mil-has-children ${isRegularPage || isDeepPage || isMovingPage ? 'mil-current' : ''}`}>
-                                <span>Services</span>
-                                <ul>
-                                    <li className={isRegularPage ? 'mil-current' : ''}>
-                                        <Link href="/regular" onClick={closeMenu}>Regular Cleaning</Link>
-                                    </li>
-                                    <li className={isDeepPage ? 'mil-current' : ''}>
-                                        <Link href="/deep" onClick={closeMenu}>Deep Cleaning</Link>
-                                    </li>
-                                    <li className={isMovingPage ? 'mil-current' : ''}>
-                                        <Link href="/moving" onClick={closeMenu}>Move In/Out Cleaning</Link>
-                                    </li>
+                            <li className={`mil-has-children ${isServicePage ? "mil-current" : ""} ${servicesOpen ? "q-open" : ""}`}>
+                                <button
+                                    type="button"
+                                    className="q-menu-toggle"
+                                    aria-expanded={servicesOpen}
+                                    aria-controls="services-submenu"
+                                    onClick={() => setServicesOpen((v) => !v)}
+                                >
+                                    Services
+                                </button>
+                                <ul id="services-submenu">
+                                    {SERVICES.map((s) => (
+                                        <li key={s.href} className={pathname === s.href ? "mil-current" : ""}>
+                                            <Link
+                                                href={s.href}
+                                                onClick={closeMenu}
+                                                aria-current={pathname === s.href ? "page" : undefined}
+                                            >
+                                                {s.label}
+                                            </Link>
+                                        </li>
+                                    ))}
                                 </ul>
                             </li>
-<<<<<<< Updated upstream
-                            <li className={isAboutPage ? 'mil-current' : ''}>
-                                <Link href="/about" onClick={closeMenu}>About</Link>
-                            </li>
-                            <li className={isContactPage ? 'mil-current' : ''}>
-                                <Link href="/contact" onClick={closeMenu}>Contact</Link>
-=======
                             {PAGES.map((p) => (
                                 <li key={p.href} className={pathname === p.href ? "mil-current" : ""}>
                                     <Link href={p.href} onClick={closeMenu} aria-current={pathname === p.href ? "page" : undefined}>
@@ -111,38 +107,43 @@ export default function Header() {
                             ))}
                             <li className="q-menu-cta">
                                 <Link href="/#booking" onClick={closeMenu} className="mil-btn mil-bg-a-1 mil-br-xl">
-                                    Book a clean
+                                    See your price
                                 </Link>
->>>>>>> Stashed changes
                             </li>
                         </ul>
                     </nav>
-                    
+
                     <div className="mil-right mil-jce">
                         <div className="mil-tp-phone mil-aic mil-mr-60 mil-sm-mr-15">
-                            <i className="fa-solid fa-phone mil-icon mil-sm mil-bg-a-2 mil-m-4 mil-mr-15 mil-sm-hidden"></i>
-                            <Link href="tel:+18881234567" className="mil-fw-600" data-no-swup>+1 (888) 123-4567</Link>
+                            <Icon name="phone" className="mil-icon mil-sm mil-bg-a-2 mil-m-4 mil-mr-15 mil-sm-hidden" />
+                            <a href={site.phone.href} className="mil-fw-600 q-header-phone">
+                                {site.phone.display}
+                            </a>
+                            <a href={site.phone.href} className="q-header-call" aria-label={`Call ${site.phone.display}`}>
+                                <Icon name="phone" />
+                            </a>
                         </div>
-<<<<<<< Updated upstream
-                        <Link href="/contact"
-                           className="mil-btn mil-lg mil-bg-a-1 mil-br-xl mil-hover-bri-105 mil-icon-btn mil-hover-scale mil-md-hidden">
-                            <span>Order cleaning</span>
-                            <i className="fa-solid fa-wand-magic-sparkles mil-bg-m-1 mil-a-1"></i>
-=======
                         <Link
                             href="/#booking"
                             className="mil-btn mil-lg mil-bg-a-1 mil-br-xl mil-hover-bri-105 mil-icon-btn mil-hover-scale mil-md-hidden"
                         >
-                            <span>Book a clean</span>
+                            <span>See your price</span>
                             <Icon name="wand-magic-sparkles" className="mil-bg-m-1 mil-a-1" />
->>>>>>> Stashed changes
                         </Link>
-                        <div className={`mil-menu-btn ${isMenuActive ? 'mil-active' : ''}`} onClick={toggleMenu}>
+                        <button
+                            ref={menuButtonRef}
+                            type="button"
+                            className={`mil-menu-btn ${isMenuOpen ? "mil-active" : ""}`}
+                            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                            aria-expanded={isMenuOpen}
+                            aria-controls="main-menu"
+                            onClick={() => setMenu({ open: !isMenuOpen, path: pathname })}
+                        >
                             <span></span>
-                        </div>
+                        </button>
                     </div>
                 </div>
             </div>
         </header>
-    )
+    );
 }

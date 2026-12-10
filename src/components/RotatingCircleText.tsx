@@ -9,12 +9,11 @@ export default function RotatingCircleText() {
     const rafId = useRef<number | null>(null);
 
     useEffect(() => {
-        // Инициализируем начальную позицию скролла
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         lastScrollY.current = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
 
         const updateRotation = () => {
             if (circleTextRef.current) {
-                // Применяем ограничение угла перед установкой transform
                 const maxAngle = 180;
                 const minAngle = -180;
                 
@@ -35,11 +34,8 @@ export default function RotatingCircleText() {
             const scrollDifference = currentScrollY - lastScrollY.current;
             
             if (circleTextRef.current && Math.abs(scrollDifference) > 0.1) {
-                // При прокрутке вниз - против часовой (увеличиваем угол)
-                // При прокрутке вверх - по часовой (уменьшаем угол)
                 rotationAngle.current += scrollDifference * 0.5;
                 
-                // Используем requestAnimationFrame для плавной анимации
                 if (rafId.current === null) {
                     rafId.current = requestAnimationFrame(updateRotation);
                 }
@@ -62,6 +58,7 @@ export default function RotatingCircleText() {
         <div 
             ref={circleTextRef}
             className="mil-circle-text mil-accent-inside"
+            aria-hidden="true"
             style={{ 
                 transition: 'transform 0.15s ease-out',
                 transformOrigin: 'center center'

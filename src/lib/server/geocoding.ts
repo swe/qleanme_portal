@@ -38,7 +38,7 @@ const LNG = -122.9805;
 const SERVICE_RECT = '-123.35,49.0,-122.0,49.5';
 /** Metro Vancouver, west,north,east,south. */
 const VIEWBOX = '-123.45,49.45,-122.2,48.95';
-const USER_AGENT = `Cleaningus website (${site.email})`;
+const USER_AGENT = `QleanMe website (${site.email})`;
 const MAX_RESULTS = 5;
 /** Cycle routes, trails and bridges show up as streets but nobody lives on them. */
 const NOT_A_STREET = /\b(bike route|bikeway|greenway|trail|path|seawall|bridge|tunnel|overpass)$/i;

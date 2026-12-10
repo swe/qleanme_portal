@@ -1,40 +1,45 @@
-# Privacy Policy
+_Last updated: December 2026_
 
-<<<<<<< Updated upstream
-## Introduction
-=======
-This page explains what we collect when you use qlean.me or book a cleaning with Workbelt Automation Inc., operating as Cleaningus ("Cleaningus", "we"), why we collect it, and what you can ask us to do with it. We follow Canada's _Personal Information Protection and Electronic Documents Act_ (PIPEDA) and British Columbia's _Personal Information Protection Act_ (PIPA).
->>>>>>> Stashed changes
+This page explains what we collect when you use qlean.me or book a cleaning with Workbelt Automation Inc., operating as QleanMe ("QleanMe", "we"), why we collect it, and what you can ask us to do with it. We follow Canada's _Personal Information Protection and Electronic Documents Act_ (PIPEDA) and British Columbia's _Personal Information Protection Act_ (PIPA).
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+## What we collect
 
-## Information We Collect
+**When you book or get in touch:**
 
-Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+- your name, email and phone number
+- the address we're cleaning, plus any entry or parking notes you give us
+- details about the home: size, number of rooms, pets, the extras you picked
+- the date and time you booked
 
-### Personal Information
-- Name
-- Email address
-- Phone number
-- Address
+**When you pay:** card payments go straight to Stripe. We never see or store your full card number. Stripe tells us whether the payment went through, the amount, and the last four digits of the card.
 
-### Usage Data
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+**When you browse:** our servers keep standard logs (IP address, browser type, pages visited, time of visit) for security and to fix problems. We don't run advertising trackers. See our [Cookies Policy](/cookies) for the few cookies that are set.
 
-## How We Use Your Information
+## Why we collect it
 
-Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+- to price, schedule and do the cleaning you booked
+- to contact you about your booking (confirmations, reminders, "running ten minutes late")
+- to take payment and issue receipts, including GST
+- to handle a re-clean or a complaint
+- to keep the site secure and stop spam
+- to meet our legal and tax obligations
 
-## Data Security
+We won't use your details for marketing emails unless you've said yes, and you can unsubscribe any time.
 
-Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.
+## Who we share it with
 
-## Contact Us
+Only the people and services we need to do the job:
 
-If you have any questions about this Privacy Policy, please contact us at privacy@example.com.
+- **the cleaners assigned to your booking**, who see your name, address, access notes and what's booked
+- **[Stripe](https://stripe.com/privacy)**, to take card payments and send your receipt
+- **[Twilio](https://www.twilio.com/en-us/legal/privacy)** (Twilio Verify), which receives your phone number to text you a verification code
+- **[Telegram](https://telegram.org/privacy)**, which our team uses to receive new bookings and contact-form messages internally
+- **[tawk.to](https://www.tawk.to/privacy-policy/)**, if you open the live chat
+- **[Mapbox](https://www.mapbox.com/legal/privacy)**, and as backups **[Geoapify](https://www.geoapify.com/privacy-policy/)** and **[OpenStreetMap's Nominatim](https://osmfoundation.org/wiki/Privacy_Policy)**, which receive the address you type so we can suggest matches. The request comes from our server, so they don't get your name, contact details or IP address
+- **[OpenStreetMap](https://osmfoundation.org/wiki/Privacy_Policy)**, which shows the map on our contact page and receives your IP address when it loads
+- **Google Maps**, only if you click "Directions" on our contact page
+- **[Vercel](https://vercel.com/legal/privacy-policy)**, which hosts the website and keeps its logs
 
-<<<<<<< Updated upstream
-=======
 Our fonts and icons are stored on our own site, so loading a page doesn't contact Google Fonts or any other font service.
 
 Some of these companies store data outside Canada, including in the United States. When that happens, your information may be accessible to authorities in that country under its laws.
@@ -66,7 +71,6 @@ If we change this policy in a way that matters, we'll update the date at the top
 
 ## Contact
 
-Workbelt Automation Inc. (operating as Cleaningus)
+Workbelt Automation Inc. (operating as QleanMe)
 {{address}}
 [{{email}}](mailto:{{email}})
->>>>>>> Stashed changes
