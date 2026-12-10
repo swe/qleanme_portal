@@ -11,7 +11,7 @@ const SERVICES = [
     { href: "/regular", label: "Regular cleaning" },
     { href: "/deep", label: "Deep cleaning" },
     { href: "/moving", label: "Move in/out cleaning" },
-    { href: "/subscription", label: "Weekly plans" },
+    { href: "/subscription", label: "Recurring plans" },
 ];
 
 const PAGES = [
@@ -107,7 +107,7 @@ export default function Header() {
                             ))}
                             <li className="q-menu-cta">
                                 <Link href="/#booking" onClick={closeMenu} className="mil-btn mil-bg-a-1 mil-br-xl">
-                                    See your price
+                                    Book a clean
                                 </Link>
                             </li>
                         </ul>
@@ -127,7 +127,7 @@ export default function Header() {
                             href="/#booking"
                             className="mil-btn mil-lg mil-bg-a-1 mil-br-xl mil-hover-bri-105 mil-icon-btn mil-hover-scale mil-md-hidden"
                         >
-                            <span>See your price</span>
+                            <span>Book a clean</span>
                             <Icon name="wand-magic-sparkles" className="mil-bg-m-1 mil-a-1" />
                         </Link>
                         <button

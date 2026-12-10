@@ -1,6 +1,6 @@
-# QleanMe website
+# Cleaningus website
 
-Marketing site and online booking for QleanMe, the home cleaning brand of Workbelt Automation Inc. Built with Next.js (App Router), React, Stripe Checkout and zod.
+Marketing site and online booking for Cleaningus (formerly QleanMe), the home cleaning brand of Workbelt Automation Inc. Built with Next.js (App Router), React, Stripe Checkout and zod.
 
 ## Run it
 
@@ -49,7 +49,9 @@ None of these services knows apartment numbers. As in the first version of the c
 - Founder photos (`photo` in `site.ts`; cards show initials until then) and Vlad's bio.
 - Add real reviews to `reviews` in `site.ts`, each with the customer's permission and a link to where they posted it. Until then the home page says plainly that we're new.
 - Turn on `verifiedClaims` (insurance, WorkSafeBC, background checks) only once you can show proof. The FAQ adds those answers automatically.
-- Confirm weekly plan prices and rules in `plans.ts`.
+- Confirm recurring plan prices and rules in `plans.ts`.
+- Work through `COPY-REVIEW.md`: facts in the new Cleaningus copy that need confirming, plus anything that disagrees with something else on the site.
+- The domain (`qlean.me`) and support email are still the old ones. Swap them in `site.ts`, `.env.example` and the going-live steps below once the Cleaningus domain exists.
 - Legal review of `content/*.md`.
 
 ## Going live

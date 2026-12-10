@@ -1,6 +1,6 @@
 _Last updated: December 2026_
 
-This page explains what we collect when you use qlean.me or book a cleaning with Workbelt Automation Inc., operating as QleanMe ("QleanMe", "we"), why we collect it, and what you can ask us to do with it. We follow Canada's _Personal Information Protection and Electronic Documents Act_ (PIPEDA) and British Columbia's _Personal Information Protection Act_ (PIPA).
+This page explains what we collect when you use qlean.me or book a cleaning with Workbelt Automation Inc., operating as Cleaningus ("Cleaningus", "we"), why we collect it, and what you can ask us to do with it. We follow Canada's _Personal Information Protection and Electronic Documents Act_ (PIPEDA) and British Columbia's _Personal Information Protection Act_ (PIPA).
 
 ## What we collect
 
@@ -71,6 +71,6 @@ If we change this policy in a way that matters, we'll update the date at the top
 
 ## Contact
 
-Workbelt Automation Inc. (operating as QleanMe)
+Workbelt Automation Inc. (operating as Cleaningus)
 {{address}}
 [{{email}}](mailto:{{email}})

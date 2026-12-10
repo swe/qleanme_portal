@@ -11,11 +11,15 @@ const notice = site.cancellationNoticeHours;
 const base: (FaqItem | false)[] = [
     {
         q: 'How do you work out the price?',
-        a: 'From the size of your place, the number of rooms and the type of clean. The calculator uses the same numbers we do, so the price you see is the price you pay. GST is already included, and we don\'t add anything on the day.',
+        a: 'From the size of your place, the number of rooms and the type of clean. The calculator uses the same numbers we do, so the price you see is the price you pay, GST included. If your place turns out to need a very different clean from the one you booked, we\'ll talk to you before doing any extra work.',
     },
     {
         q: 'Which areas do you cover?',
-        a: `${site.serviceAreas.slice(0, -1).join(', ')} and ${site.serviceAreas.at(-1)}. If you're just outside those, ask anyway. We sometimes can.`,
+        a: `${site.serviceAreas.slice(0, -1).join(', ')} and ${site.serviceAreas.at(-1)}. Just outside those? Ask anyway. We sometimes can.`,
+    },
+    {
+        q: 'How do I pay?',
+        a: 'By card when you book, through Stripe. Your booking is confirmed once the payment goes through and we send your confirmation email.',
     },
     {
         q: 'Do I need to be home?',
@@ -23,23 +27,23 @@ const base: (FaqItem | false)[] = [
     },
     {
         q: 'Do you bring supplies?',
-        a: 'Yes, everything: products, cloths, mop, vacuum. If there\'s something you want us to use, or avoid, write it in the notes.',
+        a: 'Yes, everything: products, cloths, mop and vacuum. If there\'s something you\'d like us to use or avoid, put it in the notes.',
     },
     {
-        q: 'What if I\'m not happy with something?',
-        a: `Tell us within ${hours} hours and we'll come back and redo the part we missed, at no charge. A photo helps us fix it properly.`,
+        q: 'What if something isn\'t right?',
+        a: `Tell us within ${hours} hours, with a photo if you can, and we'll come back and redo the areas that weren't right at no charge. If that still doesn't fix it, we'll refund the part of the price that covers those areas.`,
     },
     {
         q: 'Can I reschedule or cancel?',
-        a: `Yes. With at least ${notice} hours' notice it's free. Call, email or reply to your confirmation.`,
+        a: `Yes. If you change or cancel more than ${notice} hours before your start time, it's free. Closer than that, we may keep up to 50% of the price. Call, email or reply to your confirmation. The details are in our Terms.`,
     },
     {
         q: 'What should I do before you arrive?',
-        a: 'Clear the counters and floors of anything you don\'t want moved, and put away valuables. You don\'t need to pre-clean. That\'s our job.',
+        a: 'Put away valuables and anything fragile, and clear any surfaces you don\'t want moved. You don\'t need to pre-clean. That\'s what we\'re for.',
     },
     {
         q: 'Do you clean offices or carpets?',
-        a: 'Not right now. We only do homes: regular, deep and move in/out cleans. We\'d rather do those well.',
+        a: 'Not right now. We only do homes: regular, deep and move-in/out cleans.',
     },
     verifiedClaims.insured && {
         q: 'Are you insured?',

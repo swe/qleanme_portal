@@ -1,6 +1,6 @@
 {
   "name": "qleanme-portal",
-  "description": "QleanMe: order home cleaning in Metro Vancouver, BC",
+  "description": "Cleaningus: order home cleaning in Metro Vancouver, BC",
   "version": "0.2.0",
   "private": true,
   "packageManager": "pnpm@12.23.0",

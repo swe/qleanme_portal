@@ -8,11 +8,11 @@ export default function Samples({ number }: { number?: string }) {
         <section className="mil-p-0-15" id="samples" aria-labelledby="samples-title">
             <div className="container">
                 <SectionTitle id="samples-title" number={number}>
-                    Before and after
+                    From dirty to done.
                 </SectionTitle>
                 <BeforeAfter before={moveOutSample.before} after={moveOutSample.after} alt={moveOutSample.alt} />
                 <p className="q-note mil-mt-15">
-                    {moveOutSample.caption} Moving out? See what a{' '}
+                    {moveOutSample.caption} Moving out? See everything a{' '}
                     <Link href="/moving" className="mil-a-2">
                         move-out clean
                     </Link>{' '}

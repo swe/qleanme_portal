@@ -4,12 +4,16 @@ import PageHero from './PageHero';
 import SectionTitle from './SectionTitle';
 import BeforeAfter from './BeforeAfter';
 import BookingFlow from './booking/BookingFlow';
+import FAQ from './FAQ';
+import Link from 'next/link';
 import { formatCad, startingPrice } from '@/lib/pricing';
-import { serviceJsonLd } from '@/lib/seo';
-import type { ServiceContent } from '@/content/services';
+import { faqJsonLd, serviceJsonLd } from '@/lib/seo';
+import { services, type ServiceContent } from '@/content/services';
 
 export default function ServicePage({ service }: { service: ServiceContent }) {
     const from = startingPrice(service.id);
+    const others = Object.values(services).filter((other) => other.id !== service.id);
+    const n = (i: number) => String(i + (service.sample ? 1 : 0)).padStart(2, '0');
 
     return (
         <>
@@ -20,9 +24,10 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                     titleEnd={service.heroTitleEnd}
                     intro={
                         <p>
-                            From {formatCad(from, { decimals: false })} for a one-bedroom condo, tax included.{' '}
+                            {service.tagline} From {formatCad(from, { decimals: false })} for a one-bedroom condo, tax
+                            included.{' '}
                             <a href="#booking" className="mil-a-2">
-                                See the price for your place
+                                Get a price for your place
                             </a>
                             .
                         </p>
@@ -32,7 +37,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                 <section className="mil-p-f-15" id="scroll" aria-labelledby="about-service">
                     <div className="container">
                         <SectionTitle id="about-service" number="01">
-                            What it is
+                            What you get
                         </SectionTitle>
                         <div className="row">
                             <div className="col-lg-7 mil-mb-30">
@@ -98,7 +103,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
 
                 <section className={service.sample ? 'mil-p-0-15' : 'mil-p-f-15'} aria-labelledby="visit-title">
                     <div className="container">
-                        <SectionTitle id="visit-title" number={service.sample ? '04' : '03'}>
+                        <SectionTitle id="visit-title" number={n(3)}>
                             How it goes
                         </SectionTitle>
                         <ol className="row q-plain-list">
@@ -117,9 +122,58 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                     </div>
                 </section>
 
-                <BookingFlow initialCleaning={service.id} number={service.sample ? '05' : '04'} title="Your price" />
+                <section className="mil-p-0-15" aria-labelledby="prep-title">
+                    <div className="container">
+                        <SectionTitle id="prep-title" number={n(4)}>
+                            Before we arrive
+                        </SectionTitle>
+                        <div className="row">
+                            <div className="col-lg-8">
+                                <div className="mil-includes mil-bg-m-4 mil-br-md q-includes">
+                                    <ul className="mil-check-list q-prep">
+                                        {service.prep.map((item) => (
+                                            <li key={item} className="mil-fs-18">
+                                                {item}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                    <p className="q-note">
+                                        Not sure about something? Put it in the notes when you book, or call us on the
+                                        day before and we&apos;ll sort it out.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section className="mil-p-0-15" aria-labelledby="others-title">
+                    <div className="container">
+                        <SectionTitle id="others-title" number={n(5)}>
+                            Not the clean you need?
+                        </SectionTitle>
+                        <ul className="row q-plain-list">
+                            {others.map((other) => (
+                                <li key={other.id} className="col-md-6 mil-mb-15">
+                                    <Link href={other.path} className="mil-step-card mil-bg-m-4 mil-br-md q-area-service">
+                                        <h3 className="mil-fs-28 mil-lh-110 mil-mb-15">
+                                            {other.heroTitle} {other.heroTitleEnd}
+                                        </h3>
+                                        <p className="mil-lh-160 mil-mb-15">{other.tagline}</p>
+                                        <p>From {formatCad(startingPrice(other.id), { decimals: false })}, tax included</p>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </section>
+
+                <BookingFlow initialCleaning={service.id} number={n(6)} />
+
+                <FAQ number={n(7)} items={service.faq} title="Quick questions." />
             </main>
             <Footer />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(service.faq)) }} />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{

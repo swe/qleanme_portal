@@ -9,7 +9,7 @@ import OfficeMap from '@/components/OfficeMap';
 import { site } from '@/content/site';
 import Icon from '@/components/icons/Icon';
 
-export const metadata: Metadata = pageMetadata('Contact', `Call ${site.phone.display}, email ${site.email}, or send us a note. QleanMe home cleaning, Port Moody BC.`, '/contact');
+export const metadata: Metadata = pageMetadata('Contact', `Questions about home cleaning in Metro Vancouver? Call ${site.phone.display}, email ${site.email}, or send Cleaningus a note.`, '/contact');
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ topic?: string | string[] }> }) {
     const { topic } = await searchParams;

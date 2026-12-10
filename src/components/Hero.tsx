@@ -8,7 +8,7 @@ import { formatCad, startingPrice } from '@/lib/pricing';
 import DiscountPopup from './DiscountPopup';
 import Icon from '@/components/icons/Icon';
 
-const DISCOUNT_DISMISSED_KEY = 'qleanme:discount-dismissed';
+const DISCOUNT_DISMISSED_KEY = 'cleaningus:discount-dismissed';
 const DISCOUNT_DELAY_MS = 15_000;
 
 function wasDiscountDismissed(): boolean {
@@ -18,8 +18,6 @@ function wasDiscountDismissed(): boolean {
         return false;
     }
 }
-
-const CITIES = site.serviceAreas;
 
 function Star({ position }: { position: 'start' | 'end' }) {
     return (
@@ -33,8 +31,6 @@ function Star({ position }: { position: 'start' | 'end' }) {
 }
 
 export default function Hero() {
-    const [cityIndex, setCityIndex] = useState(0);
-    const [isCityVisible, setIsCityVisible] = useState(true);
     const [isDiscountOpen, setIsDiscountOpen] = useState(false);
 
     useEffect(() => {
@@ -54,22 +50,6 @@ export default function Hero() {
         }
     };
 
-    useEffect(() => {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        let swap: ReturnType<typeof setTimeout>;
-        const interval = setInterval(() => {
-            setIsCityVisible(false);
-            swap = setTimeout(() => {
-                setCityIndex((i) => (i + 1) % CITIES.length);
-                setIsCityVisible(true);
-            }, 400);
-        }, 2600);
-        return () => {
-            clearInterval(interval);
-            clearTimeout(swap);
-        };
-    }, []);
-
     return (
         <section className="mil-hero-5 mil-relative" id="top">
             <div className="mil-bg-img">
@@ -79,14 +59,14 @@ export default function Hero() {
                 <div className="container mil-column mil-jcb mil-h-100">
                     <div className="row mil-jcc mil-h-100 mil-aic">
                         <div className="col-lg-10 mil-column mil-aic mil-mb-f">
-                            <h1 className="q-home-title" aria-label="Come home to a clean place, anywhere in Metro Vancouver">
-                                <span className="mil-word-frame" aria-hidden="true">
+                            <h1 className="q-home-title">
+                                <span className="mil-word-frame">
                                     <Star position="start" />
-                                    <span className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">Come home</span>
+                                    <span className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">Life&apos;s dirty.</span>
                                 </span>
-                                <span className="mil-word-frame" aria-hidden="true">
+                                <span className="mil-word-frame mil-mb-30">
                                     <span className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">
-                                        to a
+                                        We{' '}
                                         <Image
                                             src="/img/hero-img.jpg"
                                             alt=""
@@ -94,33 +74,29 @@ export default function Hero() {
                                             height={93}
                                             priority
                                             className="mil-text-image mil-long mil-sm-hidden"
-                                        />
-                                        clean place
-                                    </span>
-                                </span>
-                                <span className="mil-word-frame mil-mb-40" aria-hidden="true">
-                                    <span className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">
-                                        in{' '}
-                                        <span className={`mil-city-text ${isCityVisible ? 'mil-visible' : 'mil-hidden'}`}>
-                                            {CITIES[cityIndex]}
-                                        </span>
+                                        />{' '}
+                                        get it.
                                     </span>
                                     <Star position="end" />
                                 </span>
                             </h1>
+                            <p className="q-home-sub mil-m-3">Less cleaning. More living.</p>
                             <p className="mil-fs-22 mil-lh-160 mil-m-3 mil-tac q-home-intro">
-                                Regular, deep and move-out cleaning by a small local team. Pick your home, pick a time,
-                                and we take it from there.
+                                Go out. Stay in. Sleep until noon. Do whatever makes you happy. We&apos;ll take care of
+                                the mess.
+                                <br />
+                                <span className="q-home-intro-line">
+                                    Professional home cleaning in Metro Vancouver, booked online in minutes.
+                                </span>
                             </p>
                             <div className="q-hero-actions">
                                 <Link href="#booking" className="mil-btn mil-lg mil-bg-a-1 mil-br-xl mil-hover-bri-105 mil-icon-btn">
-                                    <span>See your price</span>
+                                    <span>Book a clean</span>
                                     <Icon name="arrow-down" className="mil-bg-m-1 mil-a-1" />
                                 </Link>
-                                <a href={site.phone.href} className="mil-btn mil-lg mil-bg-m-4 mil-br-xl mil-hover-bri-105 q-btn-ghost">
-                                    <Icon name="phone" />
-                                    <span>Call {site.phone.display}</span>
-                                </a>
+                                <Link href="#booking" className="mil-btn mil-lg mil-bg-m-4 mil-br-xl mil-hover-bri-105 q-btn-ghost">
+                                    <span>Get a price</span>
+                                </Link>
                             </div>
                             <p className="q-hero-micro mil-m-3">No phone calls. No awkward quotes. Just a clean home.</p>
                         </div>
@@ -133,7 +109,8 @@ export default function Hero() {
                                         From {formatCad(startingPrice('regular'), { decimals: false })}
                                     </p>
                                     <p className="mil-fs-18 mil-m-4">
-                                        Every price on this site includes tax. Supplies are included too.
+                                        Supplies and tax are included. The calculator shows your exact price before
+                                        you pay.
                                     </p>
                                 </div>
                             </div>
@@ -155,14 +132,14 @@ export default function Hero() {
                                             <span>
                                                 <span className="mil-m-1 mil-mb-15 q-block">First time with us?</span>
                                                 <span className="mil-fs-32 q-block mil-fw-600">
-                                                    {site.firstCleanDiscountPercent}% off your first clean
+                                                    Take {site.firstCleanDiscountPercent}% off your first clean
                                                 </span>
                                             </span>
                                         </span>
                                     </span>
                                     <span className="mil-dscnt-part">
                                         <Image src="/img/discount-light.svg" alt="" width={120} height={120} />
-                                        <span className="mil-up-text mil-m-1">Get the code</span>
+                                        <span className="mil-up-text mil-m-1">Claim my code</span>
                                     </span>
                                 </button>
                             </div>

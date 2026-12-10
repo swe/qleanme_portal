@@ -25,7 +25,7 @@ const monoton = Monoton({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Home cleaning in Metro Vancouver`,
+    default: `${site.name} | Home cleaning services in Metro Vancouver`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_CA",
     siteName: site.name,
-    title: `${site.name} | Home cleaning in Metro Vancouver`,
+    title: `${site.name} | Home cleaning services in Metro Vancouver`,
     description: site.description,
     url: "/",
   },

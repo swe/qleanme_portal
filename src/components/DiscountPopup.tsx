@@ -65,7 +65,7 @@ export default function DiscountPopup({ isOpen, onClose }: DiscountPopupProps) {
                             <div>
                                 <p className="mil-m-1 mil-mb-15">First time with us?</p>
                                 <h2 id="discount-title" className="mil-fs-32 mil-mb-20">
-                                    {site.firstCleanDiscountPercent}% off your first clean
+                                    Take {site.firstCleanDiscountPercent}% off your first clean
                                 </h2>
                                 <p className="mil-m-1">One code per household.</p>
                             </div>
@@ -81,7 +81,7 @@ export default function DiscountPopup({ isOpen, onClose }: DiscountPopupProps) {
             </div>
 
             <div className="mil-envelope-body mil-tac mil-br-lg">
-                <p className="mil-fs-24 mil-mb-40 mil-lh-140">Leave your details and we&apos;ll email you a code to use when you book.</p>
+                <p className="mil-fs-24 mil-mb-40 mil-lh-140">Tell us where to send it and we&apos;ll email you the code. It takes about ten seconds.</p>
                 <form onSubmit={handleSubmit} noValidate={false}>
                     <div className="q-honeypot" aria-hidden="true">
                         <label htmlFor="discount-website">Website</label>
@@ -111,10 +111,10 @@ export default function DiscountPopup({ isOpen, onClose }: DiscountPopupProps) {
                         </div>
                         <div className="col-12 q-form-row">
                             <p className="mil-fs-14 mil-m-2 mil-tal">
-                                We only use this to send the code and help with your booking. <a href="/privacy" className="mil-a-2">Privacy</a>
+                                We only use this to send your code and help with your booking. <a href="/privacy" className="mil-a-2">Privacy policy</a>
                             </p>
                             <button className="mil-btn mil-bg-a-1 mil-icon-btn mil-br-xl mil-hover-bri-105" type="submit" disabled={isSubmitting}>
-                                {isSubmitting ? 'Sending...' : 'Send me the code'}
+                                {isSubmitting ? 'Sending...' : 'Send my code'}
                                 <Icon name="arrow-right" className="mil-bg-m-1 mil-a-1" />
                             </button>
                         </div>

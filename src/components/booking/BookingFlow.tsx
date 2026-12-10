@@ -29,7 +29,7 @@ import AddressInput, { type AddressPick } from './AddressInput';
 import { fullAddress, parseUnit } from '@/lib/address';
 import Icon from '@/components/icons/Icon';
 
-const STEPS = ['Your clean', 'Your details'] as const;
+const STEPS = ['Your place', 'Details and payment'] as const;
 const PLACE_FIELDS = ['date', 'time', 'address', 'unit', 'buzzer'];
 const MOVE_INCLUDED = ['Inside oven and fridge', 'Inside cabinets and drawers'];
 
@@ -42,7 +42,7 @@ interface BookingFlowProps {
     title?: string;
 }
 
-export default function BookingFlow({ initialCleaning = 'regular', number, title = 'See your price' }: BookingFlowProps) {
+export default function BookingFlow({ initialCleaning = 'regular', number, title = 'How much for a clean?' }: BookingFlowProps) {
     const [step, setStep] = useState(0);
     const [cleaning, setCleaning] = useState<CleaningId>(initialCleaning);
     const [propertyType, setPropertyType] = useState<PropertyType>('apartment');
@@ -153,7 +153,7 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
             }
             window.location.assign(data.url);
         } catch (error) {
-            setFormError(error instanceof Error ? error.message : 'Something went wrong. Nothing was charged.');
+            setFormError(error instanceof Error ? error.message : 'Something went wrong. Nothing was charged. Please try again.');
             setSubmitting(false);
         }
     }
@@ -204,6 +204,10 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                 <SectionTitle id="booking-title" number={number}>
                     {title}
                 </SectionTitle>
+                <p className="mil-fs-20 mil-lh-160 mil-mb-30 q-measure">
+                    Tell us a little about your place, pick what needs cleaning, and see your price. No back-and-forth
+                    emails or mysterious quotes.
+                </p>
 
                 <ol className="q-bk-steps" aria-label="Booking steps">
                     {STEPS.map((label, i) => (
@@ -227,14 +231,14 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                 </ol>
 
                 <form onSubmit={submit} noValidate>
-                    <h3 ref={headingRef} tabIndex={-1} className="q-sr-only">
-                        {step === 0 ? 'Your clean' : 'Your details'}
+                    <h3 ref={headingRef} tabIndex={-1} className={step === 0 ? 'q-sr-only' : 'mil-fs-28 mil-lh-140 mil-mb-30'}>
+                        {step === 0 ? 'Tell us about your place.' : 'Let\'s make it official.'}
                     </h3>
 
                     {step === 0 && (
                         <div className="q-calc">
                             <label className="q-tile q-tile-select q-calc-cleaning">
-                                <span className="q-tile-caption">Cleaning</span>
+                                <span className="q-tile-caption">What needs cleaning?</span>
                                 <select value={cleaning} onChange={(e) => setCleaning(e.target.value as CleaningId)}>
                                     {CLEANING_OPTIONS.map((option) => (
                                         <option key={option.id} value={option.id}>
@@ -246,7 +250,7 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
 
                             <div className={`q-tile q-tile-select q-calc-date${errors.date ? ' is-invalid' : ''}`}>
                                 <label htmlFor="bk-date" className="q-tile-caption">
-                                    Date
+                                    When should we come over?
                                 </label>
                                 <input
                                     id="bk-date"
@@ -301,7 +305,7 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                             </div>
 
                             <label className="q-tile q-tile-select q-calc-home">
-                                <span className="q-tile-caption">Home</span>
+                                <span className="q-tile-caption">Type of home</span>
                                 <select value={propertyType} onChange={(e) => setPropertyType(e.target.value as PropertyType)}>
                                     {PROPERTY_OPTIONS.map((option) => (
                                         <option key={option.id} value={option.id}>
@@ -407,7 +411,7 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                         onChange={(e) => setAreaOverride(Number(e.target.value))}
                                     />
                                     <span className="q-bk-hint">
-                                        Not sure? Leave it, we&apos;ve guessed from your rooms.
+                                        Not sure? Leave it. We&apos;ve guessed from your rooms.
                                         {areaOverride !== null && (
                                             <>
                                                 {' '}
@@ -432,7 +436,7 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                             </fieldset>
 
                             <fieldset className="q-calc-services">
-                                <legend className="q-sr-only">What&apos;s included and extras</legend>
+                                <legend className="q-sr-only">Anything else? What&apos;s included, and optional extras</legend>
                                 {included.map((item) => (
                                     <ServiceTile key={item} included>
                                         {item}
@@ -448,11 +452,7 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
 
                             <div className="q-tile q-calc-footer">
                                 <p className="q-calc-footer-note">
-                                    Need something we don&apos;t list?{' '}
-                                    <Link href="/contact" className="mil-a-2">
-                                        Tell us
-                                    </Link>{' '}
-                                    and we&apos;ll sort it out.
+                                    Fixed price, tax included. You don&apos;t pay until the last step.
                                 </p>
                                 <p className="q-calc-total">
                                     <span>Total</span>
@@ -464,6 +464,21 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                 </button>
                             </div>
                         </div>
+                    )}
+
+                    {step === 0 && (
+                        <p className="q-note mil-mt-15">
+                            Supplies and GST are included. Paid parking, or a job much bigger than the one you booked, is only
+                            added with your OK. Details are in our{' '}
+                            <Link href="/terms" className="mil-a-2">
+                                Terms
+                            </Link>
+                            . Need something we don&apos;t list?{' '}
+                            <Link href="/contact" className="mil-a-2">
+                                Tell us
+                            </Link>{' '}
+                            and we&apos;ll sort it out.
+                        </p>
                     )}
 
                     {step === 1 && (
@@ -502,7 +517,7 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                             </Field>
                                         </div>
                                         <div className="col-12">
-                                            <Field id="bk-notes" label="Anything we should know? (optional)" error={errors.notes} hint="Buzzer code, parking, pets, a room to skip.">
+                                            <Field id="bk-notes" label="Anything we should know? (optional)" error={errors.notes} hint="How to get in, parking, pets, a room to skip.">
                                                 {(props) => (
                                                     <textarea {...props} rows={3} maxLength={500} value={details.notes} onChange={(e) => updateDetail('notes', e.target.value)} />
                                                 )}
@@ -515,7 +530,7 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                             Back
                                         </button>
                                         <button type="submit" className="mil-btn mil-bg-a-1 mil-icon-btn mil-br-xl mil-hover-bri-105 q-bk-next" disabled={submitting}>
-                                            {submitting ? 'One moment...' : `Pay ${priceLabel}`}
+                                            {submitting ? 'Getting things ready...' : `Pay ${priceLabel}`}
                                             <Icon name="lock" className="mil-bg-m-1 mil-a-1" />
                                         </button>
                                     </div>
@@ -523,13 +538,18 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                         {formError}
                                     </p>
                                     <p className="q-bk-hint">
-                                        You&apos;ll pay on Stripe&apos;s secure page. Free to reschedule or cancel with {site.cancellationNoticeHours} hours&apos; notice.
+                                        You&apos;ll pay on Stripe&apos;s secure page. Change or cancel more than {site.cancellationNoticeHours} hours before your start time and it&apos;s free. Closer than that, we may keep up to 50% of the price (see our{' '}
+                                        <Link href="/terms" className="mil-a-2">
+                                            Terms
+                                        </Link>
+                                        ). If we miss something, tell us within {site.reCleanWindowHours} hours and we&apos;ll redo it at no charge.
                                     </p>
                                 </div>
                             </div>
 
                             <div className="col-lg-4 mil-mb-15">
                                 <aside className="q-bk-summary mil-bg-m-1 mil-br-md" aria-label="Your booking">
+                                    <h3 className="mil-fs-24 mil-lh-120 mil-mb-20">Here&apos;s what we&apos;ve got.</h3>
                                     <p className="q-bk-summary-kicker">{cleaningLabel(cleaning)}</p>
                                     <p className="q-bk-summary-home">
                                         {propertyLabel(propertyType)}, {homeSummary(quoteInput)}

@@ -40,7 +40,7 @@ function Item({ item, open, onToggle, id }: { item: FaqItem; open: boolean; onTo
     );
 }
 
-export default function FAQ({ number, items = faq }: { number?: string; items?: FaqItem[] }) {
+export default function FAQ({ number, items = faq, title = 'Dirty little questions.' }: { number?: string; items?: FaqItem[]; title?: string }) {
     const [open, setOpen] = useState<number | null>(0);
     const baseId = useId();
     const half = Math.ceil(items.length / 2);
@@ -50,7 +50,7 @@ export default function FAQ({ number, items = faq }: { number?: string; items?: 
         <section className="mil-p-0-30" id="faq" aria-labelledby={`${baseId}-title`}>
             <div className="container">
                 <SectionTitle id={`${baseId}-title`} number={number}>
-                    Questions people ask us
+                    {title}
                 </SectionTitle>
                 <div className="row mil-mb-60">
                     {columns.map((column, c) => (
@@ -72,8 +72,8 @@ export default function FAQ({ number, items = faq }: { number?: string; items?: 
                 </div>
                 <div className="mil-faq-cta q-form-row">
                     <p className="mil-fs-20 mil-lh-150">
-                        Didn&apos;t find it? Call <a href={site.phone.href} className="mil-a-2">{site.phone.display}</a> or
-                        send us a note.
+                        Something we didn&apos;t cover? Call <a href={site.phone.href} className="mil-a-2">{site.phone.display}</a> or
+                        send us a note and we&apos;ll get back to you.
                     </p>
                     <Link href="/contact" className="mil-btn mil-bg-a-1 mil-icon-btn mil-br-xl mil-hover-bri-105">
                         Ask a question

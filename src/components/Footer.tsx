@@ -27,9 +27,10 @@ export default function Footer() {
                             <Link href="/" className="mil-logo mil-hover-bri-105 mil-logo-width" aria-label={`${site.name} home`}>
                                 <Image src="/img/logo.png" alt={site.name} width={512} height={512} sizes="96px" style={{ width: '7.2rem', height: 'auto' }} />
                             </Link>
-                            <p className="q-footer-blurb">Home cleaning across Metro Vancouver.</p>
+                            <p className="q-footer-wordmark">cleaningus.</p>
+                            <p className="q-footer-blurb">Life&apos;s dirty. We get it. Home cleaning across Metro Vancouver, booked online in minutes.</p>
                             <Link href="/#booking" className="mil-btn mil-bg-a-1 mil-br-xl mil-hover-bri-105 mil-icon-btn">
-                                See your price
+                                Book a clean
                                 <Icon name="arrow-right" className="mil-bg-m-1 mil-a-1" />
                             </Link>
                             {social.length > 0 && (
@@ -59,7 +60,7 @@ export default function Footer() {
                                 <li><Link href="/regular">Regular cleaning</Link></li>
                                 <li><Link href="/deep">Deep cleaning</Link></li>
                                 <li><Link href="/moving">Move in/out cleaning</Link></li>
-                                <li><Link href="/subscription">Weekly plans</Link></li>
+                                <li><Link href="/subscription">Recurring plans</Link></li>
                             </ul>
                         </nav>
                         <nav className="q-footer-col" aria-labelledby="footer-areas">

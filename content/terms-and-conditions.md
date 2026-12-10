@@ -1,6 +1,6 @@
 _Last updated: December 2026_
 
-These terms cover bookings made with Workbelt Automation Inc., operating as QleanMe ("QleanMe", "we") through qlean.me, by phone or by chat. By booking, you agree to them. We've tried to keep them short and plain.
+These terms cover bookings made with Workbelt Automation Inc., operating as Cleaningus ("Cleaningus", "we") through qlean.me, by phone or by chat. By booking, you agree to them. We've tried to keep them short and plain.
 
 ## 1. Your price
 
@@ -59,7 +59,7 @@ These terms are governed by the laws of British Columbia and of Canada. If we ca
 
 ## 12. Services we use
 
-We run QleanMe with a few outside services. Their own terms apply when you use them directly:
+We run Cleaningus with a few outside services. Their own terms apply when you use them directly:
 
 - **Stripe** takes card payments. At checkout you're on Stripe's page, under [Stripe's terms](https://stripe.com/legal/consumer).
 - **Twilio** texts verification codes to your phone. Your carrier's usual message rates may apply.
@@ -73,6 +73,6 @@ Our [Privacy Policy](/privacy) explains what each of them receives about you.
 
 ## Contact
 
-Workbelt Automation Inc. (operating as QleanMe)
+Workbelt Automation Inc. (operating as Cleaningus)
 {{address}}
 [{{email}}](mailto:{{email}})

@@ -7,12 +7,14 @@ export default function Subscription({ number, showIntro = true }: { number?: st
         <section className="mil-p-0-15" id="plans" aria-labelledby="plans-title">
             <div className="container">
                 <SectionTitle id="plans-title" number={number}>
-                    Weekly plans
+                    Keep it clean.
                 </SectionTitle>
                 {showIntro && (
                     <p className="mil-fs-20 mil-lh-160 mil-mb-60 q-measure">
-                        A plan holds your time slot and, when we can, your cleaner, so you never have to rebook. We set plans
-                        up by phone or email for now, so we can check the details of your place first.
+                        Imagine coming home to a clean place without having to think about it. Pick a schedule that
+                        works for you, and we&apos;ll handle the rest. A plan holds your time slot and, when we can, your
+                        cleaner, so you never have to rebook. We set each plan up by phone or email, so we can check the
+                        details of your place first.
                     </p>
                 )}
                 <div className="row">
@@ -40,14 +42,21 @@ export default function Subscription({ number, showIntro = true }: { number?: st
                                     <Link
                                         href={`/contact?topic=${encodeURIComponent(`${plan.name} plan`)}#write`}
                                         className="mil-btn mil-sm mil-bg-m-3 mil-br-xl mil-hover-bri-105"
+                                        aria-label={`Start this plan: ${plan.name}`}
                                     >
-                                        Ask about {plan.name}
+                                        Start this plan
                                     </Link>
                                 </div>
                             </div>
                         </div>
                     ))}
                 </div>
+                {showIntro && (
+                    <p className="q-note mil-mt-15">
+                        Prices are per month and include GST. Skipping a visit, pausing and cancelling are covered in the
+                        questions below.
+                    </p>
+                )}
             </div>
         </section>
     );

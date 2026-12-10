@@ -5,12 +5,12 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
 import MeetTheTeam from '@/components/MeetTheTeam';
-import { founders, site } from '@/content/site';
+import { site } from '@/content/site';
+import { areaPath, areas } from '@/content/areas';
+import SectionTitle from '@/components/SectionTitle';
 import Icon from '@/components/icons/Icon';
 
-export const metadata: Metadata = pageMetadata('About us', 'QleanMe is a small Port Moody home cleaning company run by three founders. Here is why we started it and how we work.', '/about');
-
-const founderName = (id: string) => founders.find((founder) => founder.id === id)?.name;
+export const metadata: Metadata = pageMetadata('About us', 'Cleaningus is a home cleaning service in Metro Vancouver for people who\'ve got better things to do than scrub toilets. Here\'s why we exist and how we work.', '/about');
 
 export default function AboutPage() {
     return (
@@ -20,7 +20,7 @@ export default function AboutPage() {
                 <PageHero
                     title="About"
                     titleEnd="us"
-                    intro={<p>Three people, one small cleaning company, and a few things we refuse to do.</p>}
+                    intro={<p>A home cleaning service for people who&apos;ve got better things to do.</p>}
                 />
 
                 <section className="mil-p-0-15 mil-relative" id="scroll">
@@ -28,55 +28,50 @@ export default function AboutPage() {
                         <div className="row mil-jcb">
                             <div className="col-12 col-lg-8">
                                 <article className="mil-publication mil-mb-15 q-prose">
-                                    <h2>Why we started</h2>
+                                    <h2>Why Cleaningus exists</h2>
+                                    <p>We think weekends are too short to spend them scrubbing toilets.</p>
                                     <p>
-                                        It started with a move-out clean. The quote on the phone was one number, the
-                                        bill at the door was another, and the landlord still kept part of the deposit
-                                        because of the oven. Most people we know in Vancouver have a story like that.
+                                        That&apos;s why we created Cleaningus: a home cleaning service for people who&apos;ve got
+                                        better things to do.
                                     </p>
                                     <p>
-                                        None of it is hard to fix. Tell people the price before they book. Clean the
-                                        oven. Answer the phone when something goes wrong. We started QleanMe to do those
-                                        things every time, not just when it&apos;s convenient.
+                                        No complicated booking processes, unnecessary phone calls, or outdated ways of doing
+                                        things. Just professional cleaning that fits around your life.
+                                    </p>
+                                    <blockquote>We&apos;re serious about cleaning. Everything else? Not so much.</blockquote>
+
+                                    <h2>What a clean looks like</h2>
+                                    <p>
+                                        You pick the clean, the date and your address, and the calculator shows your price.
+                                        Pay online, and that&apos;s the booking done.
+                                    </p>
+                                    <p>
+                                        The day before, we check how to get in and anything we should know. On the day, we
+                                        bring the supplies and text you when we&apos;re on the way. You don&apos;t need to be
+                                        home.
+                                    </p>
+                                    <p>
+                                        Afterwards, have a look around. If something&apos;s not right, tell us and we&apos;ll
+                                        sort it out.
                                     </p>
 
-                                    <h2>Who does what</h2>
-                                    <p>
-                                        <strong>{founderName('visionary')}</strong> has spent over twenty years in banking,
-                                        running businesses and managing them. He leads product: what we offer, how a booking
-                                        works, and what happens when something goes wrong.
-                                    </p>
-                                    <p>
-                                        <strong>{founderName('investor')}</strong> is our co-founder from the venture capital
-                                        side. He keeps an eye on the numbers, so the prices stay fair for you and the business
-                                        stays around.
-                                    </p>
-                                    <p>
-                                        <strong>{founderName('technology')}</strong> comes from cybersecurity and engineering.
-                                        He builds the tools behind QleanMe, including this site and the booking system, so
-                                        you can see the price and book without calling anyone.
-                                    </p>
-
-                                    <blockquote>
-                                        We&apos;d rather do fewer cleans properly than a lot of them badly.
-                                    </blockquote>
-
-                                    <h2>Things we won&apos;t do</h2>
+                                    <h2>How we work</h2>
                                     <ul>
-                                        <li>Change the price on the day. What you book is what you pay, tax included.</li>
+                                        <li>You see your price before you book. GST is included.</li>
                                         <li>
-                                            Post reviews we didn&apos;t earn. When we show one, it links to where the
-                                            customer wrote it.
+                                            Missed a spot? Tell us within {site.reCleanWindowHours} hours and we&apos;ll come back
+                                            and redo it at no charge.
                                         </li>
-                                        <li>Promise a time we can&apos;t make.</li>
-                                        <li>Take more bookings than our team can do well.</li>
+                                        <li>
+                                            Reviews on this site are real. Each one links to where the customer wrote it.
+                                        </li>
                                     </ul>
 
                                     <h2>Where we are now</h2>
                                     <p>
-                                        We&apos;re new, and based in Port Moody. That means fewer reviews than the big
-                                        names. It also means that if you call {site.phone.display}, there&apos;s a good
-                                        chance one of the three of us picks up.
+                                        We&apos;re new, and based in {site.address.city}. That means fewer reviews than the big
+                                        names. It also means we&apos;re a small local team. Call {site.phone.display} and
+                                        you&apos;ll reach us.
                                     </p>
                                 </article>
                             </div>
@@ -91,7 +86,7 @@ export default function AboutPage() {
                                             <li><Link href="/regular">Regular cleaning</Link></li>
                                             <li><Link href="/deep">Deep cleaning</Link></li>
                                             <li><Link href="/moving">Move in/out cleaning</Link></li>
-                                            <li><Link href="/subscription">Weekly plans</Link></li>
+                                            <li><Link href="/subscription">Recurring plans</Link></li>
                                         </ul>
                                     </nav>
                                     <div className="mil-sidebar-card mil-mb-15 mil-bg-a-2">
@@ -106,7 +101,26 @@ export default function AboutPage() {
                     </div>
                 </section>
 
-                <MeetTheTeam number="02" />
+                <section className="mil-p-0-15" aria-labelledby="about-areas">
+                    <div className="container">
+                        <SectionTitle id="about-areas" number="02">
+                            Where we clean.
+                        </SectionTitle>
+                        <p className="mil-fs-20 mil-lh-160 mil-mb-20 q-measure">
+                            We&apos;re based in {site.address.city} and clean homes across Metro Vancouver. Pick your city
+                            to see what&apos;s different about cleaning there.
+                        </p>
+                        <ul className="q-areas">
+                            {areas.map((area) => (
+                                <li key={area.slug} className="q-pill-light">
+                                    <Link href={areaPath(area)}>{area.city}</Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </section>
+
+                <MeetTheTeam number="03" />
             </main>
             <Footer />
         </>

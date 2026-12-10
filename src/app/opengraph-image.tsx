@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { site } from '@/content/site';
 import { formatCad, startingPrice } from '@/lib/pricing';
 
-export const alt = `${site.name}: home cleaning in Metro Vancouver`;
+export const alt = `${site.name}: life's dirty. We get it. Home cleaning in Metro Vancouver.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -24,11 +24,11 @@ export default function OpengraphImage() {
             >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
                     <div style={{ width: 56, height: 56, borderRadius: 28, background: '#EDCE29' }} />
-                    <div style={{ fontSize: 40, fontWeight: 700 }}>{site.name}</div>
+                    <div style={{ fontSize: 44, fontWeight: 700 }}>cleaningus.</div>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1.05 }}>Come home to</div>
-                    <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1.05, color: '#5A8CF5' }}>a clean place.</div>
+                    <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1.05 }}>Life&apos;s dirty.</div>
+                    <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1.05, color: '#5A8CF5' }}>We get it.</div>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 32, color: '#5f6b7d' }}>
                     <div>{site.serviceAreas.slice(0, 4).join(' · ')}</div>
