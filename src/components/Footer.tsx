@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { site } from '@/content/site';
+import { areaPath, areas } from '@/content/areas';
 import FooterVideo from './FooterVideo';
 
 const SOCIAL = [
@@ -53,6 +54,18 @@ export default function Footer() {
                         </div>
                     </div>
                     <div className="mil-dots" aria-hidden="true"></div>
+                    <nav className="q-footer-areas" aria-labelledby="footer-areas">
+                        <h2 id="footer-areas" className="mil-fs-22 mil-fw-600 mil-m-3 mil-mb-20">
+                            Where we clean
+                        </h2>
+                        <ul className="mil-aic">
+                            {areas.map((area) => (
+                                <li key={area.slug} className="mil-hover-m-4 mil-mr-20 mil-mb-10">
+                                    <Link href={areaPath(area)}>{area.city}</Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
                     <div className="row mil-p-f-60 mil-sm-column-r">
                         <div className="col-lg-6 col-md-6 col-sm-12 mil-column mil-jcb mil-mb-60">
                             {social.length > 0 && (

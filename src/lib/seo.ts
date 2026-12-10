@@ -1,5 +1,16 @@
+import type { Metadata } from 'next';
 import { site, verifiedClaims } from '@/content/site';
 import { CLEANING_OPTIONS, startingPrice } from '@/lib/pricing';
+
+/** Title, description, canonical and share preview for one page. Without openGraph a page would share the home page's preview. */
+export function pageMetadata(title: string, description: string, path: string): Metadata {
+    return {
+        title,
+        description,
+        alternates: { canonical: path },
+        openGraph: { type: 'website', locale: 'en_CA', siteName: site.name, title, description, url: path },
+    };
+}
 
 export function localBusinessJsonLd() {
     const { address } = site;
@@ -73,6 +84,18 @@ export function faqJsonLd(items: { q: string; a: string }[]) {
             name: item.q,
             acceptedAnswer: { '@type': 'Answer', text: item.a },
         })),
+    };
+}
+
+export function areaJsonLd(city: string, path: string) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: `House cleaning in ${city}, BC`,
+        serviceType: 'House cleaning',
+        url: `${site.url}${path}`,
+        provider: { '@id': `${site.url}/#business` },
+        areaServed: { '@type': 'City', name: `${city}, BC` },
     };
 }
 

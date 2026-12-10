@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -6,12 +7,7 @@ import PageHero from '@/components/PageHero';
 import MeetTheTeam from '@/components/MeetTheTeam';
 import { founders, foundersReady, site } from '@/content/site';
 
-export const metadata: Metadata = {
-    title: 'About us',
-    description:
-        'QleanMe is a small Port Moody home cleaning company run by three founders. Here is why we started it and how we work.',
-    alternates: { canonical: '/about' },
-};
+export const metadata: Metadata = pageMetadata('About us', 'QleanMe is a small Port Moody home cleaning company run by three founders. Here is why we started it and how we work.', '/about');
 
 const [visionary, technologist, investor] = founders.map((founder, i) =>
     foundersReady ? founder.name : ['One of us', 'Another', 'The third'][i]

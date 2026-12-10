@@ -1566,3 +1566,23 @@ label.q-service:hover {
     color: var(--q-blue-dark);
     text-decoration: underline;
 }
+
+/* Service-area pages */
+.q-area-service {
+    display: block;
+    height: 100%;
+    color: inherit;
+    transition: transform 0.2s ease;
+}
+.q-area-service:hover {
+    transform: translateY(-0.3rem);
+}
+.q-footer-areas ul {
+    flex-wrap: wrap;
+}
+.q-footer-areas {
+    padding-top: 6rem;
+}
+.q-areas a:hover {
+    text-decoration: underline;
+}

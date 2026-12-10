@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
@@ -7,12 +8,7 @@ import FAQ from '@/components/FAQ';
 import type { FaqItem } from '@/content/faq';
 import { site } from '@/content/site';
 
-export const metadata: Metadata = {
-    title: 'Weekly cleaning plans',
-    description:
-        'Weekly and every-two-weeks home cleaning plans in Metro Vancouver. One monthly price with tax included, the same cleaner when we can.',
-    alternates: { canonical: '/subscription' },
-};
+export const metadata: Metadata = pageMetadata('Weekly cleaning plans', 'Weekly and every-two-weeks home cleaning plans in Metro Vancouver. One monthly price with tax included, the same cleaner when we can.', '/subscription');
 
 const planFaq: FaqItem[] = [
     {

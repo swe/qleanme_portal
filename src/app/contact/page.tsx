@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
@@ -7,11 +8,7 @@ import ContactForm from '@/components/ContactForm';
 import OfficeMap from '@/components/OfficeMap';
 import { site } from '@/content/site';
 
-export const metadata: Metadata = {
-    title: 'Contact',
-    description: `Call ${site.phone.display}, email ${site.email}, or send us a note. QleanMe home cleaning, Port Moody BC.`,
-    alternates: { canonical: '/contact' },
-};
+export const metadata: Metadata = pageMetadata('Contact', `Call ${site.phone.display}, email ${site.email}, or send us a note. QleanMe home cleaning, Port Moody BC.`, '/contact');
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ topic?: string | string[] }> }) {
     const { topic } = await searchParams;

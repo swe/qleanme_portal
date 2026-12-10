@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { site } from '@/content/site';
+import { areaPath, areas } from '@/content/areas';
 
 const routes: { path: string; priority: number; changeFrequency: 'weekly' | 'monthly' | 'yearly' }[] = [
     { path: '/', priority: 1, changeFrequency: 'weekly' },
@@ -15,7 +16,8 @@ const routes: { path: string; priority: number; changeFrequency: 'weekly' | 'mon
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    return routes.map(({ path, priority, changeFrequency }) => ({
+    const areaRoutes = areas.map((area) => ({ path: areaPath(area), priority: 0.8, changeFrequency: 'monthly' as const }));
+    return [...routes, ...areaRoutes].map(({ path, priority, changeFrequency }) => ({
         url: `${site.url}${path === '/' ? '' : path}`,
         changeFrequency,
         priority,
