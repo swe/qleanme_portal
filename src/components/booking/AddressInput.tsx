@@ -115,7 +115,8 @@ export default function AddressInput({ id, value, onChange, onBlur, placeholder,
                         </li>
                     ))}
                     <li role="presentation" className="q-combo-credit">
-                        {source === 'geoapify' ? 'Powered by Geoapify · ' : ''}© OpenStreetMap contributors
+                        {source === 'mapbox' && '© Mapbox · '}
+                        {source === 'geoapify' && 'Powered by Geoapify · '}© OpenStreetMap contributors
                     </li>
                 </ul>
             )}

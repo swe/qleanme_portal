@@ -31,12 +31,16 @@ We won't use your details for marketing emails unless you've said yes, and you c
 Only the people and services we need to do the job:
 
 - **the cleaners assigned to your booking**, who see your name, address, access notes and what's booked
-- **Stripe**, to process payments
-- **Twilio**, if we text you a verification code
-- **Telegram**, which our team uses to receive new bookings and messages internally
-- **tawk.to**, if you use the live chat
-- **Geoapify and OpenStreetMap (Nominatim)**, which receive the address you type so we can suggest matches; they don't get your name or contact details
-- **our hosting provider**, which stores the website and its logs
+- **[Stripe](https://stripe.com/privacy)**, to take card payments and send your receipt
+- **[Twilio](https://www.twilio.com/en-us/legal/privacy)** (Twilio Verify), which receives your phone number to text you a verification code
+- **[Telegram](https://telegram.org/privacy)**, which our team uses to receive new bookings and contact-form messages internally
+- **[tawk.to](https://www.tawk.to/privacy-policy/)**, if you open the live chat
+- **[Mapbox](https://www.mapbox.com/legal/privacy)**, and as backups **[Geoapify](https://www.geoapify.com/privacy-policy/)** and **[OpenStreetMap's Nominatim](https://osmfoundation.org/wiki/Privacy_Policy)**, which receive the address you type so we can suggest matches. The request comes from our server, so they don't get your name, contact details or IP address
+- **[OpenStreetMap](https://osmfoundation.org/wiki/Privacy_Policy)**, which shows the map on our contact page and receives your IP address when it loads
+- **Google Maps**, only if you click "Directions" on our contact page
+- **[Vercel](https://vercel.com/legal/privacy-policy)**, which hosts the website and keeps its logs
+
+Our fonts and icons are stored on our own site, so loading a page doesn't contact Google Fonts or any other font service.
 
 Some of these companies store data outside Canada, including in the United States. When that happens, your information may be accessible to authorities in that country under its laws.
 

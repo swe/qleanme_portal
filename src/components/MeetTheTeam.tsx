@@ -23,8 +23,8 @@ export default function MeetTheTeam({ number }: { number?: string }) {
                     The three of us
                 </SectionTitle>
                 <p className="mil-fs-20 mil-lh-160 mil-mb-60 q-measure">
-                    QleanMe is small on purpose. There are three founders and you can reach any of us. Here&apos;s who
-                    does what.
+                    QleanMe is run by Workbelt Automation Inc., and it&apos;s small on purpose. There are three founders,
+                    and you can reach any of us.
                 </p>
                 <div className="row">
                     {founders.map((founder) => (
@@ -44,8 +44,7 @@ export default function MeetTheTeam({ number }: { number?: string }) {
                                 </div>
                                 <p className="q-founder-role">{founder.role}</p>
                                 <h3 className="mil-fs-28 mil-lh-120 mil-mb-15">{founder.name}</h3>
-                                <p className="mil-fs-18 mil-fw-600 mil-mb-20">{founder.focus}</p>
-                                <p className="mil-fs-18 mil-lh-160 q-muted">{founder.note}</p>
+                                {founder.bio && <p className="mil-fs-18 mil-lh-160 q-muted">{founder.bio}</p>}
                             </article>
                         </div>
                     ))}

@@ -936,10 +936,23 @@ body.q-modal-open {
     font-size: 16px;
     color: var(--q-dark);
 }
+.q-bk-field select {
+    width: 100%;
+    min-height: 5.6rem;
+    padding: 1.4rem 4.8rem 1.4rem 1.8rem;
+    border-radius: 1.2rem;
+    border: 0.2rem solid transparent;
+    background-color: var(--q-light);
+    font: inherit;
+    font-size: 16px;
+    color: var(--q-dark);
+    cursor: pointer;
+}
 .q-bk-field input:focus,
-.q-bk-field textarea:focus {
+.q-bk-field textarea:focus,
+.q-bk-field select:focus {
     border-color: var(--q-blue);
-    background: #fff;
+    background-color: #fff;
     outline: none;
 }
 .q-bk-field [aria-invalid="true"] {
@@ -1284,7 +1297,7 @@ body.q-modal-open {
     font-size: 2rem;
 }
 .q-calc-rooms .q-bk-stepper .mil-room-btn:not(:disabled):hover {
-    background: var(--q-blue-dark);
+    background: #24479a;
 }
 .q-calc-rooms .q-bk-stepper .mil-room-count {
     min-width: 3.6rem;
@@ -1733,4 +1746,25 @@ li > a.mil-a-2,
     .mil-bg {
         animation: none;
     }
+}
+
+/* Blue buttons go clearly darker on hover instead of the template's faint brightness change */
+.mil-btn.mil-bg-a-2,
+.q-header-call {
+    transition: background-color 0.2s ease-in-out;
+}
+.mil-btn.mil-bg-a-2:hover,
+.mil-btn.mil-bg-a-2:focus-visible {
+    background-color: #24479a !important;
+    filter: none;
+}
+@media (max-width: 576px) {
+    .q-header-call:hover {
+        background: #24479a;
+    }
+}
+
+/* Text links in page content underline on hover. Header and footer sit outside <main>, so they keep their own hover styles. */
+main a:not(.mil-btn):not(.q-skip-link):not(.mil-logo):not([class*="-card"]):hover {
+    text-decoration: underline;
 }

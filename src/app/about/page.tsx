@@ -5,14 +5,12 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
 import MeetTheTeam from '@/components/MeetTheTeam';
-import { founders, foundersReady, site } from '@/content/site';
+import { founders, site } from '@/content/site';
 import Icon from '@/components/icons/Icon';
 
 export const metadata: Metadata = pageMetadata('About us', 'QleanMe is a small Port Moody home cleaning company run by three founders. Here is why we started it and how we work.', '/about');
 
-const [visionary, technologist, investor] = founders.map((founder, i) =>
-    foundersReady ? founder.name : ['One of us', 'Another', 'The third'][i]
-);
+const founderName = (id: string) => founders.find((founder) => founder.id === id)?.name;
 
 export default function AboutPage() {
     return (
@@ -44,20 +42,19 @@ export default function AboutPage() {
 
                                     <h2>Who does what</h2>
                                     <p>
-                                        <strong>{visionary}</strong> decides what &quot;clean&quot; means here. That
-                                        sounds vague until you see the checklist, which is long, and specific about
-                                        things like the top of the fridge.
+                                        <strong>{founderName('visionary')}</strong> has spent over twenty years in banking,
+                                        running businesses and managing them. He leads product: what we offer, how a booking
+                                        works, and what happens when something goes wrong.
                                     </p>
                                     <p>
-                                        <strong>{technologist}</strong> built the booking system and the price
-                                        calculator, so you can see what it costs without calling anyone. If something on
-                                        the site doesn&apos;t work, it goes straight to them.
+                                        <strong>{founderName('investor')}</strong> is our co-founder from the venture capital
+                                        side. He keeps an eye on the numbers, so the prices stay fair for you and the business
+                                        stays around.
                                     </p>
                                     <p>
-                                        <strong>{investor}</strong> has spent years backing service businesses and
-                                        watching which ones last. The answer is usually boring: fair prices, cleaners who
-                                        are paid properly, and not growing faster than the team can handle. That&apos;s
-                                        the plan here too.
+                                        <strong>{founderName('technology')}</strong> comes from cybersecurity and engineering.
+                                        He builds the tools behind QleanMe, including this site and the booking system, so
+                                        you can see the price and book without calling anyone.
                                     </p>
 
                                     <blockquote>

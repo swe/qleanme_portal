@@ -57,6 +57,20 @@ Apart from what's in section 7, our total responsibility for any booking is limi
 
 These terms are governed by the laws of British Columbia and of Canada. If we can't sort out a disagreement between us, it will be handled in BC.
 
+## 12. Services we use
+
+We run QleanMe with a few outside services. Their own terms apply when you use them directly:
+
+- **Stripe** takes card payments. At checkout you're on Stripe's page, under [Stripe's terms](https://stripe.com/legal/consumer).
+- **Twilio** texts verification codes to your phone. Your carrier's usual message rates may apply.
+- **tawk.to** runs the live chat, if you open it.
+- **Mapbox**, with **Geoapify** and **OpenStreetMap** as backups, suggest addresses as you type. The suggestions can be wrong or out of date, so check the address before you book. We clean the address you confirm.
+- **OpenStreetMap** shows the map on our contact page, and **Google Maps** opens if you ask for directions.
+- **Telegram** is how our team receives your booking and messages internally.
+- **Vercel** hosts the website.
+
+Our [Privacy Policy](/privacy) explains what each of them receives about you.
+
 ## Contact
 
 Workbelt Automation Inc. (operating as QleanMe)

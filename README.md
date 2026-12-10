@@ -29,7 +29,7 @@ The end-to-end tests mock Stripe, Telegram, SMS and address lookups, so they nev
 | Payments | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Checkout shows "call us" instead |
 | Leads and paid orders to Telegram | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TELEGRAM_TOPIC_ID` | Contact form shows the email address instead |
 | SMS check before payment | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID`, `VERIFICATION_TOKEN_SECRET` | Step is skipped |
-| Address suggestions | `GEOAPIFY_API_KEY` | Falls back to Nominatim, which matches whole words only |
+| Address suggestions | `MAPBOX_ACCESS_TOKEN`, optional backup `GEOAPIFY_API_KEY` | Falls back to Nominatim, which matches whole words only |
 | Live chat | `NEXT_PUBLIC_TAWK_CHAT_URL` | Uses the default Tawk link |
 
 ### Map and address search
@@ -38,14 +38,15 @@ The contact page shows an embedded OpenStreetMap map. It needs no key.
 
 The booking form suggests addresses as you type, through `/api/address/suggest`, which runs on our server so the key never reaches the browser:
 
-- **With `GEOAPIFY_API_KEY`:** uses [Geoapify](https://myprojects.geoapify.com)'s autocomplete (OpenStreetMap data), which matches half-typed words and adds the postal code. Only British Columbia addresses are shown, with Metro Vancouver first. The free plan covers 3,000 lookups a day and asks for the "Powered by Geoapify" credit shown under the suggestions.
-- **No key, or Geoapify is down:** uses the public Nominatim server, limited to Metro Vancouver. Its rules allow one request a second, so the server queues and caches lookups. It only matches complete words.
+- **With `MAPBOX_ACCESS_TOKEN`:** uses the [Mapbox Geocoding API](https://docs.mapbox.com/api/search/geocode/) (v6), which matches half-typed words and adds the postal code. Only British Columbia addresses are shown, with Metro Vancouver first. Mapbox requires the "© Mapbox" credit shown under the suggestions.
+- **With `GEOAPIFY_API_KEY`:** used if Mapbox isn't set up, fails or finds nothing. [Geoapify](https://myprojects.geoapify.com)'s autocomplete works the same way. The free plan covers 3,000 lookups a day and asks for the "Powered by Geoapify" credit.
+- **No key, or both are down:** uses the public Nominatim server, limited to Metro Vancouver. Its rules allow one request a second, so the server queues and caches lookups. It only matches complete words.
 
-Neither service knows apartment numbers, so the unit has its own field, shown for apartments and townhouses. It's required for an apartment or condo and optional for a townhouse. If a customer types the unit into the address anyway ("Apt 304, 1000 Beach Ave", "1000 Beach Ave #304", "304-1000 Beach"), `src/lib/address.ts` moves it into the Unit field and the building is looked up without it. Stripe, Telegram and the receipt get the full address as Canada Post writes it ("304-1000 Beach Avenue, Vancouver, BC V6E 4M2"), and Telegram also lists the unit on its own line.
+None of these services knows apartment numbers, so the unit has its own field, shown for apartments and townhouses. It's required for an apartment or condo and optional for a townhouse. If a customer types the unit into the address anyway ("Apt 304, 1000 Beach Ave", "1000 Beach Ave #304", "304-1000 Beach"), `src/lib/address.ts` moves it into the Unit field and the building is looked up without it. Stripe, Telegram and the receipt get the full address as Canada Post writes it ("304-1000 Beach Avenue, Vancouver, BC V6E 4M2"), and Telegram also lists the unit on its own line.
 
 ## Before launch
 
-- Founder names, photos and bios in `site.ts` (currently `[Founder 1 name]` and so on). The founders section stays hidden until all three have real names.
+- Founder photos (`photo` in `site.ts`; cards show initials until then) and Vlad's bio.
 - Add real reviews to `reviews` in `site.ts`, each with the customer's permission and a link to where they posted it. Until then the home page says plainly that we're new.
 - Turn on `verifiedClaims` (insurance, WorkSafeBC, background checks) only once you can show proof. The FAQ adds those answers automatically.
 - Confirm weekly plan prices and rules in `plans.ts`.
@@ -53,7 +54,7 @@ Neither service knows apartment numbers, so the unit has its own field, shown fo
 
 ## Going live
 
-1. In Vercel, import the GitHub repo. Set every variable from `.env.example` for Production (live Stripe keys) and Preview (Stripe test keys). Leave `GEOAPIFY_API_KEY` out of git; it only belongs in Vercel and `.env.local`.
+1. In Vercel, import the GitHub repo. Set every variable from `.env.example` for Production (live Stripe keys) and Preview (Stripe test keys). Keep `MAPBOX_ACCESS_TOKEN` and `GEOAPIFY_API_KEY` out of git; they only belong in Vercel and `.env.local`.
 2. Add the `qlean.me` domain and set `NEXT_PUBLIC_SITE_URL=https://qlean.me`.
 3. In Stripe (live mode), add a webhook to `https://qlean.me/api/stripe/webhook` for `checkout.session.completed` and copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
 4. Smoke test on production: book the cheapest clean with a real card, check the Telegram message and the receipt, then refund it in Stripe.

@@ -67,39 +67,31 @@ export interface Founder {
     name: string;
     role: string;
     photo: string | null;
-    /** One line, shown on the card. */
-    focus: string;
-    /** A short paragraph in their own voice. Draft; the founder should rewrite it. */
-    note: string;
+    /** Their own bio, as they wrote it. Leave empty until they send one. */
+    bio: string;
 }
 
 export const founders: Founder[] = [
     {
         id: 'visionary',
-        name: '[Founder 1 name]',
-        role: 'Co-founder, the visionary',
+        name: 'Andrew Chuvashev',
+        role: 'Co-founder, product',
         photo: null,
-        focus: 'Decides what "clean" means here, and doesn\'t let it slide.',
-        note:
-            'I started QleanMe after one too many bad experiences hiring cleaners myself. The quote changed on the day, the bathroom got a quick wipe, nobody followed up. I wanted a company I\'d actually trust with my own keys. So I spend my time on the small stuff: what the checklist says, how the team is trained, what happens when someone isn\'t happy.',
-    },
-    {
-        id: 'technology',
-        name: '[Founder 2 name]',
-        role: 'Co-founder, technology',
-        photo: null,
-        focus: 'Built the price calculator and the booking system.',
-        note:
-            'Getting a cleaning quote shouldn\'t mean three phone calls and a callback that never comes. I built the calculator so you can see the real price for your place in under a minute, pick a time and be done. If something on the site is confusing or broken, that\'s on me, and I want to hear about it.',
+        bio: 'With over two decades of experience in banking, entrepreneurship, and business management, combined with a lifelong passion for creativity, Andrew understands the gap between how businesses are supposed to work and how they actually do. At Workbelt, he leads product development, bringing both discipline and imagination to solving everyday business problems. He believes technology should help people run their businesses, not become another thing they have to manage.',
     },
     {
         id: 'investor',
-        name: '[Founder 3 name]',
+        name: 'Vlad Ayukaev',
         role: 'Co-founder, venture capital',
         photo: null,
-        focus: 'Makes sure the numbers work for customers and for cleaners.',
-        note:
-            'I\'ve looked at a lot of service businesses, and the ones that last pay their people properly and don\'t play games with pricing. That\'s the deal here. We price honestly, we pay our cleaners fairly, and we grow at a pace that doesn\'t break either of those.',
+        bio: '',
+    },
+    {
+        id: 'technology',
+        name: 'Ivan Aleksandrov',
+        role: 'Co-founder, technology',
+        photo: null,
+        bio: 'With a background in cybersecurity, engineering, and business operations, Ivan is passionate about making technology practical and purposeful. At Workbelt, he focuses on understanding how businesses actually operate, identifying everyday inefficiencies, and building solutions that make running a business easier. He believes technology should adapt to people, not the other way around.',
     },
 ];
 

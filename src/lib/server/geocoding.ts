@@ -9,11 +9,12 @@ import { parseUnit } from '@/lib/address';
  * the customer typed, look up the building, and hand the unit back separately
  * for the form's Unit field.
  *
- * With GEOAPIFY_API_KEY set we use Geoapify's autocomplete, which matches
- * half-typed words and returns postal codes. Without it, or if Geoapify
- * fails, we use the public Nominatim server bounded to Metro Vancouver. Its
- * usage policy allows at most one request per second and asks for caching
- * and an identifying User-Agent. It only matches whole words.
+ * Providers, in order, each used only if the one before is missing or fails:
+ * Mapbox (MAPBOX_ACCESS_TOKEN), Geoapify (GEOAPIFY_API_KEY), then the public
+ * Nominatim server bounded to Metro Vancouver. Mapbox and Geoapify match
+ * half-typed words and return postal codes. Nominatim's usage policy allows at
+ * most one request per second and asks for caching and an identifying
+ * User-Agent, and it only matches whole words.
  */
 
 export interface AddressSuggestion {
@@ -24,7 +25,7 @@ export interface AddressSuggestion {
     unit: string | null;
 }
 
-export type AddressSource = 'geoapify' | 'osm';
+export type AddressSource = 'mapbox' | 'geoapify' | 'osm';
 
 interface Lookup {
     suggestions: AddressSuggestion[];
@@ -83,6 +84,51 @@ function toSuggestion(place: Place, typedUnit: string | null): AddressSuggestion
         city,
         unit,
     };
+}
+
+interface MapboxContext {
+    address?: { address_number?: string; street_name?: string };
+    street?: { name?: string };
+    postcode?: { name?: string };
+    place?: { name?: string };
+    locality?: { name?: string };
+    district?: { name?: string };
+    region?: { region_code?: string };
+}
+
+async function fromMapbox(street: string, unit: string | null, token: string): Promise<AddressSuggestion[]> {
+    const params = new URLSearchParams({
+        q: street,
+        country: 'ca',
+        bbox: BC_RECT,
+        proximity: `${LNG},${LAT}`,
+        types: 'address',
+        autocomplete: 'true',
+        language: 'en',
+        limit: '10',
+        access_token: token,
+    });
+    const response = await fetch(`https://api.mapbox.com/search/geocode/v6/forward?${params}`, {
+        headers: { Referer: site.url },
+        signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) throw new Error(`Mapbox geocoding failed: ${response.status}`);
+    const data: { features?: { properties?: { context?: MapboxContext } }[] } = await response.json();
+    const results = (data.features ?? [])
+        .map((f) => f.properties?.context ?? {})
+        .filter((c) => c.region?.region_code === 'BC' && (c.address?.street_name ?? c.street?.name));
+    const isMetro = (c: MapboxContext) => c.district?.name === 'Metro Vancouver Regional District';
+    return [...results.filter(isMetro), ...results.filter((c) => !isMetro(c))].map((c) =>
+        toSuggestion(
+            {
+                civic: c.address?.address_number,
+                street: c.address?.street_name ?? c.street?.name,
+                city: c.place?.name ?? c.locality?.name,
+                postcode: c.postcode?.name,
+            },
+            unit,
+        ),
+    );
 }
 
 interface GeoapifyResult {
@@ -183,19 +229,25 @@ export async function suggestAddresses(query: string): Promise<Lookup> {
     if (hit && Date.now() - hit.at < CACHE_TTL) return hit.value;
 
     const { unit, street } = parseUnit(query);
-    const apiKey = process.env.GEOAPIFY_API_KEY?.trim();
-    let results: AddressSuggestion[] | null = null;
-    let source: AddressSource = 'geoapify';
-    if (apiKey) {
+    const mapboxToken = process.env.MAPBOX_ACCESS_TOKEN?.trim();
+    const geoapifyKey = process.env.GEOAPIFY_API_KEY?.trim();
+    const providers: [AddressSource, (() => Promise<AddressSuggestion[]>) | null][] = [
+        ['mapbox', mapboxToken ? () => fromMapbox(street, unit, mapboxToken) : null],
+        ['geoapify', geoapifyKey ? () => fromGeoapify(street, unit, geoapifyKey) : null],
+        ['osm', () => fromNominatim(street, unit)],
+    ];
+    let results: AddressSuggestion[] = [];
+    let source: AddressSource = 'osm';
+    for (const [name, lookup] of providers) {
+        if (!lookup) continue;
         try {
-            results = await fromGeoapify(street, unit, apiKey);
+            results = await lookup();
+            source = name;
+            if (results.length) break;
         } catch (error) {
-            console.error('Geoapify failed, falling back to Nominatim', error);
+            if (name === 'osm') throw error;
+            console.error(`${name} address lookup failed, trying the next provider`, error);
         }
-    }
-    if (!results?.length) {
-        results = await fromNominatim(street, unit);
-        source = 'osm';
     }
 
     const value = { suggestions: dedupe(results).slice(0, MAX_RESULTS), source };
