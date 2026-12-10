@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { site } from '@/content/site';
 import { formatCad, startingPrice } from '@/lib/pricing';
 import DiscountPopup from './DiscountPopup';
+import Icon from '@/components/icons/Icon';
 
 const DISCOUNT_DISMISSED_KEY = 'qleanme:discount-dismissed';
 const DISCOUNT_DELAY_MS = 15_000;
@@ -114,10 +115,10 @@ export default function Hero() {
                             <div className="q-hero-actions">
                                 <Link href="#booking" className="mil-btn mil-lg mil-bg-a-1 mil-br-xl mil-hover-bri-105 mil-icon-btn">
                                     <span>See your price</span>
-                                    <i className="fa-solid fa-arrow-down mil-bg-m-1 mil-a-1" aria-hidden="true"></i>
+                                    <Icon name="arrow-down" className="mil-bg-m-1 mil-a-1" />
                                 </Link>
                                 <a href={site.phone.href} className="mil-btn mil-lg mil-bg-m-4 mil-br-xl mil-hover-bri-105 q-btn-ghost">
-                                    <i className="fa-solid fa-phone" aria-hidden="true"></i>
+                                    <Icon name="phone" />
                                     <span>Call {site.phone.display}</span>
                                 </a>
                             </div>

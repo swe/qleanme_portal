@@ -20,6 +20,10 @@ const contentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // Most visitors are first-timers on phones, so one fewer render-blocking request beats a cached stylesheet.
+    inlineCss: true,
+  },
   // Lets phones on the same Wi-Fi open the dev server by the computer's local IP.
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.*.*.*", "*.local"],
   images: {

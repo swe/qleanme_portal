@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Icon from '@/components/icons/Icon';
 
 export default function NotFound() {
     return (
@@ -16,7 +17,7 @@ export default function NotFound() {
                         <div className="mil-payment-buttons">
                             <Link href="/" className="mil-btn mil-bg-a-1 mil-icon-btn mil-br-xl mil-hover-bri-105">
                                 Home page
-                                <i className="fa-solid fa-arrow-right mil-bg-m-1 mil-a-1" aria-hidden="true"></i>
+                                <Icon name="arrow-right" className="mil-bg-m-1 mil-a-1" />
                             </Link>
                             <Link href="/#booking" className="mil-btn mil-bg-m-3 mil-br-xl mil-hover-bri-105">
                                 See your price

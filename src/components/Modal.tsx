@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
+import Icon from '@/components/icons/Icon';
 
 interface ModalProps {
     isOpen: boolean;
@@ -90,7 +91,7 @@ export default function Modal({
                 tabIndex={-1}
             >
                 <button type="button" className="q-modal-close" onClick={onClose} disabled={closeDisabled} aria-label="Close">
-                    <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                    <Icon name="xmark" />
                 </button>
                 {children}
             </div>

@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
 import MeetTheTeam from '@/components/MeetTheTeam';
 import { founders, foundersReady, site } from '@/content/site';
+import Icon from '@/components/icons/Icon';
 
 export const metadata: Metadata = pageMetadata('About us', 'QleanMe is a small Port Moody home cleaning company run by three founders. Here is why we started it and how we work.', '/about');
 
@@ -99,7 +100,7 @@ export default function AboutPage() {
                                     <div className="mil-sidebar-card mil-mb-15 mil-bg-a-2">
                                         <h2 className="mil-fs-24 mil-m-4 mil-mb-30">Want to talk first?</h2>
                                         <Link href="/contact" className="mil-link mil-m-4">
-                                            Get in touch <i className="fa-solid fa-arrow-right mil-bg-a-1 mil-m-1" aria-hidden="true"></i>
+                                            Get in touch <Icon name="arrow-right" className="mil-bg-a-1 mil-m-1" />
                                         </Link>
                                     </div>
                                 </div>

@@ -5,6 +5,7 @@ import { getStripe } from '@/lib/server/stripe';
 import { formatCad } from '@/lib/pricing';
 import { cleaningLabel, formatServiceDate } from '@/lib/orderSummary';
 import { site } from '@/content/site';
+import Icon from '@/components/icons/Icon';
 
 export const metadata: Metadata = {
     title: 'Booking confirmed',
@@ -36,7 +37,7 @@ function HomeButton() {
     return (
         <Link href="/" className="mil-btn mil-bg-a-1 mil-icon-btn mil-br-xl mil-hover-bri-105">
             Back to the home page
-            <i className="fa-solid fa-arrow-right mil-bg-m-1 mil-a-1" aria-hidden="true"></i>
+            <Icon name="arrow-right" className="mil-bg-m-1 mil-a-1" />
         </Link>
     );
 }
@@ -81,7 +82,7 @@ function Confirmed({ result }: { result: { kind: 'paid' | 'processing'; session:
         <>
             <div className="mil-payment-icon-wrapper mil-success">
                 <div className="mil-payment-icon-circle">
-                    <i className="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <Icon name="circle-check" />
                 </div>
                 <div className="mil-payment-icon-bg"></div>
             </div>

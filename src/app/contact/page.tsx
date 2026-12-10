@@ -7,6 +7,7 @@ import SectionTitle from '@/components/SectionTitle';
 import ContactForm from '@/components/ContactForm';
 import OfficeMap from '@/components/OfficeMap';
 import { site } from '@/content/site';
+import Icon from '@/components/icons/Icon';
 
 export const metadata: Metadata = pageMetadata('Contact', `Call ${site.phone.display}, email ${site.email}, or send us a note. QleanMe home cleaning, Port Moody BC.`, '/contact');
 
@@ -53,19 +54,19 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                         <div className="mil-features mil-bg-m-4 mil-br-md">
                             <div className="row">
                                 <div className="col-lg-4 mil-tac mil-mb-60">
-                                    <i className="fa-solid fa-phone q-contact-icon" aria-hidden="true"></i>
+                                    <Icon name="phone" className="q-contact-icon" />
                                     <h3 className="mil-fs-30 mil-mb-20 mil-lh-110">Call</h3>
                                     <a href={site.phone.href} className="mil-fs-20 mil-a-2">{site.phone.display}</a>
                                     <p className="q-note mil-mt-15">{site.phone.note}. {site.hours}</p>
                                 </div>
                                 <div className="col-lg-4 mil-tac mil-mb-60">
-                                    <i className="fa-solid fa-envelope q-contact-icon" aria-hidden="true"></i>
+                                    <Icon name="envelope" className="q-contact-icon" />
                                     <h3 className="mil-fs-30 mil-mb-20 mil-lh-110">Email</h3>
                                     <a href={`mailto:${site.email}`} className="mil-fs-20 mil-a-2">{site.email}</a>
                                     <p className="q-note mil-mt-15">We reply the same day, usually sooner.</p>
                                 </div>
                                 <div className="col-lg-4 mil-tac mil-mb-60">
-                                    <i className="fa-solid fa-location-dot q-contact-icon" aria-hidden="true"></i>
+                                    <Icon name="location-dot" className="q-contact-icon" />
                                     <h3 className="mil-fs-30 mil-mb-20 mil-lh-110">Office</h3>
                                     <address className="mil-fs-20 mil-lh-160">
                                         {site.address.street}

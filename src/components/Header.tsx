@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
+import Icon from '@/components/icons/Icon';
 
 const SERVICES = [
     { href: "/regular", label: "Regular cleaning" },
@@ -114,12 +115,12 @@ export default function Header() {
 
                     <div className="mil-right mil-jce">
                         <div className="mil-tp-phone mil-aic mil-mr-60 mil-sm-mr-15">
-                            <i className="fa-solid fa-phone mil-icon mil-sm mil-bg-a-2 mil-m-4 mil-mr-15 mil-sm-hidden" aria-hidden="true"></i>
+                            <Icon name="phone" className="mil-icon mil-sm mil-bg-a-2 mil-m-4 mil-mr-15 mil-sm-hidden" />
                             <a href={site.phone.href} className="mil-fw-600 q-header-phone">
                                 {site.phone.display}
                             </a>
                             <a href={site.phone.href} className="q-header-call" aria-label={`Call ${site.phone.display}`}>
-                                <i className="fa-solid fa-phone" aria-hidden="true"></i>
+                                <Icon name="phone" />
                             </a>
                         </div>
                         <Link
@@ -127,7 +128,7 @@ export default function Header() {
                             className="mil-btn mil-lg mil-bg-a-1 mil-br-xl mil-hover-bri-105 mil-icon-btn mil-hover-scale mil-md-hidden"
                         >
                             <span>See your price</span>
-                            <i className="fa-solid fa-wand-magic-sparkles mil-bg-m-1 mil-a-1" aria-hidden="true"></i>
+                            <Icon name="wand-magic-sparkles" className="mil-bg-m-1 mil-a-1" />
                         </Link>
                         <button
                             ref={menuButtonRef}

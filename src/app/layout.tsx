@@ -1,9 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit, Monoton } from "next/font/google";
-import "@fortawesome/fontawesome-free/css/fontawesome.min.css";
-import "@fortawesome/fontawesome-free/css/solid.min.css";
-import "@fortawesome/fontawesome-free/css/regular.min.css";
-import "@fortawesome/fontawesome-free/css/brands.min.css";
 import "../styles/MilAdditions.css";
 import "./globals.css";
 import "../styles/BootstrapGrid.css";

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { site } from '@/content/site';
 import TawkChat from './TawkChat';
+import Icon from '@/components/icons/Icon';
 
 export default function RightButtons() {
     const pathname = usePathname();
@@ -26,7 +27,10 @@ export default function RightButtons() {
     useEffect(() => {
         const booking = document.getElementById('booking');
         if (!booking) return;
-        const observer = new IntersectionObserver(([entry]) => setOverBooking(entry.isIntersecting));
+        const observer = new IntersectionObserver(([entry]) => {
+            setOverBooking(entry.isIntersecting);
+            if (entry.isIntersecting && window.matchMedia('(max-width: 992px)').matches) setChatOpen(false);
+        });
         observer.observe(booking);
         return () => observer.disconnect();
     }, [pathname]);
@@ -59,7 +63,7 @@ export default function RightButtons() {
                     tabIndex={scrolled ? 0 : -1}
                     onClick={() => window.scrollTo({ top: 0 })}
                 >
-                    <i className="fa-solid fa-arrow-up" aria-hidden="true"></i>
+                    <Icon name="arrow-up" />
                 </button>
                 {site.chatUrl && (
                     <button

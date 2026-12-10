@@ -1,5 +1,8 @@
 import { z } from 'zod';
 
+// Our CSP blocks eval, so stop zod probing for it (the probe logs a CSP violation in the browser).
+z.config({ jitless: true });
+
 export type PropertyType = 'apartment' | 'house' | 'townhouse';
 export type CleaningId = 'regular' | 'deep' | 'move';
 export type AddonId = 'windows' | 'appliances' | 'pet';

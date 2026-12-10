@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { site } from '@/content/site';
+import Icon from '@/components/icons/Icon';
 
 export const metadata: Metadata = {
     title: 'Payment cancelled',
@@ -14,7 +15,7 @@ export default function PaymentCancelPage() {
                 <div className="mil-payment-content mil-animated">
                     <div className="mil-payment-icon-wrapper mil-cancel">
                         <div className="mil-payment-icon-circle">
-                            <i className="fa-solid fa-circle-xmark" aria-hidden="true"></i>
+                            <Icon name="circle-xmark" />
                         </div>
                         <div className="mil-payment-icon-bg"></div>
                     </div>
@@ -27,7 +28,7 @@ export default function PaymentCancelPage() {
                     <div className="mil-payment-buttons">
                         <Link href="/#booking" className="mil-btn mil-bg-a-1 mil-icon-btn mil-br-xl mil-hover-bri-105">
                             Try booking again
-                            <i className="fa-solid fa-arrow-right mil-bg-m-1 mil-a-1" aria-hidden="true"></i>
+                            <Icon name="arrow-right" className="mil-bg-m-1 mil-a-1" />
                         </Link>
                         <Link href="/contact" className="mil-btn mil-bg-m-3 mil-br-xl mil-hover-bri-105">
                             Ask us a question

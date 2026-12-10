@@ -3,11 +3,12 @@ import Image from 'next/image';
 import { site } from '@/content/site';
 import { areaPath, areas } from '@/content/areas';
 import FooterVideo from './FooterVideo';
+import Icon from '@/components/icons/Icon';
 
 const SOCIAL = [
-    { key: 'instagram', label: 'Instagram', icon: 'fa-brands fa-instagram' },
-    { key: 'facebook', label: 'Facebook', icon: 'fa-brands fa-facebook' },
-    { key: 'tiktok', label: 'TikTok', icon: 'fa-brands fa-tiktok' },
+    { key: 'instagram', label: 'Instagram', icon: 'instagram' },
+    { key: 'facebook', label: 'Facebook', icon: 'facebook' },
+    { key: 'tiktok', label: 'TikTok', icon: 'tiktok' },
 ] as const;
 
 export default function Footer() {
@@ -29,7 +30,7 @@ export default function Footer() {
                             <p className="mil-fs-18 mil-lh-160 mil-mb-30 q-footer-blurb">Home cleaning across Metro Vancouver.</p>
                             <Link href="/#booking" className="mil-btn mil-bg-a-1 mil-br-xl mil-hover-bri-105 mil-icon-btn">
                                 See your price
-                                <i className="fa-solid fa-arrow-right mil-bg-m-1 mil-a-1" aria-hidden="true"></i>
+                                <Icon name="arrow-right" className="mil-bg-m-1 mil-a-1" />
                             </Link>
                         </div>
                         <div className="col-lg-6 col-md-6 col-sm-12 mil-mb-60">
@@ -73,7 +74,7 @@ export default function Footer() {
                                     {social.map((s) => (
                                         <li key={s.key} className="mil-mr-20 mil-fs-20 mil-m-3">
                                             <a href={site.social[s.key]} target="_blank" rel="noopener noreferrer" className="mil-hover-a-1" aria-label={s.label}>
-                                                <i className={s.icon} aria-hidden="true"></i>
+                                                <Icon name={s.icon} />
                                             </a>
                                         </li>
                                     ))}

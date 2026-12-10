@@ -89,15 +89,12 @@
 
 /* Support button icon (headset / close) */
 .mil-right-buttons-frame .mil-right-buttons .mil-side-btn.mil-support-btn::after {
-  font-family: "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 5 Pro", "Font Awesome 5 Free", sans-serif;
   font-weight: 900;
-  content: "\f590"; /* headset icon (fa-headset) */
   color: #EDCE29;
   display: inline-block;
 }
 
 .mil-right-buttons-frame .mil-right-buttons .mil-side-btn.mil-support-btn.mil-chat-open::after {
-  content: "\f00d"; /* times (x) */
   animation: none;
   font-weight: 900;
   font-size: 2.2rem;

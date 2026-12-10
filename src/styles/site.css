@@ -396,10 +396,12 @@ address {
     background-repeat: no-repeat;
 }
 
-/* Floating buttons step aside for the booking bar on small screens */
+/* On phones the floating buttons would cover the booking controls, so they hide while the form is on screen */
 @media (max-width: 992px) {
     .mil-right-buttons-frame.q-over-booking {
-        bottom: calc(11rem + var(--q-safe-bottom));
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(2rem);
     }
 }
 
@@ -1609,4 +1611,126 @@ li > a.mil-a-2,
     display: inline-block;
     min-height: 24px;
     padding: 0.4rem 0;
+}
+
+/* Inline SVG icons (see components/icons). The wrapper keeps the template's old <i> styling. */
+.q-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    font-style: normal;
+}
+.q-icon svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+    flex: none;
+}
+
+/* Icons that the template drew with the Font Awesome font, now as SVG masks */
+:root {
+    --q-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M201.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 338.7 54.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z'/%3E%3C/svg%3E");
+    --q-icon-circle-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 512a256 256 0 1 1 0-512 256 256 0 1 1 0 512zM374 145.7c-10.7-7.8-25.7-5.4-33.5 5.3L221.1 315.2 169 263.1c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c5 5 11.8 7.5 18.8 7s13.4-4.1 17.5-9.8L379.3 179.2c7.8-10.7 5.4-25.7-5.3-33.5z'/%3E%3C/svg%3E");
+    --q-icon-headset: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M224 64c-79 0-144.7 57.3-157.7 132.7 9.3-3 19.3-4.7 29.7-4.7l16 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-16 0c-53 0-96-43-96-96l0-64C0 100.3 100.3 0 224 0S448 100.3 448 224l0 168.1c0 66.3-53.8 120-120.1 120l-87.9-.1-32 0c-26.5 0-48-21.5-48-48s21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 0 40 0c39.8 0 72-32.2 72-72l0-20.9c-14.1 8.2-30.5 12.8-48 12.8l-16 0c-26.5 0-48-21.5-48-48l0-96c0-26.5 21.5-48 48-48l16 0c10.4 0 20.3 1.6 29.7 4.7-13-75.3-78.6-132.7-157.7-132.7z'/%3E%3C/svg%3E");
+    --q-icon-xmark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath d='M55.1 73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L147.2 256 9.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192.5 301.3 329.9 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.8 256 375.1 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192.5 210.7 55.1 73.4z'/%3E%3C/svg%3E");
+}
+.mil-main-menu ul li:before {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background-color: currentColor;
+    font-family: inherit;
+}
+.mil-main-menu ul li.mil-has-children:after {
+    content: "";
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    background-color: currentColor;
+    -webkit-mask: var(--q-icon-chevron) center / contain no-repeat;
+    mask: var(--q-icon-chevron) center / contain no-repeat;
+    font-family: inherit;
+}
+.mil-check-list li:before {
+    content: "";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.15em;
+    background-color: currentColor;
+    -webkit-mask: var(--q-icon-circle-check) center / contain no-repeat;
+    mask: var(--q-icon-circle-check) center / contain no-repeat;
+    font-family: inherit;
+}
+.mil-right-buttons-frame .mil-right-buttons .mil-side-btn.mil-support-btn::after {
+    content: "";
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    -webkit-mask: var(--q-icon-headset) center / contain no-repeat;
+    mask: var(--q-icon-headset) center / contain no-repeat;
+    font-family: inherit;
+}
+.mil-right-buttons-frame .mil-right-buttons .mil-side-btn.mil-support-btn.mil-chat-open::after {
+    content: "";
+    -webkit-mask-image: var(--q-icon-xmark);
+    mask-image: var(--q-icon-xmark);
+}
+
+/* The template sets html to 6px on phones, which shrinks body copy below 12px. Readable floors for phones: */
+@media (max-width: 992px) {
+    body {
+        font-size: 15px;
+    }
+    .mil-fs-18,
+    .mil-fs-20,
+    .q-hero-intro,
+    .q-prose {
+        font-size: 16px;
+    }
+    .q-prose h1,
+    .q-prose h2 {
+        font-size: 22px;
+    }
+    .q-prose h3 {
+        font-size: 18px;
+    }
+    .mil-fs-16,
+    .mil-main-menu ul li > a,
+    .mil-main-menu ul li.mil-has-children > .q-menu-toggle {
+        font-size: 15px;
+    }
+    .q-note,
+    .q-service-title,
+    .q-areas li,
+    .q-areas li.q-pill-light,
+    .q-calc-airbnb-text,
+    .q-bk-hint,
+    .q-bk-error,
+    .q-tile-control .q-bk-hint,
+    .q-tile-control .q-bk-error,
+    .q-calc-rooms .q-bk-hint,
+    .q-skip-link,
+    .q-chat-notice {
+        font-size: 13px;
+    }
+    .mil-up-text,
+    .mil-btn,
+    .mil-link {
+        font-size: 12px;
+    }
+}
+
+.mil-bg {
+    object-fit: cover;
+}
+.mil-hero-inner {
+    overflow-x: clip;
+}
+@media (prefers-reduced-motion: reduce) {
+    .mil-bg {
+        animation: none;
+    }
 }

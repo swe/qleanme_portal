@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useState, type CSSProperties } from 'react';
+import Icon from '@/components/icons/Icon';
 
 interface BeforeAfterProps {
     before: string;
@@ -27,7 +28,7 @@ export default function BeforeAfter({ before, after, alt, caption }: BeforeAfter
                     After
                 </span>
                 <span className="q-compare-handle" aria-hidden="true">
-                    <i className="fa-solid fa-arrows-left-right"></i>
+                    <Icon name="arrows-left-right" />
                 </span>
                 <input
                     type="range"

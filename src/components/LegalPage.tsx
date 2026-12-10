@@ -6,6 +6,7 @@ import Header from './Header';
 import Footer from './Footer';
 import PageHero from './PageHero';
 import { site } from '@/content/site';
+import Icon from '@/components/icons/Icon';
 
 const LEGAL_LINKS = [
     { href: '/privacy', label: 'Privacy Policy' },
@@ -64,7 +65,7 @@ export default async function LegalPage({ title, file }: LegalPageProps) {
                                         <h2 className="mil-fs-24 mil-m-4 mil-mb-30">Question about any of this?</h2>
                                         <Link href="/contact" className="mil-link mil-m-4 mil-mb-30">
                                             Ask us
-                                            <i className="fa-solid fa-arrow-right mil-bg-a-1 mil-m-1" aria-hidden="true"></i>
+                                            <Icon name="arrow-right" className="mil-bg-a-1 mil-m-1" />
                                         </Link>
                                     </div>
                                 </aside>

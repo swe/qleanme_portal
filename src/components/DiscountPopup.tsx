@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { site } from '@/content/site';
 import { formatPhoneInput } from '@/lib/order';
 import Modal from './Modal';
+import Icon from '@/components/icons/Icon';
 
 interface DiscountPopupProps {
     isOpen: boolean;
@@ -91,21 +92,21 @@ export default function DiscountPopup({ isOpen, onClose }: DiscountPopupProps) {
                             <div className="mil-input-frame">
                                 <label htmlFor="discount-name" className="q-sr-only">Name</label>
                                 <input id="discount-name" type="text" placeholder="Name" className="mil-br-md mil-bg-m-3" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} required minLength={2} />
-                                <i className="fa-regular fa-user mil-a-2" aria-hidden="true"></i>
+                                <Icon name="user" className="mil-a-2" />
                             </div>
                         </div>
                         <div className="col-sm-6 mil-mb-15">
                             <div className="mil-input-frame">
                                 <label htmlFor="discount-email" className="q-sr-only">Email</label>
                                 <input id="discount-email" type="email" placeholder="Email" className="mil-br-md mil-bg-m-3" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-                                <i className="fa-solid fa-at mil-a-2" aria-hidden="true"></i>
+                                <Icon name="at" className="mil-a-2" />
                             </div>
                         </div>
                         <div className="col-12 mil-mb-15">
                             <div className="mil-input-frame">
                                 <label htmlFor="discount-phone" className="q-sr-only">Phone</label>
                                 <input id="discount-phone" type="tel" inputMode="tel" placeholder="Phone, e.g. (604) 555-0123" className="mil-br-md mil-bg-m-3" autoComplete="tel-national" value={phone} onChange={(e) => setPhone(formatPhoneInput(e.target.value))} required />
-                                <i className="fa-solid fa-phone mil-a-2" aria-hidden="true"></i>
+                                <Icon name="phone" className="mil-a-2" />
                             </div>
                         </div>
                         <div className="col-12 q-form-row">
@@ -114,7 +115,7 @@ export default function DiscountPopup({ isOpen, onClose }: DiscountPopupProps) {
                             </p>
                             <button className="mil-btn mil-bg-a-1 mil-icon-btn mil-br-xl mil-hover-bri-105" type="submit" disabled={isSubmitting}>
                                 {isSubmitting ? 'Sending...' : 'Send me the code'}
-                                <i className="fa-solid fa-arrow-right mil-bg-m-1 mil-a-1" aria-hidden="true"></i>
+                                <Icon name="arrow-right" className="mil-bg-m-1 mil-a-1" />
                             </button>
                         </div>
                     </div>

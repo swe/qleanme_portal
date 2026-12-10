@@ -185,9 +185,6 @@ importers:
 
   .:
     dependencies:
-      '@fortawesome/fontawesome-free':
-        specifier: ^7.3.1
-        version: 7.3.1
       jsonwebtoken:
         specifier: ^9.0.3
         version: 9.0.3
@@ -216,6 +213,9 @@ importers:
       '@axe-core/playwright':
         specifier: ^4.14.1
         version: 4.14.1(playwright-core@1.65.2)
+      '@fortawesome/fontawesome-free':
+        specifier: ^7.3.1
+        version: 7.3.1
       '@playwright/test':
         specifier: ^1.65.2
         version: 1.65.2

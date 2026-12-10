@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { faq, type FaqItem } from '@/content/faq';
 import { site } from '@/content/site';
 import SectionTitle from './SectionTitle';
+import Icon from '@/components/icons/Icon';
 
 function Item({ item, open, onToggle, id }: { item: FaqItem; open: boolean; onToggle: () => void; id: string }) {
     return (
@@ -76,7 +77,7 @@ export default function FAQ({ number, items = faq }: { number?: string; items?: 
                     </p>
                     <Link href="/contact" className="mil-btn mil-bg-a-1 mil-icon-btn mil-br-xl mil-hover-bri-105">
                         Ask a question
-                        <i className="fa-solid fa-arrow-right mil-bg-m-1 mil-a-1" aria-hidden="true"></i>
+                        <Icon name="arrow-right" className="mil-bg-m-1 mil-a-1" />
                     </Link>
                 </div>
             </div>

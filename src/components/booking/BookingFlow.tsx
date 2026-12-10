@@ -27,6 +27,7 @@ import VerificationModal from '../VerificationModal';
 import { Field, ServiceTile, Stepper } from './fields';
 import AddressInput, { type AddressPick } from './AddressInput';
 import { fullAddress, parseUnit } from '@/lib/address';
+import Icon from '@/components/icons/Icon';
 
 const STEPS = ['Your clean', 'Your details'] as const;
 const PLACE_FIELDS = ['date', 'time', 'address', 'unit'];
@@ -207,7 +208,7 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                             {i < step ? (
                                 <button type="button" onClick={() => goTo(i)}>
                                     <span className="q-bk-step-num" aria-hidden="true">
-                                        <i className="fa-solid fa-check"></i>
+                                        <Icon name="check" />
                                     </span>
                                     {label}
                                     <span className="q-sr-only"> (done, edit)</span>
@@ -309,7 +310,7 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
 
                             <label className="q-tile q-calc-airbnb" title="Short-term rental (Airbnb, VRBO)">
                                 <input type="checkbox" className="q-sr-only" checked={isAirbnb} onChange={(e) => setIsAirbnb(e.target.checked)} />
-                                <i className="fa-brands fa-airbnb" aria-hidden="true"></i>
+                                <Icon name="airbnb" />
                                 <span className="q-calc-airbnb-text">Short-term rental</span>
                             </label>
 
@@ -400,9 +401,9 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
 
                             <fieldset className="q-tile q-calc-rooms">
                                 <legend className="q-sr-only">Rooms</legend>
-                                <Stepper id="bk-bedrooms" label="Bedrooms" icon="fa-bed" value={bedrooms} min={1} max={ROOMS_MAX} onChange={setBedrooms} />
-                                <Stepper id="bk-bathrooms" label="Bathrooms" icon="fa-toilet" value={bathrooms} min={1} max={ROOMS_MAX} onChange={setBathrooms} />
-                                <Stepper id="bk-other" label="Other rooms" icon="fa-couch" value={otherRooms} min={0} max={ROOMS_MAX} onChange={setOtherRooms} />
+                                <Stepper id="bk-bedrooms" label="Bedrooms" icon="bed" value={bedrooms} min={1} max={ROOMS_MAX} onChange={setBedrooms} />
+                                <Stepper id="bk-bathrooms" label="Bathrooms" icon="toilet" value={bathrooms} min={1} max={ROOMS_MAX} onChange={setBathrooms} />
+                                <Stepper id="bk-other" label="Other rooms" icon="couch" value={otherRooms} min={0} max={ROOMS_MAX} onChange={setOtherRooms} />
                                 <p className="q-bk-hint">Den, office, or a separate dining or family room.</p>
                             </fieldset>
 
@@ -435,7 +436,7 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                 </p>
                                 <button type="submit" className="mil-btn mil-bg-a-2 mil-icon-btn mil-br-xl mil-hover-bri-105 q-calc-next">
                                     <span>Continue</span>
-                                    <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                    <Icon name="arrow-right" />
                                 </button>
                             </div>
                         </div>
@@ -491,7 +492,7 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                         </button>
                                         <button type="submit" className="mil-btn mil-bg-a-1 mil-icon-btn mil-br-xl mil-hover-bri-105 q-bk-next" disabled={submitting}>
                                             {submitting ? 'One moment...' : `Pay ${priceLabel}`}
-                                            <i className="fa-solid fa-lock mil-bg-m-1 mil-a-1" aria-hidden="true"></i>
+                                            <Icon name="lock" className="mil-bg-m-1 mil-a-1" />
                                         </button>
                                     </div>
                                     <p className="q-form-status" role="alert" data-tone={formError ? 'error' : undefined}>

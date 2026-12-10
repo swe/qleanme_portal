@@ -1,6 +1,8 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import Icon from '@/components/icons/Icon';
+import type { IconName } from '@/components/icons/paths';
 
 type ServiceTileProps =
     | { included: true; checked?: never; onChange?: never; children: ReactNode }
@@ -13,7 +15,7 @@ export function ServiceTile({ included, checked, onChange, children }: ServiceTi
                 <span className="q-service-tag">Included</span>
                 <span className="q-service-title">{children}</span>
                 <span className="q-service-check" aria-hidden="true">
-                    <i className="fa-solid fa-check"></i>
+                    <Icon name="check" />
                 </span>
             </div>
         );
@@ -23,7 +25,7 @@ export function ServiceTile({ included, checked, onChange, children }: ServiceTi
             <input className="q-sr-only" type="checkbox" checked={checked} onChange={onChange} />
             <span className="q-service-title">{children}</span>
             <span className="q-service-check" aria-hidden="true">
-                <i className="fa-solid fa-check"></i>
+                <Icon name="check" />
             </span>
         </label>
     );
@@ -32,7 +34,7 @@ export function ServiceTile({ included, checked, onChange, children }: ServiceTi
 interface StepperProps {
     id: string;
     label: string;
-    icon: string;
+    icon: IconName;
     value: number;
     min: number;
     max: number;
@@ -43,7 +45,7 @@ export function Stepper({ id, label, icon, value, min, max, onChange }: StepperP
     return (
         <div className="q-bk-stepper" role="group" aria-labelledby={`${id}-label`}>
             <span id={`${id}-label`} className="q-bk-stepper-label">
-                <i className={`fa-solid ${icon} mil-a-2`} aria-hidden="true"></i>
+                <Icon name={icon} className="mil-a-2" />
                 {label}
             </span>
             <span className="q-bk-stepper-controls">
