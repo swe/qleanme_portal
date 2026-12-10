@@ -964,32 +964,31 @@ body.q-modal-open {
 .q-combo-list {
     position: absolute;
     z-index: 20;
-    top: calc(100% + 0.6rem);
+    top: calc(100% + 0.5rem);
     left: 0;
     right: 0;
+    max-height: 30rem;
+    overflow-y: auto;
     margin: 0;
-    padding: 0.6rem;
+    padding: 0;
     list-style: none;
     background: #fff;
-    border-radius: 1.2rem;
-    box-shadow: 0 1.2rem 3.2rem rgba(24, 26, 31, 0.16);
+    border: 0.1rem solid rgba(135, 146, 164, 0.3);
+    border-radius: 0.8rem;
+    box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.1);
 }
 .q-combo-list li {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    padding: 1.2rem 1.4rem;
-    border-radius: 0.8rem;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 0.1rem solid rgba(135, 146, 164, 0.15);
     cursor: pointer;
-    font-size: 1.6rem;
-}
-.q-combo-list li strong {
+    font-size: 1.5rem;
+    line-height: 1.5;
     color: var(--q-dark);
-    font-weight: 600;
+    overflow-wrap: anywhere;
 }
-.q-combo-list li span {
-    font-size: 1.4rem;
-    color: var(--q-grey);
+.q-combo-list li:last-of-type,
+.q-combo-list li:has(+ .q-combo-credit) {
+    border-bottom: none;
 }
 .q-combo-list li:hover,
 .q-combo-list li.is-active {
@@ -1226,14 +1225,29 @@ body.q-modal-open {
 .q-calc-address {
     z-index: 2;
 }
-.q-calc-unit {
-    display: flex;
-    align-items: center;
-    gap: 1.6rem;
-    flex: 0 0 18rem;
+.q-calc-address-control {
+    transition: flex-basis 0.5s cubic-bezier(0, 0, 0.3642, 1);
 }
-.q-calc-unit .q-tile-label {
-    flex: 0 0 auto;
+.q-calc-extras {
+    display: flex;
+    gap: 1rem;
+    flex: 0 0 24rem;
+    animation: q-extras-in 0.5s cubic-bezier(0, 0, 0.3642, 1) both;
+}
+.q-calc-extras .q-tile-control {
+    flex: 1 1 0;
+}
+@keyframes q-extras-in {
+    from {
+        opacity: 0;
+        flex-basis: 0;
+        transform: translateX(1.5rem);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .q-calc-extras {
+        animation: none;
+    }
 }
 .q-calc-rooms {
     grid-column: 10 / -1;
@@ -1480,13 +1494,14 @@ label.q-service:hover {
     .q-calc-address .q-tile-control {
         flex-basis: 100%;
     }
-    .q-calc-unit {
+    .q-calc-extras {
         flex-basis: 100%;
-        flex-wrap: wrap;
-        gap: 1rem;
     }
-    .q-calc-unit .q-tile-control {
-        flex-basis: 100%;
+    @keyframes q-extras-in {
+        from {
+            opacity: 0;
+            transform: translateY(-0.8rem);
+        }
     }
     .q-calc-area .q-tile-control {
         order: 3;

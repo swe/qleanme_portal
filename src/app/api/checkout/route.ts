@@ -58,6 +58,7 @@ export async function POST(request: NextRequest) {
         phone: order.phone,
         address: fullAddress(order.unit, order.address),
         unit: order.unit,
+        buzzer: order.buzzer,
         notes: order.notes.slice(0, 490),
         total: String(quote.total),
         gst: String(quote.gst),

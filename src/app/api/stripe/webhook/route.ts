@@ -19,6 +19,7 @@ function orderMessage(session: Stripe.Checkout.Session): string {
         `<b>Email:</b> ${e(session.customer_details?.email ?? session.customer_email ?? '')}`,
         `<b>Address:</b> ${e(m.address)}`,
         m.unit ? `<b>Unit:</b> ${e(m.unit)}` : null,
+        m.buzzer ? `<b>Buzzer:</b> ${e(m.buzzer)}` : null,
         m.notes ? `<b>Notes:</b> ${e(m.notes)}` : null,
         '',
         `<b>Paid:</b> ${formatCad(session.amount_total ?? 0)} (incl. ${formatCad(Number(m.gst ?? 0))} GST)`,

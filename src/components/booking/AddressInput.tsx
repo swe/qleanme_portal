@@ -123,8 +123,7 @@ export default function AddressInput({ id, value, onChange, onBlur, placeholder,
                                 choose(s);
                             }}
                         >
-                            <strong>{s.unit && /^\d/.test(s.label) ? `${s.unit}-${s.label}` : s.label}</strong>
-                            {s.detail && <span>{s.detail}</span>}
+                            {[s.unit && /^\d/.test(s.label) ? `${s.unit}-${s.label}` : s.label, s.detail].filter(Boolean).join(', ')}
                         </li>
                     ))}
                     <li role="presentation" className="q-combo-credit">

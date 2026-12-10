@@ -30,10 +30,10 @@ import { fullAddress, parseUnit } from '@/lib/address';
 import Icon from '@/components/icons/Icon';
 
 const STEPS = ['Your clean', 'Your details'] as const;
-const PLACE_FIELDS = ['date', 'time', 'address', 'unit'];
+const PLACE_FIELDS = ['date', 'time', 'address', 'unit', 'buzzer'];
 const MOVE_INCLUDED = ['Inside oven and fridge', 'Inside cabinets and drawers'];
 
-type Details = { name: string; email: string; phone: string; address: string; unit: string; notes: string };
+type Details = { name: string; email: string; phone: string; address: string; unit: string; buzzer: string; notes: string };
 type Errors = Partial<Record<string, string>>;
 
 interface BookingFlowProps {
@@ -54,7 +54,9 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
     const [addons, setAddons] = useState<AddonId[]>([]);
     const [date, setDate] = useState('');
     const [time, setTime] = useState('');
-    const [details, setDetails] = useState<Details>({ name: '', email: '', phone: '', address: '', unit: '', notes: '' });
+    const [details, setDetails] = useState<Details>({ name: '', email: '', phone: '', address: '', unit: '', buzzer: '', notes: '' });
+    /** Unit and buzzer slide in once there's an address: picked from the list, or typed and left. */
+    const [addressSet, setAddressSet] = useState(false);
     const [addressPick, setAddressPick] = useState<AddressPick | null>(null);
     const [errors, setErrors] = useState<Errors>({});
     const [formError, setFormError] = useState('');
@@ -81,7 +83,6 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
         date,
         time: time as OrderInput['time'],
         ...details,
-        unit: propertyType === 'house' ? '' : details.unit,
         requestId: '00000000-0000-4000-8000-000000000000',
     };
 
@@ -125,7 +126,8 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
 
     /** Moves a unit typed into the address ("304-1000 Beach Ave") into the Unit field. */
     function moveTypedUnit() {
-        if (propertyType === 'house' || details.unit) return;
+        if (details.address.trim().length >= 6) setAddressSet(true);
+        if (details.unit) return;
         const parsed = parseUnit(details.address);
         if (!parsed.unit) return;
         setDetails((d) => ({ ...d, address: parsed.street, unit: parsed.unit! }));
@@ -194,7 +196,6 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
         errors.address ??
         (needsNumber ? 'Add the house or building number at the start.' : null) ??
         (outOfArea ? `${addressCity} is outside our usual area. Book anyway and we'll confirm we can get there, or refund you.` : null);
-    const showUnit = propertyType !== 'house';
     const included = cleaning === 'move' ? [...INCLUDED_ITEMS, ...MOVE_INCLUDED] : INCLUDED_ITEMS;
 
     return (
@@ -316,21 +317,22 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                 <span className="q-calc-airbnb-text">Short-term rental</span>
                             </label>
 
-                            <div className={`q-tile q-tile-row q-calc-address${errors.address || errors.unit ? ' is-invalid' : ''}`}>
+                            <div className={`q-tile q-tile-row q-calc-address${addressSet ? ' has-extras' : ''}${errors.address || errors.unit || errors.buzzer ? ' is-invalid' : ''}`}>
                                 <label htmlFor="bk-address" className="q-tile-label">
                                     Address
                                 </label>
-                                <div className="q-tile-control">
+                                <div className="q-tile-control q-calc-address-control">
                                     <AddressInput
                                         id="bk-address"
-                                        placeholder="Street and city"
+                                        placeholder="Start typing your address..."
                                         aria-invalid={Boolean(errors.address)}
                                         aria-describedby={addressHint ? 'bk-address-hint' : undefined}
                                         value={details.address}
                                         onChange={(value, pick) => {
                                             updateDetail('address', value);
                                             setAddressPick(pick);
-                                            if (pick?.unit && showUnit) updateDetail('unit', pick.unit);
+                                            setAddressSet(pick !== null);
+                                            if (pick?.unit) updateDetail('unit', pick.unit);
                                         }}
                                         onBlur={moveTypedUnit}
                                     />
@@ -340,16 +342,16 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                         </span>
                                     )}
                                 </div>
-                                {showUnit && (
-                                    <div className={`q-calc-unit${errors.unit ? ' is-invalid' : ''}`}>
-                                        <label htmlFor="bk-unit" className="q-tile-label">
-                                            Unit
-                                        </label>
-                                        <div className="q-tile-control">
+                                {(addressSet || errors.unit || errors.buzzer) && (
+                                    <div className="q-calc-extras">
+                                        <div className={`q-tile-control${errors.unit ? ' is-invalid' : ''}`}>
+                                            <label htmlFor="bk-unit" className="q-sr-only">
+                                                Unit number
+                                            </label>
                                             <input
                                                 id="bk-unit"
                                                 autoComplete="address-line2"
-                                                placeholder={propertyType === 'apartment' ? 'e.g. 304' : 'If any'}
+                                                placeholder="Unit #"
                                                 maxLength={16}
                                                 aria-invalid={Boolean(errors.unit)}
                                                 aria-describedby={errors.unit ? 'bk-unit-error' : undefined}
@@ -360,6 +362,26 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                             {errors.unit && (
                                                 <span id="bk-unit-error" className="q-bk-error">
                                                     {errors.unit}
+                                                </span>
+                                            )}
+                                        </div>
+                                        <div className={`q-tile-control${errors.buzzer ? ' is-invalid' : ''}`}>
+                                            <label htmlFor="bk-buzzer" className="q-sr-only">
+                                                Buzzer code
+                                            </label>
+                                            <input
+                                                id="bk-buzzer"
+                                                autoComplete="off"
+                                                placeholder="Buzzer"
+                                                maxLength={12}
+                                                aria-invalid={Boolean(errors.buzzer)}
+                                                aria-describedby={errors.buzzer ? 'bk-buzzer-error' : undefined}
+                                                value={details.buzzer}
+                                                onChange={(e) => updateDetail('buzzer', e.target.value)}
+                                            />
+                                            {errors.buzzer && (
+                                                <span id="bk-buzzer-error" className="q-bk-error">
+                                                    {errors.buzzer}
                                                 </span>
                                             )}
                                         </div>
@@ -518,7 +540,10 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                     <p className="q-bk-summary-home">
                                         {formatServiceDate(date)}, {time}
                                     </p>
-                                    <p className="q-bk-summary-home">{fullAddress(order.unit ?? '', details.address)}</p>
+                                    <p className="q-bk-summary-home">
+                                        {fullAddress(order.unit ?? '', details.address)}
+                                        {details.buzzer && `, buzzer ${details.buzzer}`}
+                                    </p>
                                     <dl className="q-bk-lines">
                                         <div className="q-bk-total">
                                             <dt>Total</dt>

@@ -91,6 +91,13 @@ export const orderSchema = z
             .pipe(z.string().max(12, 'That unit number looks too long.').regex(/^[A-Z0-9 -]*$/, 'Use letters and numbers only, like 304 or PH2.'))
             .optional()
             .default(''),
+        buzzer: z
+            .string()
+            .trim()
+            .max(12, 'That buzzer code looks too long.')
+            .regex(/^[A-Za-z0-9 #*-]*$/, 'Use letters, numbers, # or * only.')
+            .optional()
+            .default(''),
         notes: z.string().trim().max(500).optional().default(''),
         requestId: z.uuid(),
         verificationToken: z.string().optional(),
@@ -106,8 +113,7 @@ export const orderSchema = z
         }
         const unitProblem = missingUnitMessage(order.quote.propertyType, order.unit);
         if (unitProblem) ctx.addIssue({ code: 'custom', path: ['unit'], message: unitProblem });
-    })
-    .transform((order) => (order.quote.propertyType === 'house' ? { ...order, unit: '' } : order));
+    });
 
 export type OrderInput = z.input<typeof orderSchema>;
 export type Order = z.output<typeof orderSchema>;

@@ -17,7 +17,8 @@ async function mockApis(page: Page) {
     await page.route('**/api/address/suggest**', (route) =>
         route.fulfill({
             json: {
-                suggestions: [],
+                suggestions: [{ label: '1000 Beach Avenue', detail: 'Vancouver, BC V6E 4M2', city: 'Vancouver', unit: null }],
+                source: 'mapbox',
             },
         })
     );
@@ -29,8 +30,11 @@ async function fillFirstStep(page: Page) {
     await booking.scrollIntoViewIfNeeded();
     await booking.getByLabel('Date', { exact: true }).fill(bookingWindow().min);
     await booking.getByLabel('Arrival time').selectOption('10:00 AM');
-    await booking.getByLabel('Address', { exact: true }).fill('1000 Beach Avenue, Vancouver');
-    await booking.getByLabel('Unit', { exact: true }).fill('304');
+    await expect(booking.getByLabel('Unit number')).toHaveCount(0);
+    await booking.getByLabel('Address', { exact: true }).fill('1000 Beach');
+    await booking.getByRole('option', { name: '1000 Beach Avenue, Vancouver, BC V6E 4M2' }).click();
+    await booking.getByLabel('Unit number').fill('304');
+    await booking.getByLabel('Buzzer code').fill('3041');
     await booking.getByRole('button', { name: 'More bedrooms' }).click();
     await booking.getByText('Inside windows').click();
 }
@@ -61,10 +65,12 @@ test('the price updates and the order reaches checkout with the same total', asy
     await page.waitForURL('**/payment/cancel');
 
     expect(checkoutBody).not.toBeNull();
-    const body = checkoutBody as unknown as { quote: { bedrooms: number; addons: string[] }; unit: string; time: string };
+    const body = checkoutBody as unknown as { quote: { bedrooms: number; addons: string[] }; address: string; unit: string; buzzer: string; time: string };
     expect(body.quote.bedrooms).toBe(2);
     expect(body.quote.addons).toEqual(['windows']);
+    expect(body.address).toBe('1000 Beach Avenue, Vancouver, BC V6E 4M2');
     expect(body.unit).toBe('304');
+    expect(body.buzzer).toBe('3041');
     expect(body.time).toBe('10:00 AM');
 });
 

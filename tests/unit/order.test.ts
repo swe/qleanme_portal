@@ -77,10 +77,22 @@ describe('orderSchema', () => {
         expect(result.error?.issues[0].path).toEqual(['unit']);
     });
 
-    it('lets a townhouse go without a unit and drops it for a house', () => {
+    it('lets a townhouse go without a unit and keeps one for a house with a suite', () => {
         const order = validOrder();
         expect(orderSchema.safeParse({ ...order, unit: '', quote: { ...order.quote, propertyType: 'townhouse' } }).success).toBe(true);
-        expect(orderSchema.parse({ ...order, quote: { ...order.quote, propertyType: 'house' } }).unit).toBe('');
+        expect(orderSchema.parse({ ...order, unit: 'B', quote: { ...order.quote, propertyType: 'house' } }).unit).toBe('B');
+    });
+
+    it('takes an optional buzzer code', () => {
+        expect(orderSchema.parse(validOrder()).buzzer).toBe('');
+        expect(orderSchema.parse({ ...validOrder(), buzzer: ' 304# ' }).buzzer).toBe('304#');
+        expect(orderSchema.safeParse({ ...validOrder(), buzzer: '<script>' }).success).toBe(false);
+    });
+
+    it('needs a house number in the address', () => {
+        const result = orderSchema.safeParse({ ...validOrder(), address: 'Murray Street, Port Moody, BC V3H 1X2' });
+        expect(result.success).toBe(false);
+        expect(result.error?.issues[0].path).toEqual(['address']);
     });
 
     it('rejects today and dates too far out', () => {
