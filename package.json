@@ -1,6 +1,12 @@
 {
+<<<<<<< Updated upstream
   "name": "QleanMe - Order cleaning services in Vancouver, BC",
   "version": "0.1.0",
+=======
+  "name": "qleanme-portal",
+  "description": "Cleaningus: order home cleaning in Metro Vancouver, BC",
+  "version": "0.2.0",
+>>>>>>> Stashed changes
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",

@@ -5,10 +5,17 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
 
+<<<<<<< Updated upstream
 async function getTermsAndConditions() {
   const filePath = join(process.cwd(), 'content', 'terms-and-conditions.md');
   const content = await readFile(filePath, 'utf-8');
   return content;
+=======
+export const metadata: Metadata = pageMetadata('Terms and Conditions', 'Pricing, payment, cancellations, re-cleans and the rest of the fine print for Cleaningus bookings.', '/terms');
+
+export default function TermsPage() {
+    return <LegalPage title="Terms" file="terms-and-conditions.md" />;
+>>>>>>> Stashed changes
 }
 
 export default async function TermsPage() {

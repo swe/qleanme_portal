@@ -3,7 +3,24 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+<<<<<<< Updated upstream
 import Image from "next/image";
+=======
+import { site } from "@/content/site";
+import Icon from '@/components/icons/Icon';
+
+const SERVICES = [
+    { href: "/regular", label: "Regular cleaning" },
+    { href: "/deep", label: "Deep cleaning" },
+    { href: "/moving", label: "Move in/out cleaning" },
+    { href: "/subscription", label: "Recurring plans" },
+];
+
+const PAGES = [
+    { href: "/about", label: "About us" },
+    { href: "/contact", label: "Contact" },
+];
+>>>>>>> Stashed changes
 
 export default function Header() {
     const [isMenuActive, setIsMenuActive] = useState(false);
@@ -78,11 +95,25 @@ export default function Header() {
                                     </li>
                                 </ul>
                             </li>
+<<<<<<< Updated upstream
                             <li className={isAboutPage ? 'mil-current' : ''}>
                                 <Link href="/about" onClick={closeMenu}>About</Link>
                             </li>
                             <li className={isContactPage ? 'mil-current' : ''}>
                                 <Link href="/contact" onClick={closeMenu}>Contact</Link>
+=======
+                            {PAGES.map((p) => (
+                                <li key={p.href} className={pathname === p.href ? "mil-current" : ""}>
+                                    <Link href={p.href} onClick={closeMenu} aria-current={pathname === p.href ? "page" : undefined}>
+                                        {p.label}
+                                    </Link>
+                                </li>
+                            ))}
+                            <li className="q-menu-cta">
+                                <Link href="/#booking" onClick={closeMenu} className="mil-btn mil-bg-a-1 mil-br-xl">
+                                    Book a clean
+                                </Link>
+>>>>>>> Stashed changes
                             </li>
                         </ul>
                     </nav>
@@ -92,10 +123,19 @@ export default function Header() {
                             <i className="fa-solid fa-phone mil-icon mil-sm mil-bg-a-2 mil-m-4 mil-mr-15 mil-sm-hidden"></i>
                             <Link href="tel:+18881234567" className="mil-fw-600" data-no-swup>+1 (888) 123-4567</Link>
                         </div>
+<<<<<<< Updated upstream
                         <Link href="/contact"
                            className="mil-btn mil-lg mil-bg-a-1 mil-br-xl mil-hover-bri-105 mil-icon-btn mil-hover-scale mil-md-hidden">
                             <span>Order cleaning</span>
                             <i className="fa-solid fa-wand-magic-sparkles mil-bg-m-1 mil-a-1"></i>
+=======
+                        <Link
+                            href="/#booking"
+                            className="mil-btn mil-lg mil-bg-a-1 mil-br-xl mil-hover-bri-105 mil-icon-btn mil-hover-scale mil-md-hidden"
+                        >
+                            <span>Book a clean</span>
+                            <Icon name="wand-magic-sparkles" className="mil-bg-m-1 mil-a-1" />
+>>>>>>> Stashed changes
                         </Link>
                         <div className={`mil-menu-btn ${isMenuActive ? 'mil-active' : ''}`} onClick={toggleMenu}>
                             <span></span>

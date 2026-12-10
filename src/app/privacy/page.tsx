@@ -5,10 +5,17 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
 
+<<<<<<< Updated upstream
 async function getPrivacyPolicy() {
   const filePath = join(process.cwd(), 'content', 'privacy-policy.md');
   const content = await readFile(filePath, 'utf-8');
   return content;
+=======
+export const metadata: Metadata = pageMetadata('Privacy Policy', 'What Cleaningus collects when you book a cleaning, why, and how to get it corrected or deleted.', '/privacy');
+
+export default function PrivacyPage() {
+    return <LegalPage title="Privacy" file="privacy-policy.md" />;
+>>>>>>> Stashed changes
 }
 
 export default async function PrivacyPage() {

@@ -7,6 +7,7 @@ import RotatingCircleText from '@/components/RotatingCircleText';
 import ScrollDownButton from '@/components/ScrollDownButton';
 import AppleMap from '@/components/AppleMap';
 
+<<<<<<< Updated upstream
 export default function ContactPage() {
     const [isSelectOpen, setIsSelectOpen] = useState(false);
     const [selectedService, setSelectedService] = useState('Services');
@@ -19,6 +20,9 @@ export default function ContactPage() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [buttonText, setButtonText] = useState('Send requests');
     const selectRef = useRef<HTMLDivElement>(null);
+=======
+export const metadata: Metadata = pageMetadata('Contact', `Questions about home cleaning in Metro Vancouver? Call ${site.phone.display}, email ${site.email}, or send Cleaningus a note.`, '/contact');
+>>>>>>> Stashed changes
 
     // Close select when clicking outside
     useEffect(() => {

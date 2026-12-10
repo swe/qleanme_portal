@@ -86,9 +86,57 @@ export default function PaymentSuccessPage() {
                     </div>
                 </div>
             </div>
+<<<<<<< Updated upstream
         }>
             <PaymentSuccessContent />
         </Suspense>
+=======
+            <h1 className="mil-fs-48 mil-fw-700 mil-m-1 mil-mb-15">
+                {result.kind === 'paid' ? `You're booked${firstName ? `, ${firstName}` : ''}.` : 'Almost there.'}
+            </h1>
+            {result.kind === 'paid' && <p className="mil-fs-28 mil-fw-600 mil-m-1 mil-mb-15">We&apos;ve got the mess.</p>}
+            <p className="mil-fs-20 mil-m-2 mil-mb-30">
+                {result.kind === 'paid'
+                    ? 'Thanks. We\'ll call or text the day before to confirm how we get in and anything we should know.'
+                    : 'Your payment is still going through. We\'ll email you as soon as it clears.'}
+            </p>
+            <dl className="q-receipt mil-mb-40">
+                {cleaning && (
+                    <div>
+                        <dt>Service</dt>
+                        <dd>{cleaningLabel(cleaning)}</dd>
+                    </div>
+                )}
+                {meta.date && (
+                    <div>
+                        <dt>When</dt>
+                        <dd>
+                            {formatServiceDate(meta.date)}
+                            {meta.time && `, ${meta.time}`}
+                        </dd>
+                    </div>
+                )}
+                {meta.address && (
+                    <div>
+                        <dt>Where</dt>
+                        <dd>{meta.address}</dd>
+                    </div>
+                )}
+                {session.amount_total != null && (
+                    <div>
+                        <dt>Paid</dt>
+                        <dd>{formatCad(session.amount_total)}</dd>
+                    </div>
+                )}
+            </dl>
+            <p className="q-note mil-mb-30">
+                Need to change something? Call <a href={site.phone.href} className="mil-a-2">{site.phone.display}</a> or
+                email <a href={`mailto:${site.email}`} className="mil-a-2">{site.email}</a>. It&apos;s free with{' '}
+                {site.cancellationNoticeHours} hours&apos; notice.
+            </p>
+            <HomeButton />
+        </>
+>>>>>>> Stashed changes
     );
 }
 

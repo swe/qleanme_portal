@@ -18,6 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+<<<<<<< Updated upstream
   title: "QleanMe Cleaning Technologies Inc.",
   description: "Professional and eco-friendly cleaning solutions for homes and businesses.",
   openGraph: {
@@ -31,6 +32,23 @@ export const metadata: Metadata = {
         alt: "QleanMe Cleaning Technologies Inc.",
       },
     ],
+=======
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} | Home cleaning services in Metro Vancouver`,
+    template: `%s | ${site.name}`,
+  },
+  description: site.description,
+  applicationName: site.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_CA",
+    siteName: site.name,
+    title: `${site.name} | Home cleaning services in Metro Vancouver`,
+    description: site.description,
+    url: "/",
+>>>>>>> Stashed changes
   },
 };
 

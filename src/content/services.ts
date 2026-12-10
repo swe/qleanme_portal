@@ -1,0 +1,203 @@
+import type { CleaningId } from '@/lib/pricing';
+import type { FaqItem } from './faq';
+import { site } from './site';
+
+export interface ServiceContent {
+    id: CleaningId;
+    path: string;
+    metaTitle: string;
+    metaDescription: string;
+    heroTitle: string;
+    heroTitleEnd: string;
+    /** One line under the page headline, before the starting price. */
+    tagline: string;
+    intro: string[];
+    goodFor: string[];
+    rooms: { name: string; items: string[] }[];
+    notIncluded: string;
+    visit: { title: string; text: string }[];
+    /** What to do before we arrive. */
+    prep: string[];
+    faq: FaqItem[];
+    sample?: CleaningSample;
+}
+
+export interface CleaningSample {
+    before: string;
+    after: string;
+    alt: string;
+    caption: string;
+}
+
+export const moveOutSample: CleaningSample = {
+    before: '/img/samples/move-out-before.jpg',
+    after: '/img/samples/move-out-after.jpg',
+    alt: 'Empty condo living room after a move-out clean',
+    caption: 'A one-bedroom condo, before and after a move-out clean. Drag the handle to compare.',
+};
+
+const kitchenBasics = ['Counters and backsplash wiped', 'Sink and taps scrubbed', 'Outside of appliances and cabinets', 'Floor vacuumed and mopped'];
+const bathroomBasics = ['Toilet, sink and tub or shower disinfected', 'Mirrors and glass', 'Counters wiped', 'Floor mopped'];
+const roomBasics = ['Dusting of reachable surfaces', 'Floors vacuumed and mopped', 'Beds made (fresh sheets if you leave them out)', 'Trash out'];
+
+export const services: Record<CleaningId, ServiceContent> = {
+    regular: {
+        id: 'regular',
+        path: '/regular',
+        metaTitle: 'Regular house cleaning in Metro Vancouver',
+        metaDescription:
+            'Regular house and condo cleaning across Metro Vancouver, one-off or on repeat. Supplies and tax included, booked online in minutes.',
+        heroTitle: 'Regular',
+        heroTitleEnd: 'cleaning',
+        tagline: 'Cleaning keeps getting pushed to next weekend. We\'ll take it from here.',
+        intro: [
+            'For when life gets busy and cleaning keeps getting pushed to next weekend. We\'ll keep your place looking good without getting in the way.',
+            'We go through the whole place, with the kitchen and bathrooms getting the most time. You come home to it done.',
+            'It works best when your place is already in decent shape. If it\'s been a few months, start with a deep clean, then switch to regular and keep it that way.',
+        ],
+        goodFor: ['Busy weeks', 'Condos and apartments', 'Staying on top of things', 'Having people over'],
+        rooms: [
+            { name: 'Kitchen', items: kitchenBasics },
+            { name: 'Bathrooms', items: bathroomBasics },
+            { name: 'Bedrooms and living areas', items: roomBasics },
+        ],
+        notIncluded:
+            'Inside the fridge, oven and windows are add-ons. Laundry, dishes piled in the sink and anything above about 2 metres aren\'t part of a regular clean.',
+        visit: [
+            { title: 'You book', text: 'Pick your home size and a time. The price you see includes tax.' },
+            { title: 'We confirm', text: 'The day before, we check how to get in and anything we should know.' },
+            { title: 'We clean', text: 'We bring the supplies and text when we\'re on the way.' },
+            { title: 'You check', text: `Something missed? Tell us within ${site.reCleanWindowHours} hours and we'll come back.` },
+        ],
+        prep: ['Put away valuables, papers and anything fragile', 'Clear counters and floors so we can get to them', 'Leave access details: concierge, key or lockbox code', 'Tell us about pets, alarms or anything we should avoid'],
+        faq: [
+            {
+                q: 'How often should I book?',
+                a: 'Whenever suits you. Some people book once, some book every couple of weeks. If you want a regular schedule, have a look at our recurring plans or give us a call.',
+            },
+            {
+                q: 'Do I need to be home?',
+                a: "No. Leave a key with the concierge or a lockbox code in the notes, and we'll text when we're on the way.",
+            },
+            {
+                q: 'Do I need to supply anything?',
+                a: 'No, we bring the supplies, and they\'re included in your price. If there\'s a surface or product we should avoid, put it in the notes.',
+            },
+            {
+                q: 'Can I add the oven, fridge or windows?',
+                a: 'Yes. Tick them under the extras in the calculator and your price updates straight away.',
+            },
+        ],
+    },
+    deep: {
+        id: 'deep',
+        path: '/deep',
+        metaTitle: 'Deep cleaning in Vancouver and Metro Vancouver',
+        metaDescription:
+            'Deep cleaning for Metro Vancouver condos, apartments and houses: baseboards, grout, vents and everything a regular clean skips. See your price and book online.',
+        heroTitle: 'Deep',
+        heroTitleEnd: 'cleaning',
+        tagline: 'For the spots you\'ve been pretending not to notice.',
+        intro: [
+            'When things have gone a little too far. We tackle the spots you\'ve been pretending not to notice.',
+            'A deep clean is a regular clean plus everything that usually gets skipped: baseboards, door frames, switches, vents, grout and the tops of things. It takes longer and costs more, and it\'s worth doing once or twice a year.',
+            'It\'s also a good first clean with us. We get your place to a proper starting point, and every regular visit after that is easier. Book one if it\'s been a while, after a renovation, or just because spring finally showed up.',
+        ],
+        goodFor: ['Your first clean with us', 'A spring or fall reset', 'After a busy season', 'Before a regular schedule'],
+        rooms: [
+            { name: 'Kitchen', items: [...kitchenBasics, 'Cabinet fronts degreased', 'Stovetop and range hood'] },
+            { name: 'Bathrooms', items: [...bathroomBasics, 'Grout and tile scrubbed', 'Soap scum and limescale'] },
+            {
+                name: 'Every room',
+                items: ['Baseboards and door frames', 'Light switches and handles', 'Vents and window sills', 'Under and behind light furniture'],
+            },
+        ],
+        notIncluded:
+            'Inside the fridge and oven are add-ons. We don\'t do carpet shampooing, mould remediation or post-construction debris.',
+        visit: [
+            { title: 'You book', text: 'Tell us the size of the place. Deep cleans are priced by the work involved.' },
+            { title: 'We confirm', text: 'We ask about problem spots so we bring the right products.' },
+            { title: 'We clean', text: 'Usually a few hours. For bigger homes we send two people.' },
+            { title: 'You check', text: `Walk through it. If something isn't right, tell us within ${site.reCleanWindowHours} hours and we'll fix it.` },
+        ],
+        prep: ['Put away valuables, papers and anything fragile', 'Clear counters and floors so we can get to them', 'Leave access details: concierge, key or lockbox code', 'Tell us about pets, alarms or anything we should avoid', 'Point out problem spots in the notes so we bring the right products'],
+        faq: [
+            {
+                q: 'Should I book a deep clean or a regular one?',
+                a: "If it's your first clean with us, it's been a few months, or you've started noticing baseboards, grout and vents, go deep. If your place is in decent shape and you want to keep it that way, regular is enough.",
+            },
+            {
+                q: 'How long does a deep clean take?',
+                a: 'Usually a few hours. For bigger homes we send two people so it gets done in one visit.',
+            },
+            {
+                q: 'Is the inside of the fridge and oven included?',
+                a: "They're add-ons. Tick them in the calculator if you want them done.",
+            },
+            {
+                q: 'Do you do carpet shampooing or mould?',
+                a: "No. We don't do carpet shampooing, mould remediation or post-construction debris.",
+            },
+        ],
+    },
+    move: {
+        id: 'move',
+        path: '/moving',
+        metaTitle: 'Move-out and move-in cleaning in Metro Vancouver',
+        metaDescription:
+            'Move-out and move-in cleaning for condos, apartments and houses in Vancouver, Burnaby, Coquitlam and nearby. Inside cabinets, oven and fridge included. See your price and book online.',
+        heroTitle: 'Move in/out',
+        heroTitleEnd: 'cleaning',
+        tagline: 'You\'ve got enough boxes to deal with.',
+        intro: [
+            'New place? Old place? Either way, leave the mess to us. You\'ve got enough boxes to deal with.',
+            'We clean the empty place properly: inside the cabinets, inside the oven and fridge, every surface. You hand over the keys, or move in, without a second thought.',
+            'Book it for after the movers leave. An empty place is faster to clean and nothing gets missed behind boxes. The oven and cabinets are the usual trouble spots at a walk-through, and they\'re on our checklist.',
+        ],
+        goodFor: ['Handing back the keys', 'Selling or listing', 'Moving into a new place', 'Between tenants'],
+        rooms: [
+            {
+                name: 'Kitchen',
+                items: ['Inside and outside every cabinet and drawer', 'Inside the oven and fridge', 'Stovetop, hood and backsplash', 'Sink, counters and floor'],
+            },
+            { name: 'Bathrooms', items: [...bathroomBasics, 'Inside vanity and cabinets', 'Grout and tile scrubbed'] },
+            {
+                name: 'Every room',
+                items: ['Inside closets and on shelves', 'Baseboards, doors and frames', 'Switches, outlets and vents', 'Inside windows and sills'],
+            },
+        ],
+        sample: moveOutSample,
+        notIncluded:
+            'The place needs to be empty. We don\'t move furniture, haul junk or repair walls. Wall washing is available if you ask ahead.',
+        visit: [
+            { title: 'You book', text: 'Pick the day after your movers. We\'ll work around your elevator booking.' },
+            { title: 'We confirm', text: 'We sort out keys or a lockbox with you or your property manager.' },
+            { title: 'We clean', text: 'Top to bottom, inside everything. Most places take half a day.' },
+            { title: 'You check', text: `If the landlord flags anything within ${site.reCleanWindowHours} hours, tell us and we'll come back and fix it.` },
+        ],
+        prep: [
+            'Empty the place, including the fridge and cupboards',
+            'Take down anything on the walls',
+            'Sort out keys or a lockbox with us or your property manager',
+            'Book your building\'s elevator if it needs one, and tell us the time',
+        ],
+        faq: [
+            {
+                q: 'Should I book before or after the movers?',
+                a: 'After. An empty place is faster to clean, and nothing gets missed behind boxes.',
+            },
+            {
+                q: 'Does the place need to be empty?',
+                a: "Yes. We don't move furniture or haul junk.",
+            },
+            {
+                q: 'Will it pass my landlord\'s walk-through?',
+                a: `We clean to a walk-through standard, including inside the oven, fridge and cabinets. If your landlord flags something within ${site.reCleanWindowHours} hours, tell us and we'll come back and fix it.`,
+            },
+            {
+                q: 'Do you wash walls?',
+                a: 'Wall washing is available if you ask ahead. Call or email us before you book and we\'ll sort it out.',
+            },
+        ],
+    },
+};

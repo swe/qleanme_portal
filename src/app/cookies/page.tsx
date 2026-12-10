@@ -5,10 +5,17 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
 
+<<<<<<< Updated upstream
 async function getCookiesPolicy() {
   const filePath = join(process.cwd(), 'content', 'cookies-policy.md');
   const content = await readFile(filePath, 'utf-8');
   return content;
+=======
+export const metadata: Metadata = pageMetadata('Cookies Policy', 'The few cookies this website uses, and who sets them.', '/cookies');
+
+export default function CookiesPage() {
+    return <LegalPage title="Cookies" file="cookies-policy.md" />;
+>>>>>>> Stashed changes
 }
 
 export default async function CookiesPage() {
