@@ -1,94 +1,133 @@
-'use client';
-
-import { useEffect, useState, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import type Stripe from 'stripe';
+import { getStripe } from '@/lib/server/stripe';
+import { formatCad } from '@/lib/pricing';
+import { cleaningLabel, formatServiceDate } from '@/lib/orderSummary';
+import { site } from '@/content/site';
 
-function PaymentSuccessContent() {
-    const searchParams = useSearchParams();
-    const sessionId = searchParams.get('session_id');
-    const [isLoading, setIsLoading] = useState(true);
-    const [isAnimated, setIsAnimated] = useState(false);
+export const metadata: Metadata = {
+    title: 'Booking confirmed',
+    robots: { index: false, follow: false },
+};
 
-    useEffect(() => {
-        // Скрываем кнопки чата на странице оплаты
-        document.body.classList.add('mil-payment-page-active');
-        
-        // Здесь можно проверить статус платежа через API
-        if (sessionId) {
-            console.log('Payment successful. Session ID:', sessionId);
-            setTimeout(() => {
-                setIsLoading(false);
-                setTimeout(() => setIsAnimated(true), 100);
-            }, 1000);
-        } else {
-            setIsLoading(false);
-            setTimeout(() => setIsAnimated(true), 100);
+export const dynamic = 'force-dynamic';
+
+type Lookup =
+    | { kind: 'paid' | 'processing'; session: Stripe.Checkout.Session }
+    | { kind: 'missing' | 'error' };
+
+async function lookup(sessionId: string | undefined): Promise<Lookup> {
+    if (!sessionId || !/^cs_[A-Za-z0-9_]+$/.test(sessionId)) return { kind: 'missing' };
+    try {
+        const session = await getStripe().checkout.sessions.retrieve(sessionId);
+        if (session.payment_status === 'paid' || session.payment_status === 'no_payment_required') {
+            return { kind: 'paid', session };
         }
+        if (session.status === 'complete') return { kind: 'processing', session };
+        return { kind: 'missing' };
+    } catch (error) {
+        console.error('Success page: could not retrieve session', error);
+        return { kind: 'error' };
+    }
+}
 
-        return () => {
-            document.body.classList.remove('mil-payment-page-active');
-        };
-    }, [sessionId]);
-
+function HomeButton() {
     return (
-        <div className="mil-payment-page">
-            <div className="mil-payment-container">
-                {isLoading ? (
-                    <div className="mil-payment-loading">
-                        <div className="mil-payment-spinner">
-                            <i className="fa-solid fa-spinner fa-spin"></i>
-                        </div>
-                        <h2 className="mil-fs-32 mil-fw-600 mil-m-1">Processing...</h2>
-                    </div>
-                ) : (
-                    <div className={`mil-payment-content ${isAnimated ? 'mil-animated' : ''}`}>
-                        <div className="mil-payment-icon-wrapper mil-success">
-                            <div className="mil-payment-icon-circle">
-                                <i className="fa-solid fa-circle-check"></i>
-                            </div>
-                            <div className="mil-payment-icon-bg"></div>
-                        </div>
-                        <h1 className="mil-fs-48 mil-fw-700 mil-m-1 mil-mb-15">Payment Successful!</h1>
-                        <p className="mil-fs-20 mil-m-2 mil-mb-30 mil-opacity-7">
-                            Thank you for your order. We&apos;ve received your payment and will process your cleaning service request shortly.
-                        </p>
-                        {sessionId && (
-                            <div className="mil-payment-order-id mil-mb-40">
-                                <span className="mil-fs-14 mil-m-2 mil-opacity-6">Order ID:</span>
-                                <code className="mil-fs-16 mil-fw-600 mil-m-1">{sessionId}</code>
-                            </div>
-                        )}
-                        <Link 
-                            href="/"
-                            className="mil-btn mil-bg-a-1 mil-icon-btn mil-br-xl mil-hover-bri-105 mil-hover-scale"
-                        >
-                            Return to Home
-                            <i className="far fa-solid fa-arrow-right mil-bg-m-1 mil-a-1"></i>
-                        </Link>
-                    </div>
-                )}
-            </div>
-        </div>
+        <Link href="/" className="mil-btn mil-bg-a-1 mil-icon-btn mil-br-xl mil-hover-bri-105">
+            Back to the home page
+            <i className="fa-solid fa-arrow-right mil-bg-m-1 mil-a-1" aria-hidden="true"></i>
+        </Link>
     );
 }
 
-export default function PaymentSuccessPage() {
+export default async function PaymentSuccessPage({ searchParams }: { searchParams: Promise<{ session_id?: string }> }) {
+    const { session_id } = await searchParams;
+    const result = await lookup(session_id);
+
     return (
-        <Suspense fallback={
-            <div className="mil-payment-page">
-                <div className="mil-payment-container">
-                    <div className="mil-payment-loading">
-                        <div className="mil-payment-spinner">
-                            <i className="fa-solid fa-spinner fa-spin"></i>
-                        </div>
-                        <h2 className="mil-fs-32 mil-fw-600 mil-m-1">Loading...</h2>
-                    </div>
+        <main id="main" className="mil-payment-page">
+            <div className="mil-payment-container">
+                <div className="mil-payment-content mil-animated">
+                    {result.kind === 'paid' || result.kind === 'processing' ? (
+                        <Confirmed result={result} />
+                    ) : (
+                        <>
+                            <h1 className="mil-fs-48 mil-fw-700 mil-m-1 mil-mb-15">
+                                {result.kind === 'error' ? 'We couldn\'t load your booking' : 'No booking to show'}
+                            </h1>
+                            <p className="mil-fs-20 mil-m-2 mil-mb-40">
+                                {result.kind === 'error'
+                                    ? 'If you were charged, your booking is safe with us and a receipt is on its way to your email.'
+                                    : 'This link doesn\'t match a booking.'}{' '}
+                                Questions? Call <a href={site.phone.href} className="mil-a-2">{site.phone.display}</a>.
+                            </p>
+                            <HomeButton />
+                        </>
+                    )}
                 </div>
             </div>
-        }>
-            <PaymentSuccessContent />
-        </Suspense>
+        </main>
     );
 }
 
+function Confirmed({ result }: { result: { kind: 'paid' | 'processing'; session: Stripe.Checkout.Session } }) {
+    const { session } = result;
+    const meta = session.metadata ?? {};
+    const cleaning = meta.cleaning as Parameters<typeof cleaningLabel>[0] | undefined;
+    const firstName = meta.name?.split(' ')[0];
+
+    return (
+        <>
+            <div className="mil-payment-icon-wrapper mil-success">
+                <div className="mil-payment-icon-circle">
+                    <i className="fa-solid fa-circle-check" aria-hidden="true"></i>
+                </div>
+                <div className="mil-payment-icon-bg"></div>
+            </div>
+            <h1 className="mil-fs-48 mil-fw-700 mil-m-1 mil-mb-15">
+                {result.kind === 'paid' ? `You're booked${firstName ? `, ${firstName}` : ''}` : 'Almost done'}
+            </h1>
+            <p className="mil-fs-20 mil-m-2 mil-mb-30">
+                {result.kind === 'paid'
+                    ? 'Thanks. We\'ll call or text the day before to confirm access and anything we should know.'
+                    : 'Your payment is still going through. We\'ll email you as soon as it clears.'}
+            </p>
+            <dl className="q-receipt mil-mb-40">
+                {cleaning && (
+                    <div>
+                        <dt>Service</dt>
+                        <dd>{cleaningLabel(cleaning)}</dd>
+                    </div>
+                )}
+                {meta.date && (
+                    <div>
+                        <dt>When</dt>
+                        <dd>
+                            {formatServiceDate(meta.date)}
+                            {meta.time && `, ${meta.time}`}
+                        </dd>
+                    </div>
+                )}
+                {meta.address && (
+                    <div>
+                        <dt>Where</dt>
+                        <dd>{meta.address}</dd>
+                    </div>
+                )}
+                {session.amount_total != null && (
+                    <div>
+                        <dt>Paid</dt>
+                        <dd>{formatCad(session.amount_total)}</dd>
+                    </div>
+                )}
+            </dl>
+            <p className="q-note mil-mb-30">
+                Need to change something? Call <a href={site.phone.href} className="mil-a-2">{site.phone.display}</a> or
+                email <a href={`mailto:${site.email}`} className="mil-a-2">{site.email}</a>. It&apos;s free with{' '}
+                {site.cancellationNoticeHours} hours&apos; notice.
+            </p>
+            <HomeButton />
+        </>
+    );
+}

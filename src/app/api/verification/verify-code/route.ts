@@ -1,46 +1,49 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
+import { normalizePhone } from '@/lib/order';
+import { clientIp, isSameOrigin, rateLimit } from '@/lib/server/rateLimit';
+import {
+    checkVerificationCode,
+    isSmsVerificationEnabled,
+    issueVerificationToken,
+} from '@/lib/server/verification';
+
+const bodySchema = z.object({
+    phone: z.string().max(30),
+    code: z.string().regex(/^\d{6}$/),
+});
 
 export async function POST(request: NextRequest) {
-    try {
-        const body = await request.json();
-        const { phone, code } = body;
+    if (!isSameOrigin(request)) {
+        return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
+    if (!isSmsVerificationEnabled()) {
+        return NextResponse.json({ error: 'Phone verification is not available.' }, { status: 404 });
+    }
 
-        if (!phone || !code) {
-            return NextResponse.json(
-                { error: 'Phone number and code are required' },
-                { status: 400 }
-            );
-        }
+    const parsed = bodySchema.safeParse(await request.json().catch(() => null));
+    const phone = parsed.success ? normalizePhone(parsed.data.phone) : null;
+    if (!parsed.success || !phone) {
+        return NextResponse.json({ error: 'Enter the 6-digit code from the text.' }, { status: 400 });
+    }
 
-        // Validate code format (should be 6 digits)
-        if (!/^\d{6}$/.test(code)) {
-            return NextResponse.json(
-                { error: 'Invalid code format' },
-                { status: 400 }
-            );
-        }
-
-        // TODO: Verify code against stored code in database/cache
-        // For now, we'll accept any 6-digit code for development/testing
-        // In production, you would:
-        // 1. Retrieve the stored code for this phone number from database/cache
-        // 2. Check if it matches and hasn't expired
-        // 3. Mark the phone as verified
-        // 4. Return success or failure status
-        
-        // For now, accept any valid 6-digit code
-        // TODO: Replace this with actual verification logic when SMS service is integrated
-        return NextResponse.json({
-            success: true,
-            message: 'Code verified successfully',
-        }, { status: 200 });
-
-    } catch (error) {
-        console.error('Error verifying code:', error);
+    const attempts = rateLimit(`verify:${clientIp(request)}:${phone}`, 6, 15 * 60 * 1000);
+    if (!attempts.ok) {
         return NextResponse.json(
-            { error: 'Internal server error' },
-            { status: 500 }
+            { error: 'Too many tries. Request a new code in a few minutes.' },
+            { status: 429, headers: { 'Retry-After': String(attempts.retryAfter) } }
         );
     }
-}
 
+    try {
+        const approved = await checkVerificationCode(phone, parsed.data.code);
+        if (!approved) {
+            return NextResponse.json({ error: 'That code didn\'t match. Check the text and try again.' }, { status: 400 });
+        }
+    } catch (error) {
+        console.error('SMS verification failed', error);
+        return NextResponse.json({ error: 'We couldn\'t check the code. Try again.' }, { status: 502 });
+    }
+
+    return NextResponse.json({ ok: true, token: issueVerificationToken(phone) });
+}

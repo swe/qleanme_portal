@@ -1,29 +1,30 @@
-import Header from '@/components/Header'
-import Hero from '@/components/Hero'
-import BasicServices from '@/components/BasicServices'
-import AdditionalServices from '@/components/AdditionalServices'
-import PriceCalculator from '@/components/PriceCalculator'
-import About from '@/components/About'
-import MeetTheTeam from '@/components/MeetTheTeam'
-import ClientVoices from '@/components/ClientVoices'
-import Subscription from '@/components/Subscription'
-import FAQ from '@/components/FAQ'
-import Footer from '@/components/Footer'
+import Header from '@/components/Header';
+import Hero from '@/components/Hero';
+import BasicServices from '@/components/BasicServices';
+import BookingFlow from '@/components/booking/BookingFlow';
+import Reviews from '@/components/Reviews';
+import Samples from '@/components/Samples';
+import MeetTheTeam from '@/components/MeetTheTeam';
+import FAQ from '@/components/FAQ';
+import Footer from '@/components/Footer';
+import { faq } from '@/content/faq';
+import { faqJsonLd } from '@/lib/seo';
 
 export default function Home() {
-  return (
-    <main>
-      <Header />
-      <Hero />
-      <BasicServices />
-      <AdditionalServices />
-      <PriceCalculator />
-      <Subscription />
-      <About />
-      <MeetTheTeam />
-      <ClientVoices />
-      <FAQ />
-      <Footer />
-    </main>
-  )
+    return (
+        <>
+            <Header />
+            <main id="main">
+                <Hero />
+                <BasicServices number="01" />
+                <BookingFlow number="02" />
+                <Reviews number="03" />
+                <Samples number="04" />
+                <MeetTheTeam number="05" />
+                <FAQ number="06" />
+            </main>
+            <Footer />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faq)) }} />
+        </>
+    );
 }

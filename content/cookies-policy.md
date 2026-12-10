@@ -1,35 +1,21 @@
-# Cookies Policy
+_Last updated: December 2026_
 
-## What Are Cookies
+Cookies are small files a website stores in your browser. We use as few as we can.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cookies are small text files that are placed on your computer or mobile device when you visit a website.
+## Cookies we set
 
-## How We Use Cookies
+We don't set advertising or analytics cookies. The site works without any cookies of ours at all.
 
-Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. We use cookies for the following purposes:
+## Cookies set by services we use
 
-### Essential Cookies
-These cookies are necessary for the website to function properly. They enable core functionality such as security, network management, and accessibility.
+- **Live chat (tawk.to).** The chat window only loads when you open it. Once it does, tawk.to sets cookies so the conversation stays with you if you move between pages. See the [tawk.to privacy policy](https://www.tawk.to/privacy-policy/).
+- **Payments (Stripe).** When you go to checkout, you're on Stripe's secure page, and Stripe sets cookies there for fraud prevention. See the [Stripe privacy policy](https://stripe.com/privacy).
+- **Map (Apple Maps).** The map on our contact page comes from Apple and may store technical data in your browser. See [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 
-### Analytics Cookies
-Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. These cookies help us understand how visitors interact with our website.
+## Turning cookies off
 
-### Marketing Cookies
-These cookies are used to track visitors across websites to display relevant advertisements.
+You can block or delete cookies in your browser settings. The site will still work. The chat may forget your conversation, and Stripe may ask you to confirm your payment again.
 
-## Managing Cookies
+## Questions
 
-You can control and/or delete cookies as you wish. You can delete all cookies that are already on your computer and you can set most browsers to prevent them from being placed.
-
-## Third-Party Cookies
-
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-
-## Changes to This Policy
-
-We may update this Cookies Policy from time to time. We will notify you of any changes by posting the new Cookies Policy on this page.
-
-## Contact Us
-
-If you have any questions about our use of cookies, please contact us at cookies@example.com.
-
+Email [support@qlean.me](mailto:support@qlean.me). For how we handle personal information generally, see our [Privacy Policy](/privacy).

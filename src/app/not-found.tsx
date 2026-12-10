@@ -1,0 +1,31 @@
+import Link from 'next/link';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+
+export default function NotFound() {
+    return (
+        <>
+            <Header />
+            <main id="main" className="mil-payment-page">
+                <div className="mil-payment-container">
+                    <div className="mil-payment-content mil-animated">
+                        <h1 className="mil-fs-48 mil-fw-700 mil-m-1 mil-mb-15">Nothing here</h1>
+                        <p className="mil-fs-20 mil-m-2 mil-mb-40">
+                            That page doesn&apos;t exist, or it moved. The good stuff is on the home page.
+                        </p>
+                        <div className="mil-payment-buttons">
+                            <Link href="/" className="mil-btn mil-bg-a-1 mil-icon-btn mil-br-xl mil-hover-bri-105">
+                                Home page
+                                <i className="fa-solid fa-arrow-right mil-bg-m-1 mil-a-1" aria-hidden="true"></i>
+                            </Link>
+                            <Link href="/#booking" className="mil-btn mil-bg-m-3 mil-br-xl mil-hover-bri-105">
+                                See your price
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <Footer />
+        </>
+    );
+}

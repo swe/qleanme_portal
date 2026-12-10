@@ -1,0 +1,65 @@
+import { readFile } from 'fs/promises';
+import { join } from 'path';
+import { marked } from 'marked';
+import Link from 'next/link';
+import Header from './Header';
+import Footer from './Footer';
+import PageHero from './PageHero';
+
+const LEGAL_LINKS = [
+    { href: '/privacy', label: 'Privacy Policy' },
+    { href: '/terms', label: 'Terms and Conditions' },
+    { href: '/cookies', label: 'Cookies Policy' },
+];
+
+interface LegalPageProps {
+    title: string;
+    file: string;
+}
+
+/** Renders a markdown file from /content. The files are ours, not user input. */
+export default async function LegalPage({ title, file }: LegalPageProps) {
+    const markdown = await readFile(join(process.cwd(), 'content', file), 'utf-8');
+    const html = await marked.parse(markdown);
+
+    return (
+        <>
+            <Header />
+            <main id="main">
+                <PageHero title={title} showScrollCue={false} />
+                <div className="mil-p-0-15 mil-relative">
+                    <div className="container">
+                        <div className="row mil-jcb">
+                            <div className="col-12 col-lg-8">
+                                <article className="mil-publication mil-mb-15 q-prose" dangerouslySetInnerHTML={{ __html: html }} />
+                            </div>
+                            <div className="col-12 col-lg-4">
+                                <aside className="mil-sidebar mil-mb-f">
+                                    <nav className="mil-sidebar-card mil-mb-15" aria-label="Legal pages">
+                                        <h2 className="mil-mb-40 mil-fs-24">Legal pages</h2>
+                                        <div className="mil-dots mil-mb-40" aria-hidden="true"></div>
+                                        <ul className="mil-categories">
+                                            {LEGAL_LINKS.map((link) => (
+                                                <li key={link.href}>
+                                                    <Link href={link.href}>{link.label}</Link>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </nav>
+                                    <div className="mil-sidebar-card mil-aic mil-mb-15 mil-jcb mil-bg-a-2">
+                                        <h2 className="mil-fs-24 mil-m-4 mil-mb-30">Question about any of this?</h2>
+                                        <Link href="/contact" className="mil-link mil-m-4 mil-mb-30">
+                                            Ask us
+                                            <i className="fa-solid fa-arrow-right mil-bg-a-1 mil-m-1" aria-hidden="true"></i>
+                                        </Link>
+                                    </div>
+                                </aside>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <Footer />
+        </>
+    );
+}
