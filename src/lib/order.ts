@@ -79,7 +79,12 @@ export const orderSchema = z
         name: z.string().trim().min(2, 'Tell us your name.').max(80),
         email: z.email('That email doesn\'t look right.').max(120),
         phone: phoneSchema,
-        address: z.string().trim().min(6, 'We need the address of the place.').max(200),
+        address: z
+            .string()
+            .trim()
+            .min(6, 'We need the address of the place.')
+            .max(200)
+            .regex(/^[^,]*\d/, 'Add the house or building number.'),
         unit: z
             .string()
             .transform(normalizeUnit)

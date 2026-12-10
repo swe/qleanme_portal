@@ -1592,12 +1592,6 @@ label.q-service:hover {
 .q-area-service:hover {
     transform: translateY(-0.3rem);
 }
-.q-footer-areas ul {
-    flex-wrap: wrap;
-}
-.q-footer-areas {
-    padding-top: 6rem;
-}
 .q-areas a:hover {
     text-decoration: underline;
 }
@@ -1618,12 +1612,10 @@ li > a.mil-a-2,
 }
 
 /* Footer and contact links get a full-size tap target */
-.q-footer-contact a,
-.q-footer-legal a,
-.q-footer-areas a {
+.q-footer a:not(.mil-btn):not(.mil-logo) {
     display: inline-block;
     min-height: 24px;
-    padding: 0.4rem 0;
+    padding: 0.2rem 0;
 }
 
 /* Inline SVG icons (see components/icons). The wrapper keeps the template's old <i> styling. */
@@ -1767,4 +1759,136 @@ li > a.mil-a-2,
 /* Text links in page content underline on hover. Header and footer sit outside <main>, so they keep their own hover styles. */
 main a:not(.mil-btn):not(.q-skip-link):not(.mil-logo):not([class*="-card"]):hover {
     text-decoration: underline;
+}
+
+/* Address field: a pin, or a spinner while suggestions load */
+.q-combo input {
+    padding-right: 4.4rem !important;
+}
+.q-combo-icon {
+    position: absolute;
+    top: 50%;
+    right: 1.6rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-top: -0.8rem;
+    color: var(--q-grey);
+    pointer-events: none;
+}
+.q-combo-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+.q-combo-icon.is-loading {
+    color: var(--q-blue);
+    animation: q-spin 0.8s linear infinite;
+}
+@keyframes q-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .q-combo-icon.is-loading {
+        animation-duration: 2.4s;
+    }
+}
+
+/* Footer: brand plus four link columns in one row, then a single bottom bar */
+footer .mil-footer-content.q-footer {
+    padding: 7rem 0 0;
+}
+.q-footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(4, 1fr);
+    gap: 4rem 3rem;
+    padding-bottom: 5rem;
+}
+.q-footer-blurb {
+    margin: 2rem 0 2.4rem;
+    font-size: 1.6rem;
+    line-height: 1.6;
+}
+.q-footer-social {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.8rem;
+    font-size: 2rem;
+}
+.q-footer-social a {
+    color: var(--q-light);
+}
+.q-footer-social a:hover {
+    color: var(--q-yellow);
+}
+.q-footer-title {
+    margin-bottom: 1.6rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #fff;
+}
+.q-footer-col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+.q-footer-col li,
+.q-footer-col a {
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: #aab3c2;
+}
+.q-footer-col a:hover,
+.q-footer-bottom a:hover {
+    color: #fff;
+}
+.q-footer-col a.q-footer-phone {
+    font-weight: 600;
+    color: var(--q-yellow);
+}
+.q-footer-col a.q-footer-phone:hover {
+    color: #fff;
+}
+.q-footer-col address {
+    margin: 0;
+}
+.q-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.2rem 3rem;
+    padding: 2.4rem 0 9rem;
+    font-size: 1.4rem;
+}
+.q-footer-bottom p {
+    margin: 0;
+    font-size: inherit;
+}
+.q-footer-bottom ul {
+    display: flex;
+    gap: 2.4rem;
+}
+.q-footer-bottom a {
+    color: #aab3c2;
+}
+@media (max-width: 992px) {
+    footer .mil-footer-content.q-footer {
+        padding-top: 5rem;
+    }
+    .q-footer-main {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3.2rem 2.4rem;
+    }
+    .q-footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+@media (max-width: 768px) {
+    .q-footer-main {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }

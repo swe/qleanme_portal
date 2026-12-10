@@ -189,8 +189,10 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
     const areaLabel = areaSqft >= AREA_MAX ? '1,800+ sq ft' : `${areaSqft.toLocaleString('en-CA')} sq ft`;
     const addressCity = addressPick?.city ?? null;
     const outOfArea = addressCity && !site.serviceAreas.some((c) => c.toLowerCase() === addressCity.toLowerCase());
+    const needsNumber = addressPick !== null && !/^\d/.test(addressPick.label);
     const addressHint =
         errors.address ??
+        (needsNumber ? 'Add the house or building number at the start.' : null) ??
         (outOfArea ? `${addressCity} is outside our usual area. Book anyway and we'll confirm we can get there, or refund you.` : null);
     const showUnit = propertyType !== 'house';
     const included = cleaning === 'move' ? [...INCLUDED_ITEMS, ...MOVE_INCLUDED] : INCLUDED_ITEMS;

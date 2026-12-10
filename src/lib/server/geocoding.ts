@@ -3,7 +3,7 @@ import { site } from '@/content/site';
 import { parseUnit } from '@/lib/address';
 
 /**
- * Address suggestions, British Columbia only, Metro Vancouver first.
+ * Address suggestions for Greater Vancouver, the area we clean, Metro Vancouver first.
  *
  * Neither provider knows apartment numbers, so we take the unit out of what
  * the customer typed, look up the building, and hand the unit back separately
@@ -34,14 +34,14 @@ interface Lookup {
 
 const LAT = 49.2488;
 const LNG = -122.9805;
-/** British Columbia, west,south,east,north as Geoapify wants it. */
-const BC_RECT = '-139.1,48.2,-114.0,60.0';
+/** Greater Vancouver out to the Fraser Valley, west,south,east,north. */
+const SERVICE_RECT = '-123.35,49.0,-122.0,49.5';
 /** Metro Vancouver, west,north,east,south. */
 const VIEWBOX = '-123.45,49.45,-122.2,48.95';
 const USER_AGENT = `QleanMe website (${site.email})`;
-const MAX_RESULTS = 6;
-/** OpenStreetMap cycle routes carry interpolated house numbers that duplicate real addresses. */
-const NOT_A_STREET = /\b(bike route|bikeway|greenway|trail|path|seawall)$/i;
+const MAX_RESULTS = 5;
+/** Cycle routes, trails and bridges show up as streets but nobody lives on them. */
+const NOT_A_STREET = /\b(bike route|bikeway|greenway|trail|path|seawall|bridge|tunnel|overpass)$/i;
 
 const cache = new Map<string, { at: number; value: Lookup }>();
 const CACHE_TTL = 24 * 60 * 60 * 1000;
@@ -96,13 +96,25 @@ interface MapboxContext {
     region?: { region_code?: string };
 }
 
+interface MapboxFeature {
+    feature_type?: string;
+    name?: string;
+    context?: MapboxContext;
+}
+
+/** Street-only matches (no house number yet) carry the street in `name` rather than in the context. */
+function mapboxStreet(p: MapboxFeature) {
+    const street = p.context?.address?.street_name ?? p.context?.street?.name ?? (p.feature_type === 'street' ? p.name : undefined);
+    return street && !NOT_A_STREET.test(street) ? street : undefined;
+}
+
 async function fromMapbox(street: string, unit: string | null, token: string): Promise<AddressSuggestion[]> {
     const params = new URLSearchParams({
         q: street,
         country: 'ca',
-        bbox: BC_RECT,
+        bbox: SERVICE_RECT,
         proximity: `${LNG},${LAT}`,
-        types: 'address',
+        types: 'address,street',
         autocomplete: 'true',
         language: 'en',
         limit: '10',
@@ -113,18 +125,18 @@ async function fromMapbox(street: string, unit: string | null, token: string): P
         signal: AbortSignal.timeout(5000),
     });
     if (!response.ok) throw new Error(`Mapbox geocoding failed: ${response.status}`);
-    const data: { features?: { properties?: { context?: MapboxContext } }[] } = await response.json();
+    const data: { features?: { properties?: MapboxFeature }[] } = await response.json();
     const results = (data.features ?? [])
-        .map((f) => f.properties?.context ?? {})
-        .filter((c) => c.region?.region_code === 'BC' && (c.address?.street_name ?? c.street?.name));
-    const isMetro = (c: MapboxContext) => c.district?.name === 'Metro Vancouver Regional District';
-    return [...results.filter(isMetro), ...results.filter((c) => !isMetro(c))].map((c) =>
+        .map((f) => f.properties ?? {})
+        .filter((p) => p.context?.region?.region_code === 'BC' && mapboxStreet(p));
+    const isMetro = (p: MapboxFeature) => p.context?.district?.name === 'Metro Vancouver Regional District';
+    return [...results.filter(isMetro), ...results.filter((p) => !isMetro(p))].map((p) =>
         toSuggestion(
             {
-                civic: c.address?.address_number,
-                street: c.address?.street_name ?? c.street?.name,
-                city: c.place?.name ?? c.locality?.name,
-                postcode: c.postcode?.name,
+                civic: p.context?.address?.address_number,
+                street: mapboxStreet(p),
+                city: p.context?.place?.name ?? p.context?.locality?.name,
+                postcode: p.context?.postcode?.name,
             },
             unit,
         ),
@@ -143,7 +155,7 @@ interface GeoapifyResult {
 async function fromGeoapify(street: string, unit: string | null, apiKey: string): Promise<AddressSuggestion[]> {
     const params = new URLSearchParams({
         text: street,
-        filter: `rect:${BC_RECT}`,
+        filter: `rect:${SERVICE_RECT}`,
         bias: `proximity:${LNG},${LAT}`,
         lang: 'en',
         limit: '10',
@@ -248,6 +260,10 @@ export async function suggestAddresses(query: string): Promise<Lookup> {
             if (name === 'osm') throw error;
             console.error(`${name} address lookup failed, trying the next provider`, error);
         }
+    }
+
+    if (/^\d/.test(street) && results.some((r) => /^\d/.test(r.label))) {
+        results = results.filter((r) => /^\d/.test(r.label));
     }
 
     const value = { suggestions: dedupe(results).slice(0, MAX_RESULTS), source };

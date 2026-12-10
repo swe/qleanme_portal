@@ -38,7 +38,7 @@ The contact page shows an embedded OpenStreetMap map. It needs no key.
 
 The booking form suggests addresses as you type, through `/api/address/suggest`, which runs on our server so the key never reaches the browser:
 
-- **With `MAPBOX_ACCESS_TOKEN`:** uses the [Mapbox Geocoding API](https://docs.mapbox.com/api/search/geocode/) (v6), which matches half-typed words and adds the postal code. Only British Columbia addresses are shown, with Metro Vancouver first. Mapbox requires the "© Mapbox" credit shown under the suggestions.
+- **With `MAPBOX_ACCESS_TOKEN`:** uses the [Mapbox Geocoding API](https://docs.mapbox.com/api/search/geocode/) (v6), which matches half-typed words and adds the postal code. Like the first version of the site, it only searches Greater Vancouver out to the Fraser Valley, shows up to five matches and includes streets as well as exact addresses. Picking a street without a number puts the cursor at the start and asks for the house number. Mapbox requires the "© Mapbox" credit shown under the suggestions.
 - **With `GEOAPIFY_API_KEY`:** used if Mapbox isn't set up, fails or finds nothing. [Geoapify](https://myprojects.geoapify.com)'s autocomplete works the same way. The free plan covers 3,000 lookups a day and asks for the "Powered by Geoapify" credit.
 - **No key, or both are down:** uses the public Nominatim server, limited to Metro Vancouver. Its rules allow one request a second, so the server queues and caches lookups. It only matches complete words.
 

@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Icon from '@/components/icons/Icon';
 
 export interface AddressPick {
     label: string;
@@ -28,11 +29,14 @@ export default function AddressInput({ id, value, onChange, onBlur, placeholder,
     const [active, setActive] = useState(-1);
     const [query, setQuery] = useState('');
     const [source, setSource] = useState<string | null>(null);
+    const [loading, setLoading] = useState(false);
+    const inputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
         if (query.trim().length < 3) return;
         const controller = new AbortController();
         const timer = setTimeout(async () => {
+            setLoading(true);
             try {
                 const response = await fetch(`/api/address/suggest?q=${encodeURIComponent(query)}`, { signal: controller.signal });
                 const data: { suggestions?: AddressPick[]; source?: string } = await response.json();
@@ -42,11 +46,14 @@ export default function AddressInput({ id, value, onChange, onBlur, placeholder,
                 setOpen(true);
             } catch {
                 /* typing continues to work without suggestions */
+            } finally {
+                if (!controller.signal.aborted) setLoading(false);
             }
-        }, 400);
+        }, 300);
         return () => {
             clearTimeout(timer);
             controller.abort();
+            setLoading(false);
         };
     }, [query]);
 
@@ -54,13 +61,18 @@ export default function AddressInput({ id, value, onChange, onBlur, placeholder,
     const showList = open && suggestions.length > 0;
 
     function choose(s: AddressPick) {
-        onChange([s.label, s.detail].filter(Boolean).join(', '), s);
+        const text = [s.label, s.detail].filter(Boolean).join(', ');
+        onChange(text, s);
         setOpen(false);
+        if (!/^\d/.test(s.label)) {
+            requestAnimationFrame(() => inputRef.current?.setSelectionRange(0, 0));
+        }
     }
 
     return (
         <div className="q-combo">
             <input
+                ref={inputRef}
                 id={id}
                 {...aria}
                 role="combobox"
@@ -96,6 +108,7 @@ export default function AddressInput({ id, value, onChange, onBlur, placeholder,
                 }}
                 required
             />
+            <Icon name={loading ? 'circle-notch' : 'location-dot'} className={`q-combo-icon${loading ? ' is-loading' : ''}`} />
             {showList && (
                 <ul id={listId} role="listbox" className="q-combo-list">
                     {suggestions.map((s, i) => (
