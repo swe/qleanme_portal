@@ -1,6 +1,6 @@
 /* -------------------------------------------
 QleanMe additions on top of the template.
-Brand: dark #323842, grey #8792a4, light #f3f4f6, yellow #EDCE29, blue #5A8CF5.
+Brand: dark #323842, grey #5f6b7d, light #f3f4f6, yellow #EDCE29, blue #3a68cf (darkened from #5A8CF5 and #8792a4 to pass WCAG AA contrast).
 Template sizing is rem-based on a 8-9px root, so 1rem is roughly 8px.
 ------------------------------------------- */
 
@@ -26,8 +26,8 @@ html {
     --q-grey: #5f6b7d;
     --q-light: #f3f4f6;
     --q-yellow: #EDCE29;
-    --q-blue: #5A8CF5;
-    --q-blue-dark: #3f6fd6;
+    --q-blue: #3a68cf;
+    --q-blue-dark: #2f5bbd;
     --q-radius: 1.6rem;
     --q-safe-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -232,7 +232,7 @@ body {
     touch-action: pan-y;
 }
 .q-compare:has(.q-compare-range:focus-visible) .q-compare-handle i {
-    outline: 0.3rem solid var(--q-blue, #5a8cf5);
+    outline: 0.3rem solid var(--q-blue);
     outline-offset: 0.3rem;
 }
 
@@ -1585,4 +1585,28 @@ label.q-service:hover {
 }
 .q-areas a:hover {
     text-decoration: underline;
+}
+
+/* Decorative section numbers are drawn by CSS so they stay out of the text layer */
+.q-section-number::after {
+    content: attr(data-number);
+}
+
+/* Links inside running text are underlined, so they don't rely on colour alone */
+p a:not(.mil-btn):not(.mil-link),
+li > a.mil-a-2,
+.q-note a,
+.q-bk-hint a,
+.q-prose a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* Footer and contact links get a full-size tap target */
+.q-footer-contact a,
+.q-footer-legal a,
+.q-footer-areas a {
+    display: inline-block;
+    min-height: 24px;
+    padding: 0.4rem 0;
 }

@@ -15,9 +15,7 @@ export default function SectionTitle({ children, number, id, as: Tag = 'h2' }: S
             </Tag>
             <div className="mil-dots" aria-hidden="true"></div>
             {number && (
-                <b className="mil-fs-24" aria-hidden="true">
-                    {number}
-                </b>
+                <b className="mil-fs-24 q-section-number" data-number={number} aria-hidden="true"></b>
             )}
         </div>
     );

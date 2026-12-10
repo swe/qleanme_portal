@@ -62,11 +62,11 @@ export default function DiscountPopup({ isOpen, onClose }: DiscountPopupProps) {
                                 <div className="mil-fs-40 mil-lh-100 mil-m-3 mil-fw-700">{site.firstCleanDiscountPercent}%</div>
                             </div>
                             <div>
-                                <p className="mil-m-1 mil-mb-15 mil-opacity-7">First time with us?</p>
+                                <p className="mil-m-1 mil-mb-15">First time with us?</p>
                                 <h2 id="discount-title" className="mil-fs-32 mil-mb-20">
                                     {site.firstCleanDiscountPercent}% off your first clean
                                 </h2>
-                                <p className="mil-m-1 mil-opacity-7">One code per household.</p>
+                                <p className="mil-m-1">One code per household.</p>
                             </div>
                         </div>
                     </div>

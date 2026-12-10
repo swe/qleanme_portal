@@ -151,7 +151,7 @@ export default function Hero() {
                                                 </span>
                                             </span>
                                             <span>
-                                                <span className="mil-m-1 mil-mb-15 mil-opacity-7 q-block">First time with us?</span>
+                                                <span className="mil-m-1 mil-mb-15 q-block">First time with us?</span>
                                                 <span className="mil-fs-32 q-block mil-fw-600">
                                                     {site.firstCleanDiscountPercent}% off your first clean
                                                 </span>
