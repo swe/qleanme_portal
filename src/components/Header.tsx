@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
 import Icon from '@/components/icons/Icon';
-import LogoMark from './LogoMark';
 
 const SERVICES = [
     { href: "/regular", label: "Regular cleaning" },
@@ -60,7 +59,6 @@ export default function Header() {
                     <div className="mil-left">
                         <Link href="/" className="mil-logo mil-hover-bri-105" aria-label={`${site.name} home`}>
                             <span className="q-wordmark" aria-hidden="true">
-                                <LogoMark className="q-logo-mark" />
                                 cleaningus<span className="q-wordmark-dot">.</span>
                             </span>
                         </Link>

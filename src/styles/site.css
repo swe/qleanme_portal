@@ -2515,16 +2515,3 @@ footer .q-dot {
     content: '.';
     color: var(--q-pink-deep);
 }
-
-/* Logo: the C mark sits in front of the wordmark and takes its colour */
-.q-wordmark,
-.q-footer-wordmark {
-    display: inline-flex;
-    align-items: center;
-}
-.q-logo-mark {
-    flex: none;
-    width: 1.1em;
-    height: 1.1em;
-    margin-right: 0.22em;
-}

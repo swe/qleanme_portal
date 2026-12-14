@@ -4,7 +4,6 @@ import { areaPath, areas } from '@/content/areas';
 import FooterVideo from './FooterVideo';
 import Icon from '@/components/icons/Icon';
 import { withDot } from '@/components/HeadingDot';
-import LogoMark from './LogoMark';
 
 const SOCIAL = [
     { key: 'instagram', label: 'Instagram', icon: 'instagram' },
@@ -26,7 +25,6 @@ export default function Footer() {
                     <div className="q-footer-main">
                         <div className="q-footer-brand">
                             <Link href="/" className="q-footer-wordmark mil-hover-bri-105" aria-label={`${site.name} home`}>
-                                <LogoMark className="q-logo-mark" />
                                 cleaningus<span className="q-wordmark-dot">.</span>
                             </Link>
                             <p className="q-footer-tagline">Condos only. Downtown only.</p>
