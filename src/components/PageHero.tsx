@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import RotatingCircleText from './RotatingCircleText';
 import Icon from '@/components/icons/Icon';
 import ScrollDownButton from './ScrollDownButton';
+import { withDot } from './HeadingDot';
 
 interface PageHeroProps {
     /** First line of the headline, gets the star. */
@@ -42,7 +43,7 @@ export default function PageHero({ title, titleEnd, intro, showScrollCue = true 
                             <h1 className="mil-column mil-sm-mb-0 mil-w-100 q-hero-title">
                                 <span className="mil-word-frame">
                                     <Star />
-                                    <span className="mil-fs-100 mil-sm-fs-72 mil-lh-110">{title}</span>
+                                    <span className="mil-fs-100 mil-sm-fs-72 mil-lh-110">{titleEnd ? title : withDot(title)}</span>
                                 </span>{' '}
                                 {titleEnd && (
                                     <span className="mil-word-frame mil-mb-40">
@@ -50,7 +51,7 @@ export default function PageHero({ title, titleEnd, intro, showScrollCue = true 
                                             <span className="q-neon-pill mil-sm-hidden" aria-hidden="true">
                                                 <Icon name="wand-magic-sparkles" />
                                             </span>
-                                            {titleEnd}
+                                            {withDot(titleEnd)}
                                         </span>
                                     </span>
                                 )}

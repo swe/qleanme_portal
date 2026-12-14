@@ -3,6 +3,7 @@ import { site } from '@/content/site';
 import { areaPath, areas } from '@/content/areas';
 import FooterVideo from './FooterVideo';
 import Icon from '@/components/icons/Icon';
+import { withDot } from '@/components/HeadingDot';
 
 const SOCIAL = [
     { key: 'instagram', label: 'Instagram', icon: 'instagram' },
@@ -43,7 +44,7 @@ export default function Footer() {
                             )}
                         </div>
                         <nav className="q-footer-col" aria-labelledby="footer-company">
-                            <h2 id="footer-company" className="q-footer-title">Company</h2>
+                            <h2 id="footer-company" className="q-footer-title">{withDot('Company')}</h2>
                             <ul>
                                 <li><Link href="/">Home</Link></li>
                                 <li><Link href="/about">About us</Link></li>
@@ -52,7 +53,7 @@ export default function Footer() {
                             </ul>
                         </nav>
                         <nav className="q-footer-col" aria-labelledby="footer-services">
-                            <h2 id="footer-services" className="q-footer-title">Services</h2>
+                            <h2 id="footer-services" className="q-footer-title">{withDot('Services')}</h2>
                             <ul>
                                 <li><Link href="/regular">Regular cleaning</Link></li>
                                 <li><Link href="/deep">Deep cleaning</Link></li>
@@ -61,7 +62,7 @@ export default function Footer() {
                             </ul>
                         </nav>
                         <nav className="q-footer-col" aria-labelledby="footer-areas">
-                            <h2 id="footer-areas" className="q-footer-title">Downtown only</h2>
+                            <h2 id="footer-areas" className="q-footer-title">{withDot('Downtown only')}</h2>
                             <ul>
                                 {areas.map((area) => (
                                     <li key={area.slug}>
@@ -71,7 +72,7 @@ export default function Footer() {
                             </ul>
                         </nav>
                         <div className="q-footer-col">
-                            <h2 className="q-footer-title">Hit us up</h2>
+                            <h2 className="q-footer-title">{withDot('Hit us up')}</h2>
                             <address>
                                 <ul>
                                     <li><a href={`mailto:${site.email}`} className="q-footer-phone">{site.email}</a></li>

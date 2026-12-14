@@ -2241,3 +2241,28 @@ pink and lime accents, display type, marquee strip.
     background: transparent;
     color: var(--q-grey);
 }
+
+/* Pink full stop that closes every heading */
+.q-dot {
+    color: var(--q-pink-deep);
+}
+.mil-hero-5 .q-dot,
+.mil-bg-m-1 .q-dot,
+.mil-bg-a-2 .q-dot,
+footer .q-dot {
+    color: var(--q-pink);
+}
+
+/* "condo✨inium": the sparkle bleeps out the m */
+.q-nowrap {
+    white-space: nowrap;
+}
+.q-sparkle {
+    display: inline-block;
+    width: 0.62em;
+    height: 0.62em;
+    margin: 0 -0.03em 0 0.02em;
+    vertical-align: 0.02em;
+    color: var(--q-lime);
+    filter: drop-shadow(0 0 0.12em rgba(198, 255, 61, 0.7));
+}

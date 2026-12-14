@@ -13,6 +13,7 @@ import { services } from '@/content/services';
 import { site } from '@/content/site';
 import { formatCad, startingPrice } from '@/lib/pricing';
 import { areaJsonLd, faqJsonLd, pageMetadata } from '@/lib/seo';
+import { withDot } from '@/components/HeadingDot';
 
 export const dynamicParams = false;
 
@@ -138,7 +139,7 @@ export default async function AreaPage({ params }: Props) {
                 <section className="mil-p-0-15" aria-labelledby="area-others">
                     <div className="container">
                         <h2 id="area-others" className="mil-fs-24 mil-mb-20">
-                            Also downtown
+                            {withDot('Also downtown')}
                         </h2>
                         <ul className="q-areas">
                             {otherAreas.map((other) => (

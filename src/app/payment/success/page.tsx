@@ -6,6 +6,7 @@ import { formatCad } from '@/lib/pricing';
 import { cleaningLabel, formatServiceDate } from '@/lib/orderSummary';
 import { site } from '@/content/site';
 import Icon from '@/components/icons/Icon';
+import { withDot } from '@/components/HeadingDot';
 
 export const metadata: Metadata = {
     title: 'Booking confirmed',
@@ -55,7 +56,7 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
                     ) : (
                         <>
                             <h1 className="mil-fs-48 mil-fw-700 mil-m-1 mil-mb-15">
-                                {result.kind === 'error' ? 'We couldn\'t load your booking' : 'No booking to show'}
+                                {withDot(result.kind === 'error' ? 'We couldn\'t load your booking' : 'No booking to show')}
                             </h1>
                             <p className="mil-fs-20 mil-m-2 mil-mb-40">
                                 {result.kind === 'error'
@@ -87,7 +88,7 @@ function Confirmed({ result }: { result: { kind: 'paid' | 'processing'; session:
                 <div className="mil-payment-icon-bg"></div>
             </div>
             <h1 className="mil-fs-48 mil-fw-700 mil-m-1 mil-mb-15">
-                {result.kind === 'paid' ? `It's a date${firstName ? `, ${firstName}` : ''}.` : 'Almost there.'}
+                {withDot(result.kind === 'paid' ? `It's a date${firstName ? `, ${firstName}` : ''}.` : 'Almost there.')}
             </h1>
             {result.kind === 'paid' && <p className="mil-fs-28 mil-fw-600 mil-m-1 mil-mb-15">We&apos;ve got the mess.</p>}
             <p className="mil-fs-20 mil-m-2 mil-mb-30">

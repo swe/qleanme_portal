@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Modal from './Modal';
+import { withDot } from '@/components/HeadingDot';
 
 interface VerificationModalProps {
     isOpen: boolean;
@@ -75,7 +76,7 @@ export default function VerificationModal({ isOpen, phone, onClose, onVerified }
     return (
         <Modal isOpen={isOpen} onClose={onClose} labelledBy="verify-title" windowClassName="q-modal-window" closeDisabled={busy}>
             <h2 id="verify-title" className="mil-fs-32 mil-mb-20">
-                Quick check on your number
+                {withDot('Quick check on your number')}
             </h2>
             {!codeSent ? (
                 <>

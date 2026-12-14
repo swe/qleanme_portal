@@ -7,6 +7,7 @@ import { site } from '@/content/site';
 import { formatCad, startingPrice } from '@/lib/pricing';
 import DiscountPopup from './DiscountPopup';
 import Icon from '@/components/icons/Icon';
+import { withDot } from './HeadingDot';
 
 const DISCOUNT_DISMISSED_KEY = 'cleaningus:discount-dismissed';
 const DISCOUNT_DELAY_MS = 15_000;
@@ -26,6 +27,16 @@ function Star({ position }: { position: 'start' | 'end' }) {
             <rect x="13.0078" y="45.2607" width="3.46874" height="62.7841" transform="rotate(-90 13.0078 45.2607)" />
             <rect x="21.5859" y="22.8096" width="3.46874" height="62.7841" transform="rotate(-45 21.5859 22.8096)" />
             <rect x="22.8125" y="67.2046" width="3.46874" height="62.7841" transform="rotate(-135 22.8125 67.2046)" />
+        </svg>
+    );
+}
+
+/** Stands in for the "m" in condominium, like a bleeped swear word. */
+function Sparkle() {
+    return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="q-sparkle" aria-hidden="true">
+            <path d="M10 2c0 5.5 3 9 8.5 10C13 13 10 16.5 10 22c0-5.5-3-9-8.5-10C7 11 10 7.5 10 2z" />
+            <path d="M19.5 1c0 2.3 1.2 3.7 3.5 4-2.3.3-3.5 1.7-3.5 4 0-2.3-1.2-3.7-3.5-4 2.3-.3 3.5-1.7 3.5-4z" />
         </svg>
     );
 }
@@ -63,15 +74,17 @@ export default function Hero() {
                                 <span className="mil-word-frame">
                                     <Star position="start" />
                                     <span className="mil-fs-100 mil-sm-fs-52 mil-lh-110 mil-m-3">
-                                        Dirty{' '}
-                                        <span className="q-neon-pill mil-sm-hidden" aria-hidden="true">
-                                            <Icon name="wand-magic-sparkles" />
+                                        Dirty <span className="q-sr-only">condominium</span>
+                                        <span className="q-nowrap" aria-hidden="true">
+                                            condo
+                                            <Sparkle />
+                                            inium
                                         </span>
-                                        condo?
+                                        ?
                                     </span>
                                 </span>{' '}
                                 <span className="mil-word-frame mil-mb-30">
-                                    <span className="mil-fs-100 mil-sm-fs-52 mil-lh-110 q-neon-text">We don&apos;t judge.</span>
+                                    <span className="mil-fs-100 mil-sm-fs-52 mil-lh-110 q-neon-text">{withDot('We don\'t judge.')}</span>
                                     <Star position="end" />
                                 </span>
                             </h1>

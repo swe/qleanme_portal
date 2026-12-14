@@ -9,6 +9,7 @@ import { site } from '@/content/site';
 import { areaPath, areas } from '@/content/areas';
 import SectionTitle from '@/components/SectionTitle';
 import Icon from '@/components/icons/Icon';
+import { withDot } from '@/components/HeadingDot';
 
 export const metadata: Metadata = pageMetadata('About us', 'Cleaningus cleans condos in Downtown Vancouver. Only condos, only downtown, never judging. Here\'s why we do it this way.', '/about');
 
@@ -28,7 +29,7 @@ export default function AboutPage() {
                         <div className="row mil-jcb">
                             <div className="col-12 col-lg-8">
                                 <article className="mil-publication mil-mb-15 q-prose">
-                                    <h2>Why Cleaningus exists</h2>
+                                    <h2>{withDot('Why Cleaningus exists')}</h2>
                                     <p>Downtown is for living. Rooftop drinks, late dinners, the seawall at sunset, sleeping in on Sunday.</p>
                                     <p>
                                         Scrubbing a shower isn&apos;t on that list. So we built a cleaning service for one kind of
@@ -36,20 +37,20 @@ export default function AboutPage() {
                                     </p>
                                     <blockquote>We&apos;re serious about cleaning. Everything else? Not so much.</blockquote>
 
-                                    <h2>Why only condos</h2>
+                                    <h2>{withDot('Why only condos')}</h2>
                                     <p>
                                         Because we&apos;d rather be very good at one thing. Concierge desks, fobs, buzzers, elevator
                                         bookings, compact kitchens, glass everywhere: condo life has its own rules, and we know them.
                                     </p>
 
-                                    <h2>Why only downtown</h2>
+                                    <h2>{withDot('Why only downtown')}</h2>
                                     <p>
                                         Short trips between buildings mean we spend our time cleaning, not stuck on a bridge.
                                         {' '}{site.neighbourhoods.slice(0, -1).join(', ')} and {site.neighbourhoods.at(-1)}. That&apos;s our
                                         turf, and we&apos;re staying in it.
                                     </p>
 
-                                    <h2>How it goes down</h2>
+                                    <h2>{withDot('How it goes down')}</h2>
                                     <ul>
                                         <li>You pick the clean, the date and your address. The price shows up straight away, with GST on top.</li>
                                         <li>The day before, we check how to get in. You don&apos;t need to be home.</li>
@@ -60,7 +61,7 @@ export default function AboutPage() {
                                         <li>Reviews on this site are real. Each one links to where the customer wrote it.</li>
                                     </ul>
 
-                                    <h2>Where we are now</h2>
+                                    <h2>{withDot('Where we are now')}</h2>
                                     <p>
                                         We&apos;re new. That means fewer reviews than the big names, and a team that actually picks up.
                                         Email <a href={`mailto:${site.email}`}>{site.email}</a> or call {site.phone.display}.
@@ -71,7 +72,7 @@ export default function AboutPage() {
                                 <div className="mil-sidebar mil-mb-f">
                                     <nav className="mil-sidebar-card mil-mb-15" aria-labelledby="about-nav">
                                         <h2 id="about-nav" className="mil-mb-40 mil-fs-24">
-                                            Services
+                                            {withDot('Services')}
                                         </h2>
                                         <div className="mil-dots mil-mb-40" aria-hidden="true"></div>
                                         <ul className="mil-categories">
@@ -82,7 +83,7 @@ export default function AboutPage() {
                                         </ul>
                                     </nav>
                                     <div className="mil-sidebar-card mil-mb-15 mil-bg-a-2">
-                                        <h2 className="mil-fs-24 mil-m-4 mil-mb-30">Want to talk first?</h2>
+                                        <h2 className="mil-fs-24 mil-m-4 mil-mb-30">{withDot('Want to talk first?')}</h2>
                                         <Link href="/contact" className="mil-link mil-m-4">
                                             Slide into our inbox <Icon name="arrow-right" className="mil-bg-a-1 mil-m-1" />
                                         </Link>

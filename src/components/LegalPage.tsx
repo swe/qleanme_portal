@@ -7,6 +7,7 @@ import Footer from './Footer';
 import PageHero from './PageHero';
 import { site } from '@/content/site';
 import Icon from '@/components/icons/Icon';
+import { withDot } from '@/components/HeadingDot';
 
 const LEGAL_LINKS = [
     { href: '/privacy', label: 'Privacy Policy' },
@@ -51,7 +52,7 @@ export default async function LegalPage({ title, file }: LegalPageProps) {
                             <div className="col-12 col-lg-4">
                                 <aside className="mil-sidebar mil-mb-f">
                                     <nav className="mil-sidebar-card mil-mb-15" aria-label="Legal pages">
-                                        <h2 className="mil-mb-40 mil-fs-24">Legal pages</h2>
+                                        <h2 className="mil-mb-40 mil-fs-24">{withDot('Legal pages')}</h2>
                                         <div className="mil-dots mil-mb-40" aria-hidden="true"></div>
                                         <ul className="mil-categories">
                                             {LEGAL_LINKS.map((link) => (
@@ -62,7 +63,7 @@ export default async function LegalPage({ title, file }: LegalPageProps) {
                                         </ul>
                                     </nav>
                                     <div className="mil-sidebar-card mil-aic mil-mb-15 mil-jcb mil-bg-a-2">
-                                        <h2 className="mil-fs-24 mil-m-4 mil-mb-30">Question about any of this?</h2>
+                                        <h2 className="mil-fs-24 mil-m-4 mil-mb-30">{withDot('Question about any of this?')}</h2>
                                         <Link href="/contact" className="mil-link mil-m-4 mil-mb-30">
                                             Ask us
                                             <Icon name="arrow-right" className="mil-bg-a-1 mil-m-1" />

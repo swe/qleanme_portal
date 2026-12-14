@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { withDot } from './HeadingDot';
 
 interface SectionTitleProps {
     children: ReactNode;
@@ -11,7 +12,7 @@ export default function SectionTitle({ children, number, id, as: Tag = 'h2' }: S
     return (
         <div className="mil-section-title mil-mb-f">
             <Tag id={id} className="mil-fs-36">
-                {children}
+                {withDot(children)}
             </Tag>
             <div className="mil-dots" aria-hidden="true"></div>
             {number && (

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Icon from '@/components/icons/Icon';
+import { withDot } from '@/components/HeadingDot';
 
 export default function NotFound() {
     return (
@@ -10,7 +11,7 @@ export default function NotFound() {
             <main id="main" className="mil-payment-page">
                 <div className="mil-payment-container">
                     <div className="mil-payment-content mil-animated">
-                        <h1 className="mil-fs-48 mil-fw-700 mil-m-1 mil-mb-15">Nothing to clean here.</h1>
+                        <h1 className="mil-fs-48 mil-fw-700 mil-m-1 mil-mb-15">{withDot('Nothing to clean here.')}</h1>
                         <p className="mil-fs-20 mil-m-2 mil-mb-40">
                             That page doesn&apos;t exist. It ghosted us too. The good stuff is on the home page.
                         </p>

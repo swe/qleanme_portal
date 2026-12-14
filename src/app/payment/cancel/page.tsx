@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { site } from '@/content/site';
 import Icon from '@/components/icons/Icon';
+import { withDot } from '@/components/HeadingDot';
 
 export const metadata: Metadata = {
     title: 'Payment cancelled',
@@ -19,7 +20,7 @@ export default function PaymentCancelPage() {
                         </div>
                         <div className="mil-payment-icon-bg"></div>
                     </div>
-                    <h1 className="mil-fs-48 mil-fw-700 mil-m-1 mil-mb-15">No payment made</h1>
+                    <h1 className="mil-fs-48 mil-fw-700 mil-m-1 mil-mb-15">{withDot('No payment made')}</h1>
                     <p className="mil-fs-20 mil-m-2 mil-mb-40">
                         Cold feet? No problem. You left the payment page, so nothing was charged and nothing is booked. If something about the
                         price or the form put you off, we&apos;d honestly like to know: {' '}
