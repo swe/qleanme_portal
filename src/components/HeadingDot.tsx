@@ -1,12 +1,13 @@
 import { Children, Fragment, type ReactNode } from 'react';
 
-const CLOSING = /[.?!]$/;
+const QUESTION_OR_SHOUT = /[?!]$/;
 
-/** Turns a heading's closing punctuation pink, or adds a pink full stop when it has none. */
+/** Turns a heading's closing full stop pink, or adds one. Questions and exclamations are left alone. */
 export function withDot(content: ReactNode): ReactNode {
     if (typeof content === 'string') {
         const text = content.trimEnd();
-        if (CLOSING.test(text)) {
+        if (QUESTION_OR_SHOUT.test(text)) return text;
+        if (text.endsWith('.')) {
             return (
                 <>
                     {text.slice(0, -1)}

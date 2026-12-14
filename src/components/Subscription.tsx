@@ -21,7 +21,7 @@ export default function Subscription({ number, showIntro = true }: { number?: st
                         <div key={plan.id} className="col-md-6 col-lg-4 mil-mb-15">
                             <div className="mil-subscription-card mil-bg-m-4 mil-br-md">
                                 <div className={`mil-card-head ${plan.accent}`}>
-                                    <h3 className={`mil-fs-24 ${plan.accent === 'mil-bg-a-1' ? 'mil-m-1' : 'mil-m-4'}`}>{plan.name}</h3>
+                                    <h3 className="mil-fs-24 mil-m-4">{plan.name}</h3>
                                 </div>
                                 <div className="mil-card-body">
                                     <p className="mil-m-1 mil-fs-20 mil-fw-600 mil-mb-15">

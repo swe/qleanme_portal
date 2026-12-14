@@ -31,6 +31,7 @@ html {
     --q-blue-dark: #5B21B6;
     --q-pink: #FF2E88;
     --q-pink-deep: #E0157A;
+    --q-pink-hot: #D10F6E;
     --q-lime: #C6FF3D;
     --q-ink: #0B0B0F;
     --q-radius: 1.6rem;
@@ -2094,7 +2095,7 @@ pink and lime accents, display type, marquee strip.
 }
 .q-neon-text {
     color: var(--q-pink);
-    text-shadow: 0 0 2rem rgba(255, 46, 136, 0.55), 0 0 6rem rgba(255, 46, 136, 0.3);
+    text-shadow: 0.045em 0.045em 0 var(--q-blue);
 }
 .q-neon-pill {
     display: inline-flex;
@@ -2265,4 +2266,15 @@ footer .q-dot {
     vertical-align: 0.02em;
     color: var(--q-lime);
     filter: drop-shadow(0 0 0.12em rgba(198, 255, 61, 0.7));
+}
+
+/* Pink surfaces that carry text use a deeper pink with white text (5.2:1) */
+.mil-btn.mil-bg-a-1,
+.mil-discount-card .mil-text-part.mil-bg-a-1,
+.mil-card-head.mil-bg-a-1 {
+    background-color: var(--q-pink-hot) !important;
+    color: #fff;
+}
+.mil-discount-card .mil-text-part.mil-bg-a-1 :is(h2, .mil-fs-32, .mil-m-1) {
+    color: #fff;
 }

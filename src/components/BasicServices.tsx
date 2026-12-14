@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ADDON_OPTIONS, formatCad, startingPrice, type CleaningId } from '@/lib/pricing';
 import SectionTitle from './SectionTitle';
+import { withDot } from './HeadingDot';
 
 const SERVICES: { id: CleaningId; href: string; title: [string, string]; blurb: string; points: string[] }[] = [
     {
@@ -69,7 +70,7 @@ export default function BasicServices({ number = '01' }: { number?: string }) {
 
                 <div className="q-extras mil-bg-m-4 mil-br-md">
                     <h3 className="mil-fs-30 mil-lh-110 mil-mb-20">
-                        Extras, if you&apos;re into that.
+                        {withDot('Extras, if you\'re into that.')}
                     </h3>
                     <ul className="q-areas">
                         {ADDON_OPTIONS.map((option) => (
