@@ -5,11 +5,8 @@ import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
 import SectionTitle from '@/components/SectionTitle';
 import ContactForm from '@/components/ContactForm';
-import Link from 'next/link';
 import { site } from '@/content/site';
-import { areaPath, areas } from '@/content/areas';
 import Icon from '@/components/icons/Icon';
-import { withDot } from '@/components/HeadingDot';
 
 export const metadata: Metadata = pageMetadata('Contact', `Questions about condo cleaning in Downtown Vancouver? Call ${site.phone.display}, email ${site.email}, or slide into our inbox.`, '/contact');
 
@@ -21,23 +18,6 @@ function TextThread() {
             <p className="q-bubble is-you">my place is a crime scene</p>
             <p className="q-bubble is-us">We&apos;re up. Tomorrow at 10?</p>
             <p className="q-bubble is-you">yes pls</p>
-        </div>
-    );
-}
-
-function Turf() {
-    return (
-        <div className="q-turf mil-br-md">
-            <h3 className="mil-fs-30 mil-lh-110 mil-mb-20">{withDot('Our turf')}</h3>
-            <p className="mil-mb-30">Downtown Vancouver and nowhere else. If your condo is here, we&apos;re in.</p>
-            <ul className="q-areas mil-mb-30">
-                {areas.map((area) => (
-                    <li key={area.slug}>
-                        <Link href={areaPath(area)}>{area.name}</Link>
-                    </li>
-                ))}
-            </ul>
-            <p className="q-turf-postal">Postal codes starting {site.serviceArea.postalPrefixes.join(', ')}</p>
         </div>
     );
 }
@@ -71,9 +51,6 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                         <div className="row">
                             <div className="col-lg-7 mil-mb-15">
                                 <ContactForm initialTopic={initialTopic} />
-                            </div>
-                            <div className="col-lg-5 mil-mb-15">
-                                <Turf />
                             </div>
                         </div>
                     </div>
