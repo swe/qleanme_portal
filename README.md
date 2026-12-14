@@ -41,9 +41,7 @@ The end-to-end tests mock Stripe, Telegram, SMS and address lookups, so they nev
 | Address suggestions | `MAPBOX_ACCESS_TOKEN`, optional backup `GEOAPIFY_API_KEY` | Falls back to Nominatim, which matches whole words only |
 | Live chat | `NEXT_PUBLIC_TAWK_CHAT_URL` | Uses the default Tawk link |
 
-### Map and address search
-
-The contact page shows an embedded OpenStreetMap map of the downtown service area. It needs no key.
+### Address search
 
 The booking form suggests addresses as you type, through `/api/address/suggest`, which runs on our server so the key never reaches the browser:
 

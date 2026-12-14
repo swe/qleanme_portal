@@ -9,7 +9,7 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "connect-src 'self'",
-  "frame-src https://tawk.to https://*.tawk.to https://www.openstreetmap.org",
+  "frame-src https://tawk.to https://*.tawk.to",
   "worker-src 'self' blob:",
   "media-src 'self'",
   "object-src 'none'",
