@@ -3,15 +3,15 @@ import SectionTitle from './SectionTitle';
 
 const STEPS = [
     {
-        title: 'Tell us about your place',
-        text: 'Pick your clean, your date and your address. Your price updates as you go.',
+        title: 'Tell us what\'s dirty',
+        text: 'Pick your clean, your date and your condo. Your price updates as you go. No awkward phone call.',
     },
     {
-        title: 'Book and pay online',
-        text: 'Pay by card through Stripe. Your booking is confirmed once the payment goes through.',
+        title: 'Pay',
+        text: 'By card, through Stripe. Your booking is confirmed once the payment goes through.',
     },
     {
-        title: 'Get on with your day',
+        title: 'Go back to what you were doing',
         text: `We confirm access the day before and text when we're on the way. Not quite right? Tell us within ${site.reCleanWindowHours} hours and we'll come back.`,
     },
 ] as const;
@@ -21,7 +21,7 @@ export default function HowItWorks({ number }: { number?: string }) {
         <section className="mil-p-0-15" id="how-it-works" aria-labelledby="how-it-works-title">
             <div className="container">
                 <SectionTitle id="how-it-works-title" number={number}>
-                    Getting clean is easy.
+                    Easier than your last date.
                 </SectionTitle>
                 <ol className="row q-plain-list">
                     {STEPS.map((step, i) => (

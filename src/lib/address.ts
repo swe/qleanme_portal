@@ -51,6 +51,23 @@ export function normalizeUnit(input: string): string {
         .toUpperCase();
 }
 
+/** The forward sortation area ("V6B") of the last Canadian postal code in the text, or null if there isn't one. */
+export function postalArea(text: string): string | null {
+    const matches = [...text.toUpperCase().matchAll(/\b([A-Z]\d[A-Z])\s?\d[A-Z]\d\b/g)];
+    return matches.at(-1)?.[1] ?? null;
+}
+
+/**
+ * True only when we can tell the address is outside the area we clean: its postal
+ * code isn't one of `prefixes`, or a suggestion put it in another city. An address
+ * with neither is given the benefit of the doubt.
+ */
+export function isOutsideArea(address: string, prefixes: readonly string[], city?: string | null): boolean {
+    const area = postalArea(address);
+    if (area) return !prefixes.includes(area);
+    return Boolean(city) && city!.trim().toLowerCase() !== 'vancouver';
+}
+
 /** "304", "1000 Beach Avenue, Vancouver" -> "304-1000 Beach Avenue, Vancouver", as Canada Post writes it. */
 export function fullAddress(unit: string, address: string): string {
     if (!unit) return address;

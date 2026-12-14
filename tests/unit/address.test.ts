@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fullAddress, normalizeUnit, parseUnit } from '@/lib/address';
+import { fullAddress, isOutsideArea, normalizeUnit, parseUnit, postalArea } from '@/lib/address';
 
 describe('parseUnit', () => {
     it.each([
@@ -48,5 +48,23 @@ describe('fullAddress', () => {
     });
     it('leaves the address alone without a unit', () => {
         expect(fullAddress('', '1000 Beach Avenue')).toBe('1000 Beach Avenue');
+    });
+});
+
+describe('service area', () => {
+    const downtown = ['V6B', 'V6C', 'V6E', 'V6G', 'V6Z'];
+
+    it('finds the postal area', () => {
+        expect(postalArea('1000 Beach Avenue, Vancouver, BC V6E 1T7')).toBe('V6E');
+        expect(postalArea('1 water st v6b1a1')).toBe('V6B');
+        expect(postalArea('1000 Beach Avenue')).toBeNull();
+    });
+
+    it('turns away postal codes and cities outside downtown', () => {
+        expect(isOutsideArea('1 Water St, Vancouver, BC V6B 1A1', downtown)).toBe(false);
+        expect(isOutsideArea('4500 W 10th Ave, Vancouver, BC V6R 2J1', downtown)).toBe(true);
+        expect(isOutsideArea('4700 Kingsway', downtown, 'Burnaby')).toBe(true);
+        expect(isOutsideArea('1000 Beach Ave', downtown, 'Vancouver')).toBe(false);
+        expect(isOutsideArea('1000 Beach Ave', downtown)).toBe(false);
     });
 });

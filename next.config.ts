@@ -29,6 +29,16 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      { source: "/areas/vancouver", destination: "/areas/downtown-core", permanent: true },
+      ...["port-moody", "coquitlam", "burnaby", "richmond", "surrey"].map((slug) => ({
+        source: `/areas/${slug}`,
+        destination: "/",
+        permanent: true,
+      })),
+    ];
+  },
   async headers() {
     return [
       {

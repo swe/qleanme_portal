@@ -10,6 +10,7 @@ import SectionTitle from '@/components/SectionTitle';
 import BookingFlow from '@/components/booking/BookingFlow';
 import { areaBySlug, areaPath, areas } from '@/content/areas';
 import { services } from '@/content/services';
+import { site } from '@/content/site';
 import { formatCad, startingPrice } from '@/lib/pricing';
 import { areaJsonLd, faqJsonLd, pageMetadata } from '@/lib/seo';
 
@@ -24,7 +25,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const area = areaBySlug((await params).slug);
     if (!area) return {};
-    return pageMetadata(`House cleaning in ${area.city}, BC`, area.metaDescription, areaPath(area));
+    return pageMetadata(`Condo cleaning in ${area.name}, Vancouver`, area.metaDescription, areaPath(area));
 }
 
 export default async function AreaPage({ params }: Props) {
@@ -39,12 +40,12 @@ export default async function AreaPage({ params }: Props) {
             <Header />
             <main id="main">
                 <PageHero
-                    title="Cleaning in"
-                    titleEnd={area.city}
+                    title="Condo cleaning in"
+                    titleEnd={area.name}
                     intro={
                         <p>
-                            Regular, deep and move-out cleans in {area.city}, from{' '}
-                            {formatCad(startingPrice('regular'), { decimals: false })}, tax included.{' '}
+                            Regular, deep and move-out condo cleans in {area.name}, from{' '}
+                            {formatCad(startingPrice('regular'))} + GST.{' '}
                             <a href="#booking" className="mil-a-2">
                                 Get a price for your place
                             </a>
@@ -56,7 +57,7 @@ export default async function AreaPage({ params }: Props) {
                 <section className="mil-p-f-15" id="scroll" aria-labelledby="area-about">
                     <div className="container">
                         <SectionTitle id="area-about" number="01">
-                            A bit about {area.city}.
+                            Life in {area.name}.
                         </SectionTitle>
                         <div className="row">
                             <div className="col-lg-8 mil-mb-30">
@@ -73,10 +74,10 @@ export default async function AreaPage({ params }: Props) {
                 <section className="mil-p-0-15" aria-labelledby="area-neighbourhoods">
                     <div className="container">
                         <SectionTitle id="area-neighbourhoods" number="02">
-                            Neighbourhoods we clean
+                            Pockets we clean
                         </SectionTitle>
                         <ul className="row q-plain-list q-neighbourhoods">
-                            {area.neighbourhoods.map((hood) => (
+                            {area.spots.map((hood) => (
                                 <li key={hood.name} className="col-sm-6 col-lg-4 mil-mb-15">
                                     <div className="mil-bg-m-4 mil-br-md q-neighbourhood">
                                         <strong>{hood.name}</strong>
@@ -85,7 +86,7 @@ export default async function AreaPage({ params }: Props) {
                                 </li>
                             ))}
                         </ul>
-                        <p className="q-note mil-mt-15">Not on the list? If it&apos;s in {area.city}, we cover it.</p>
+                        <p className="q-note mil-mt-15">Not on the list? If your postal code starts {site.serviceArea.postalPrefixes.join(', ')}, we cover it.</p>
                     </div>
                 </section>
 
@@ -110,7 +111,7 @@ export default async function AreaPage({ params }: Props) {
                 <section className="mil-p-0-15" aria-labelledby="area-services">
                     <div className="container">
                         <SectionTitle id="area-services" number="04">
-                            What we clean in {area.city}
+                            What we clean in {area.name}
                         </SectionTitle>
                         <ul className="row q-plain-list">
                             {serviceList.map((service) => (
@@ -120,7 +121,7 @@ export default async function AreaPage({ params }: Props) {
                                             {service.heroTitle} {service.heroTitleEnd}
                                         </h3>
                                         <p className="mil-lh-160 mil-mb-15">{area.cleans[service.id]}</p>
-                                        <p>From {formatCad(startingPrice(service.id), { decimals: false })}, tax included</p>
+                                        <p>From {formatCad(startingPrice(service.id))} + GST</p>
                                     </Link>
                                 </li>
                             ))}
@@ -130,20 +131,20 @@ export default async function AreaPage({ params }: Props) {
 
                 <HowItWorks number="05" />
 
-                <BookingFlow number="06" title={`How much for a clean in ${area.city}?`} />
+                <BookingFlow number="06" title={`How much for a clean in ${area.name}?`} />
 
-                <FAQ number="07" items={area.faq} title={`Questions from ${area.city}.`} />
+                <FAQ number="07" items={area.faq} title={`Questions from ${area.name}.`} />
 
                 <section className="mil-p-0-15" aria-labelledby="area-others">
                     <div className="container">
                         <h2 id="area-others" className="mil-fs-24 mil-mb-20">
-                            We also clean in
+                            Also downtown
                         </h2>
                         <ul className="q-areas">
                             {otherAreas.map((other) => (
                                 <li key={other.slug} className="q-pill-light">
                                     <Link href={areaPath(other)}>
-                                        {other.city}
+                                        {other.name}
                                     </Link>
                                 </li>
                             ))}
@@ -152,7 +153,7 @@ export default async function AreaPage({ params }: Props) {
                 </section>
             </main>
             <Footer />
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(areaJsonLd(area.city, areaPath(area))) }} />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(areaJsonLd(area.name, areaPath(area))) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(area.faq)) }} />
         </>
     );

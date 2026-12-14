@@ -1,7 +1,10 @@
+import { calculateQuote, presetArea } from '@/lib/pricing';
+import { site } from './site';
+
 export interface Plan {
     id: string;
     name: string;
-    /** Monthly price in dollars, GST included. */
+    /** Monthly price in cents, before GST. */
     pricePerMonth: number;
     visitsPerMonth: number;
     visits: string;
@@ -10,40 +13,51 @@ export interface Plan {
     accent: 'mil-bg-m-1' | 'mil-bg-a-2' | 'mil-bg-a-1';
 }
 
-/**
- * Set close to Metro Vancouver recurring rates (late 2026, tax included):
- * about $145 to $165 a visit for a one-bedroom and $200 to $230 for a
- * two-bed, two-bath, with 10 to 20% off for weekly visits.
- */
+/** A regular clean of the given layout from the calculator, times the visits, minus the plan discount. */
+function monthly(bedrooms: number, bathrooms: number, visitsPerMonth: number, discount: number): number {
+    const { subtotal } = calculateQuote({
+        cleaning: 'regular',
+        bedrooms,
+        bathrooms,
+        otherRooms: 0,
+        areaSqft: presetArea(bedrooms, bathrooms),
+        cleaners: 1,
+        addons: [],
+    });
+    return Math.round(subtotal * visitsPerMonth * (1 - discount));
+}
+
+const skip = `Skip a visit with ${site.cancellationNoticeHours} hours' notice`;
+
 export const plans: Plan[] = [
     {
-        id: 'every-two-weeks',
-        name: 'Every two weeks',
-        pricePerMonth: 299,
+        id: 'situationship',
+        name: 'The Situationship',
+        pricePerMonth: monthly(1, 1, 2, 0.05),
         visitsPerMonth: 2,
-        visits: '2 visits a month',
+        visits: 'Every two weeks, 2 visits a month',
         fits: 'Studios and one-bedroom condos',
-        includes: ['Regular clean every visit', 'Same cleaner when we can', 'Skip a visit with 48 hours\' notice'],
+        includes: ['Regular clean every visit', 'Same cleaner when we can', skip],
         accent: 'mil-bg-m-1',
     },
     {
-        id: 'weekly',
-        name: 'Weekly',
-        pricePerMonth: 649,
+        id: 'exclusive',
+        name: 'Exclusive',
+        pricePerMonth: monthly(1, 1, 4, 0.1),
         visitsPerMonth: 4,
-        visits: '4 visits a month',
-        fits: 'Up to 2 bedrooms and 2 bathrooms',
-        includes: ['Regular clean every visit', 'Inside fridge or oven once a month', 'Same cleaner when we can'],
+        visits: 'Weekly, 4 visits a month',
+        fits: 'Studios and one-bedroom condos',
+        includes: ['Regular clean every visit', 'Same cleaner when we can', skip],
         accent: 'mil-bg-a-2',
     },
     {
-        id: 'weekly-family',
-        name: 'Weekly, family home',
-        pricePerMonth: 899,
+        id: 'moving-in-together',
+        name: 'Moving In Together',
+        pricePerMonth: monthly(2, 2, 4, 0.1),
         visitsPerMonth: 4,
-        visits: '4 visits a month',
-        fits: '3 bedrooms or more, townhouses and houses',
-        includes: ['One deep clean and three regular each month', 'Add-ons included', 'Priority on weekend slots'],
+        visits: 'Weekly, 4 visits a month',
+        fits: 'Two-bedroom, two-bathroom condos',
+        includes: ['Regular clean every visit', 'Same cleaner when we can', skip],
         accent: 'mil-bg-a-1',
     },
 ];

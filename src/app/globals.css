@@ -48,7 +48,7 @@
   width: 6rem;
   height: 6rem;
   border-radius: 50%;
-  background-color: #323842;
+  background-color: #0B0B0F;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -67,7 +67,7 @@
   width: 0;
   height: 0;
   transition: 0.2s cubic-bezier(0, 0, 0.3642, 1);
-  color: #EDCE29;
+  color: #FF2E88;
 }
 
 .mil-right-buttons-frame .mil-right-buttons .mil-side-btn.mil-back-to-top.mil-active {
@@ -84,13 +84,13 @@
   opacity: 1;
   margin-bottom: 0; /* No margin needed as it's the last button */
   transition: 0.2s cubic-bezier(0, 0, 0.3642, 1);
-  color: #EDCE29;
+  color: #FF2E88;
 }
 
 /* Support button icon (headset / close) */
 .mil-right-buttons-frame .mil-right-buttons .mil-side-btn.mil-support-btn::after {
   font-weight: 900;
-  color: #EDCE29;
+  color: #FF2E88;
   display: inline-block;
 }
 
@@ -161,7 +161,7 @@
 
 /* Hero styles - moved from inline styles */
 .mil-city-text {
-  color: #F6D62D !important;
+  color: #C6FF3D !important;
   display: inline-block !important;
   opacity: 1 !important;
   transform: translateY(0) !important;
@@ -223,19 +223,19 @@ html.q-js .mil-up {
 
 /* Header links - always black on desktop (except dropdown) */
 .mil-top-panel .mil-main-menu ul li a {
-  color: #323842 !important;
+  color: #0B0B0F !important;
 }
 
 .mil-top-panel .mil-main-menu ul li.mil-has-children > .q-menu-toggle {
-  color: #323842 !important;
+  color: #0B0B0F !important;
 }
 
 .mil-top-panel.mil-scroll .mil-main-menu ul li a {
-  color: #323842 !important;
+  color: #0B0B0F !important;
 }
 
 .mil-top-panel.mil-scroll .mil-main-menu ul li.mil-has-children > .q-menu-toggle {
-  color: #323842 !important;
+  color: #0B0B0F !important;
 }
 
 /* Home page - white menu items before scrolling on desktop */
@@ -249,11 +249,11 @@ html.q-js .mil-up {
 
 /* All other pages (not home) - always black text on desktop (even with mil-tp-invert) */
 .mil-tp-invert .mil-top-panel:not(.mil-home-page) .mil-main-menu > ul > li > a {
-  color: #323842 !important;
+  color: #0B0B0F !important;
 }
 
 .mil-tp-invert .mil-top-panel:not(.mil-home-page) .mil-main-menu ul li.mil-has-children > .q-menu-toggle {
-  color: #323842 !important;
+  color: #0B0B0F !important;
 }
 
 .mil-top-panel.mil-home-page:not(.mil-scroll) .mil-tp-phone a {
@@ -261,11 +261,11 @@ html.q-js .mil-up {
 }
 
 .mil-top-panel .mil-tp-phone a {
-  color: #323842 !important;
+  color: #0B0B0F !important;
 }
 
 .mil-top-panel.mil-scroll .mil-tp-phone a {
-  color: #323842 !important;
+  color: #0B0B0F !important;
 }
 
 /* Dropdown menu - always white text on desktop */
@@ -296,87 +296,87 @@ html.q-js .mil-up {
 /* Mobile menu - always black text */
 @media (max-width: 992px) {
   .mil-main-menu ul li a {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-main-menu ul li.mil-has-children > .q-menu-toggle {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-main-menu ul li ul li a {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-top-panel .mil-main-menu ul li a {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-top-panel .mil-main-menu ul li.mil-has-children > .q-menu-toggle {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-top-panel .mil-main-menu ul li ul li a {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-top-panel.mil-scroll .mil-main-menu ul li a {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-top-panel.mil-scroll .mil-main-menu ul li.mil-has-children > .q-menu-toggle {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-top-panel.mil-scroll .mil-main-menu ul li ul li a {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-tp-invert .mil-top-panel .mil-main-menu ul li a {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-tp-invert .mil-top-panel .mil-main-menu ul li.mil-has-children > .q-menu-toggle {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-tp-invert .mil-top-panel .mil-main-menu ul li ul li a {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-top-panel.mil-home-page .mil-main-menu ul li a {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-top-panel.mil-home-page .mil-main-menu ul li.mil-has-children > .q-menu-toggle {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-top-panel.mil-home-page .mil-main-menu ul li ul li a {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-top-panel.mil-home-page:not(.mil-scroll) .mil-main-menu ul li a {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-top-panel.mil-home-page:not(.mil-scroll) .mil-main-menu ul li.mil-has-children > .q-menu-toggle {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-top-panel.mil-home-page:not(.mil-scroll) .mil-tp-phone a {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-top-panel.mil-dark-text .mil-main-menu ul li a {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-top-panel.mil-dark-text .mil-main-menu ul li.mil-has-children > .q-menu-toggle {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
   
   .mil-top-panel.mil-dark-text .mil-main-menu ul li ul li a {
-    color: #323842 !important;
+    color: #0B0B0F !important;
   }
 }
 
@@ -387,7 +387,7 @@ html.q-js .mil-up {
   align-items: center;
   justify-content: center;
   padding: 2rem;
-  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  background: linear-gradient(135deg, #F4F1EC 0%, #e5e7eb 100%);
   position: relative;
   overflow: hidden;
 }
@@ -399,7 +399,7 @@ html.q-js .mil-up {
   right: -50%;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle, rgba(90, 140, 245, 0.05) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.05) 0%, transparent 70%);
   animation: pulse 8s ease-in-out infinite;
 }
 

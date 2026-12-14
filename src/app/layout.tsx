@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Monoton } from "next/font/google";
+import { Outfit, Monoton, Bricolage_Grotesque } from "next/font/google";
 import "../styles/MilAdditions.css";
 import "./globals.css";
 import "../styles/BootstrapGrid.css";
@@ -15,6 +15,13 @@ const outfit = Outfit({
   display: "swap",
 });
 
+const display = Bricolage_Grotesque({
+  variable: "--font-display",
+  weight: ["600", "800"],
+  subsets: ["latin"],
+  display: "swap",
+});
+
 const monoton = Monoton({
   variable: "--font-monoton",
   weight: "400",
@@ -25,7 +32,7 @@ const monoton = Monoton({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Home cleaning services in Metro Vancouver`,
+    default: `${site.name} | Condo cleaning in Downtown Vancouver`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -35,7 +42,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_CA",
     siteName: site.name,
-    title: `${site.name} | Home cleaning services in Metro Vancouver`,
+    title: `${site.name} | Condo cleaning in Downtown Vancouver`,
     description: site.description,
     url: "/",
   },
@@ -49,7 +56,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#5A8CF5",
+  themeColor: "#0B0B0F",
 };
 
 export default function RootLayout({
@@ -58,7 +65,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-CA" className={`${outfit.variable} ${monoton.variable}`} data-scroll-behavior="smooth">
+    <html lang="en-CA" className={`${outfit.variable} ${display.variable} ${monoton.variable}`} data-scroll-behavior="smooth">
       <body className="mil-tp-invert antialiased" suppressHydrationWarning>
         <a href="#main" className="q-skip-link">
           Skip to content

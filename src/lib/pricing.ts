@@ -3,9 +3,7 @@ import { z } from 'zod';
 // Our CSP blocks eval, so stop zod probing for it (the probe logs a CSP violation in the browser).
 z.config({ jitless: true });
 
-export type PropertyType = 'apartment' | 'house' | 'townhouse';
 export type CleaningId = 'regular' | 'deep' | 'move';
-export type AddonId = 'windows' | 'appliances' | 'pet';
 
 export const GST_RATE = 0.05;
 
@@ -20,12 +18,6 @@ export const CLEANING_OPTIONS: { id: CleaningId; label: string; short: string }[
     { id: 'move', label: 'Move in/out cleaning', short: 'Move in/out' },
 ];
 
-export const PROPERTY_OPTIONS: { id: PropertyType; label: string }[] = [
-    { id: 'apartment', label: 'Apartment / condo' },
-    { id: 'townhouse', label: 'Townhouse' },
-    { id: 'house', label: 'House' },
-];
-
 export const INCLUDED_ITEMS = [
     'Floors vacuumed and mopped',
     'Dusting',
@@ -33,17 +25,60 @@ export const INCLUDED_ITEMS = [
     'Trash taken out',
 ];
 
-export const ADDON_OPTIONS: { id: AddonId; label: string }[] = [
-    { id: 'windows', label: 'Inside windows' },
-    { id: 'appliances', label: 'Inside fridge, oven and microwave' },
-    { id: 'pet', label: 'Pet hair clean-up' },
+const ALL: CleaningId[] = ['regular', 'deep', 'move'];
+/** A move-out clean already covers the inside of appliances and cabinets, and there's nobody living there. */
+const LIVED_IN: CleaningId[] = ['regular', 'deep'];
+
+export const ADDON_IDS = [
+    'after-party',
+    'balcony',
+    'fridge',
+    'oven',
+    'cabinets',
+    'windows',
+    'blinds',
+    'walls',
+    'odour',
+    'sheets',
+    'laundry',
+    'dishes',
+    'pet',
+] as const;
+export type AddonId = (typeof ADDON_IDS)[number];
+
+export interface AddonOption {
+    id: AddonId;
+    label: string;
+    detail: string;
+    /** Cents, before GST. */
+    price: number;
+    for: CleaningId[];
+}
+
+export const ADDON_OPTIONS: AddonOption[] = [
+    { id: 'after-party', label: 'After-party cleanup', detail: 'Bottles and cans out, sticky floors and counters degreased, glitter hunted down.', price: 4945, for: LIVED_IN },
+    { id: 'balcony', label: 'Balcony', detail: 'Swept and wiped down, railings and glass included.', price: 3445, for: ALL },
+    { id: 'fridge', label: 'Inside the fridge', detail: 'Emptied, shelves and drawers washed, put back.', price: 2945, for: LIVED_IN },
+    { id: 'oven', label: 'Inside the oven', detail: 'Racks, glass and walls degreased.', price: 3945, for: LIVED_IN },
+    { id: 'cabinets', label: 'Inside kitchen cabinets', detail: 'Emptied, wiped out and put back.', price: 3445, for: LIVED_IN },
+    { id: 'windows', label: 'Inside windows', detail: 'Glass, frames and sliding-door tracks.', price: 3945, for: ['regular'] },
+    { id: 'blinds', label: 'Blinds', detail: 'Dusted and wiped slat by slat.', price: 2945, for: ALL },
+    { id: 'walls', label: 'Wall scuffs', detail: 'Marks and fingerprints spot-cleaned off painted walls.', price: 2945, for: ALL },
+    { id: 'odour', label: 'Odour reset', detail: 'Smoke, weed or last week\'s takeout. Hard surfaces washed down, the air freshened.', price: 3945, for: ALL },
+    { id: 'sheets', label: 'Bed changed', detail: 'Fresh sheets on, used ones in the hamper. Your sheets.', price: 1245, for: LIVED_IN },
+    { id: 'laundry', label: 'Laundry', detail: 'One load in your in-suite machine, dried and folded.', price: 2445, for: LIVED_IN },
+    { id: 'dishes', label: 'Dishes', detail: 'Washed by hand or loaded and run, then put away.', price: 1945, for: LIVED_IN },
+    { id: 'pet', label: 'Pet hair', detail: 'Off the sofa, the rugs and the corners it hides in.', price: 2445, for: LIVED_IN },
 ];
 
-const HOURLY_RATE: Record<PropertyType, number> = {
-    apartment: 30,
-    house: 36,
-    townhouse: 34,
-};
+/** Labour price for one cleaner. All rates are before GST. */
+const HOURLY_RATE = 31.45;
+const BEDROOM_RATE = 31.45;
+const BATHROOM_RATE = 29.45;
+const OTHER_ROOM_RATE = 15.45;
+const EXTRA_AREA_RATE = 9.95;
+/** Two cleaners finish in about half the time; the extra cost covers the second trip downtown. */
+const SECOND_CLEANER_MARKUP = 0.15;
 
 const BASE_HOURS: Record<CleaningId, number> = {
     regular: 2,
@@ -51,31 +86,38 @@ const BASE_HOURS: Record<CleaningId, number> = {
     move: 4,
 };
 
-const ADDON_MULTIPLIER = [1, 1.2, 1.4, 1.5];
-
 const SQFT_PER_SQM = 10.7639;
 
 export const quoteInputSchema = z.object({
     cleaning: z.enum(['regular', 'deep', 'move']),
-    propertyType: z.enum(['apartment', 'house', 'townhouse']),
     bedrooms: z.number().int().min(1).max(ROOMS_MAX),
     bathrooms: z.number().int().min(1).max(ROOMS_MAX),
     otherRooms: z.number().int().min(0).max(ROOMS_MAX),
     areaSqft: z.number().int().min(AREA_MIN).max(AREA_MAX),
-    isAirbnb: z.boolean(),
-    addons: z.array(z.enum(['windows', 'appliances', 'pet'])).max(3),
+    cleaners: z.union([z.literal(1), z.literal(2)]),
+    addons: z.array(z.enum(ADDON_IDS)).max(ADDON_IDS.length),
 });
 
 export type QuoteInput = z.infer<typeof quoteInputSchema>;
 
 export interface Quote {
-    /** All amounts are in cents (CAD). `total` is what the customer pays; GST is already inside it. */
-    total: number;
-    /** The GST portion of `total`, for receipts. */
+    /** All amounts are in cents (CAD). GST is added on top of `subtotal`; `total` is what the customer pays. */
+    subtotal: number;
     gst: number;
-    /** `total` minus GST. */
-    beforeTax: number;
+    total: number;
+    /** Hours of work for one person. */
     estimatedHours: number;
+    /** Roughly how long we'll be there, given the number of cleaners. */
+    hoursOnSite: number;
+}
+
+export function addonAvailable(id: AddonId, cleaning: CleaningId): boolean {
+    return ADDON_OPTIONS.some((o) => o.id === id && o.for.includes(cleaning));
+}
+
+/** The add-ons that apply to this clean, each once, in menu order. */
+export function chosenAddons(input: Pick<QuoteInput, 'cleaning' | 'addons'>): AddonOption[] {
+    return ADDON_OPTIONS.filter((o) => input.addons.includes(o.id) && o.for.includes(input.cleaning));
 }
 
 /** Typical floor area for a given layout; extra square footage above this costs more. */
@@ -98,55 +140,40 @@ export function estimateHours(input: QuoteInput): number {
 }
 
 function regularBasePrice(input: QuoteInput): number {
-    const { bedrooms, bathrooms, otherRooms, areaSqft, propertyType, isAirbnb } = input;
+    const { bedrooms, bathrooms, otherRooms, areaSqft } = input;
     const extraArea = Math.max(0, areaSqft - presetArea(bedrooms, bathrooms));
     const extraBlocks = Math.floor(extraArea / 50);
-
-    if (propertyType === 'townhouse') {
-        return bedrooms * 35 + bathrooms * 35 + otherRooms * 15 + extraBlocks * 10;
-    }
-    const billedBathrooms = isAirbnb && bathrooms > 1 ? bathrooms - 1 : bathrooms;
-    return bedrooms * 30 + billedBathrooms * 30 + otherRooms * 15 + extraBlocks * 10;
+    return bedrooms * BEDROOM_RATE + bathrooms * BATHROOM_RATE + otherRooms * OTHER_ROOM_RATE + extraBlocks * EXTRA_AREA_RATE;
 }
 
 export function calculateQuote(input: QuoteInput): Quote {
     const estimatedHours = estimateHours(input);
-    let price =
-        input.cleaning === 'regular'
-            ? regularBasePrice(input)
-            : estimatedHours * HOURLY_RATE[input.propertyType];
+    const labour = input.cleaning === 'regular' ? regularBasePrice(input) : estimatedHours * HOURLY_RATE;
+    const crew = input.cleaners === 2 ? 1 + SECOND_CLEANER_MARKUP : 1;
+    const extras = chosenAddons(input).reduce((sum, addon) => sum + addon.price, 0);
 
-    if (input.cleaning !== 'move') {
-        const addonCount = new Set(input.addons).size;
-        price *= ADDON_MULTIPLIER[addonCount];
-    }
-
-    const total = Math.round(price * 100);
-    const gst = Math.round((total * GST_RATE) / (1 + GST_RATE));
-    return { total, gst, beforeTax: total - gst, estimatedHours };
+    const subtotal = Math.round(Math.round(labour * 100) * crew) + extras;
+    const gst = Math.round(subtotal * GST_RATE);
+    return { subtotal, gst, total: subtotal + gst, estimatedHours, hoursOnSite: estimatedHours / input.cleaners };
 }
 
-/** Lowest advertised price for a service: smallest apartment, no add-ons, GST included. */
+/** Lowest advertised price for a service: smallest condo, one cleaner, no add-ons, before GST. */
 export function startingPrice(cleaning: CleaningId): number {
-    const { total } = calculateQuote({
+    return calculateQuote({
         cleaning,
-        propertyType: 'apartment',
         bedrooms: 1,
         bathrooms: 1,
         otherRooms: 0,
         areaSqft: presetArea(1, 1),
-        isAirbnb: false,
+        cleaners: 1,
         addons: [],
-    });
-    return total;
+    }).subtotal;
 }
 
-export function formatCad(cents: number, { decimals = true }: { decimals?: boolean } = {}): string {
+export function formatCad(cents: number): string {
     return new Intl.NumberFormat('en-CA', {
         style: 'currency',
         currency: 'CAD',
         currencyDisplay: 'narrowSymbol',
-        minimumFractionDigits: decimals ? 2 : 0,
-        maximumFractionDigits: decimals ? 2 : 0,
     }).format(cents / 100);
 }

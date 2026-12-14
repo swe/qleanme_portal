@@ -8,16 +8,16 @@ import FAQ from '@/components/FAQ';
 import type { FaqItem } from '@/content/faq';
 import { site } from '@/content/site';
 
-export const metadata: Metadata = pageMetadata('Recurring home cleaning plans in Metro Vancouver', 'Weekly and every-two-weeks home cleaning plans in Metro Vancouver. One monthly price with tax included, so you can keep it clean without rebooking.', '/subscription');
+export const metadata: Metadata = pageMetadata('Recurring condo cleaning plans in Downtown Vancouver', 'Weekly and every-two-weeks condo cleaning in Downtown Vancouver. One monthly price, plus GST. Commitment, minus the drama.', '/subscription');
 
 const planFaq: FaqItem[] = [
     {
         q: 'How is a plan different from booking every week?',
-        a: 'You pay one monthly price and we hold your slot, so you\'re not hunting for a time every week. When we can, it\'s the same cleaner every visit.',
+        a: 'You pay one monthly price and we hold your slot, so you\'re not hunting for a time every week. When we can, it\'s the same cleaner every visit. Plans cost 5 to 10% less than booking the same cleans one at a time.',
     },
     {
         q: 'Can I skip a visit?',
-        a: 'Yes. Let us know 48 hours ahead. If you\'re away for longer, we can pause the plan.',
+        a: `Yes. Let us know ${site.cancellationNoticeHours} hours ahead. If you're away for longer, we can pause the plan.`,
     },
     {
         q: 'Will it be the same cleaner?',
@@ -25,11 +25,11 @@ const planFaq: FaqItem[] = [
     },
     {
         q: 'How do I start a plan?',
-        a: `Send us a note or call ${site.phone.display}. We'll ask a few questions about your place, confirm the price, and book your first visit.`,
+        a: `Email ${site.email} or call ${site.phone.display}. We'll ask a few questions about your condo, confirm the price, and book your first visit.`,
     },
     {
-        q: 'How do I cancel?',
-        a: 'Email or call us. There\'s no contract and no cancellation fee. Visits you\'ve already paid for still happen unless you\'d rather we refund them.',
+        q: 'What if I want out?',
+        a: 'Email or call us. No contract, no hard feelings. Visits you\'ve already paid for still happen unless you\'d rather we refund them.',
     },
 ];
 
@@ -40,13 +40,13 @@ export default function SubscriptionPage() {
             <main id="main">
                 <PageHero
                     title="Recurring"
-                    titleEnd="home cleaning"
-                    intro={<p>Come home to a clean place without having to think about it. One monthly price, the same cleaner when we can, and nothing to rebook.</p>}
+                    titleEnd="condo cleaning"
+                    intro={<p>Commitment, minus the drama. One monthly price, the same cleaner when we can, and nothing to rebook.</p>}
                 />
                 <div className="mil-p-f-15" id="scroll">
                     <Subscription number="01" />
                 </div>
-                <FAQ number="02" items={planFaq} title="Questions about plans." />
+                <FAQ number="02" items={planFaq} title="Before you commit." />
             </main>
             <Footer />
         </>

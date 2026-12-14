@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
-import { calculateQuote, formatCad } from '@/lib/pricing';
+import { calculateQuote, chosenAddons } from '@/lib/pricing';
 import { firstIssue, orderSchema } from '@/lib/order';
-import { addonLabels, cleaningLabel, homeSummary, propertyLabel } from '@/lib/orderSummary';
+import { addonLabels, cleaningLabel, crewLabel, homeSummary } from '@/lib/orderSummary';
 import { getStripe } from '@/lib/server/stripe';
 import { clientIp, isSameOrigin, rateLimit } from '@/lib/server/rateLimit';
 import { isSmsVerificationEnabled, isVerificationTokenValid } from '@/lib/server/verification';
@@ -40,18 +40,18 @@ export async function POST(request: NextRequest) {
 
     const quote = calculateQuote(order.quote);
     const service = cleaningLabel(order.quote.cleaning);
-    const home = `${propertyLabel(order.quote.propertyType)}, ${homeSummary(order.quote)}`;
-    const extras = addonLabels(order.quote.addons).join(', ');
+    const home = homeSummary(order.quote);
+    const extras = addonLabels(order.quote).join(', ');
+    const addonIds = chosenAddons(order.quote).map((a) => a.id);
 
     const metadata: Stripe.MetadataParam = {
         cleaning: order.quote.cleaning,
-        propertyType: order.quote.propertyType,
         bedrooms: String(order.quote.bedrooms),
         bathrooms: String(order.quote.bathrooms),
         otherRooms: String(order.quote.otherRooms),
         areaSqft: String(order.quote.areaSqft),
-        airbnb: String(order.quote.isAirbnb),
-        addons: order.quote.addons.join(','),
+        cleaners: String(order.quote.cleaners),
+        addons: addonIds.join(','),
         date: order.date,
         time: order.time,
         name: order.name,
@@ -60,8 +60,9 @@ export async function POST(request: NextRequest) {
         unit: order.unit,
         buzzer: order.buzzer,
         notes: order.notes.slice(0, 490),
-        total: String(quote.total),
+        subtotal: String(quote.subtotal),
         gst: String(quote.gst),
+        total: String(quote.total),
     };
 
     let stripe: Stripe;
@@ -87,11 +88,19 @@ export async function POST(request: NextRequest) {
                         quantity: 1,
                         price_data: {
                             currency: 'cad',
-                            unit_amount: quote.total,
+                            unit_amount: quote.subtotal,
                             product_data: {
                                 name: `${service}, ${order.date} at ${order.time}`,
-                                description: `${extras ? `${home}. Extras: ${extras}` : home}. Includes ${formatCad(quote.gst)} GST.`,
+                                description: `${home}. ${crewLabel(order.quote.cleaners)}.${extras ? ` Extras: ${extras}.` : ''}`,
                             },
+                        },
+                    },
+                    {
+                        quantity: 1,
+                        price_data: {
+                            currency: 'cad',
+                            unit_amount: quote.gst,
+                            product_data: { name: 'GST (5%)' },
                         },
                     },
                 ],

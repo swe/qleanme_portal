@@ -1,6 +1,7 @@
 /* -------------------------------------------
 Cleaningus additions on top of the template.
-Brand: dark #323842, grey #5f6b7d, light #f3f4f6, yellow #EDCE29, blue #3a68cf (darkened from #5A8CF5 and #8792a4 to pass WCAG AA contrast).
+Brand: near-black #0B0B0F, warm grey #55535A, off-white #F4F1EC, hot pink #FF2E88 (on dark or as a background behind black text only), violet #6D28D9 (text and links on light), acid lime #C6FF3D (on dark only).
+The --q-yellow and --q-blue token names are kept from the old palette; they now hold the pink and the violet.
 Template sizing is rem-based on a 8-9px root, so 1rem is roughly 8px.
 ------------------------------------------- */
 
@@ -22,12 +23,16 @@ html {
 }
 
 :root {
-    --q-dark: #323842;
-    --q-grey: #5f6b7d;
-    --q-light: #f3f4f6;
-    --q-yellow: #EDCE29;
-    --q-blue: #3a68cf;
-    --q-blue-dark: #2f5bbd;
+    --q-dark: #0B0B0F;
+    --q-grey: #55535A;
+    --q-light: #F4F1EC;
+    --q-yellow: #FF2E88;
+    --q-blue: #6D28D9;
+    --q-blue-dark: #5B21B6;
+    --q-pink: #FF2E88;
+    --q-pink-deep: #E0157A;
+    --q-lime: #C6FF3D;
+    --q-ink: #0B0B0F;
     --q-radius: 1.6rem;
     --q-safe-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -42,7 +47,7 @@ body {
 }
 
 :focus-visible {
-    outline: 0.3rem solid var(--q-blue);
+    outline: 0.3rem solid var(--q-pink-deep);
     outline-offset: 0.3rem;
 }
 
@@ -181,7 +186,7 @@ body {
     top: 2rem;
     padding: 0.6rem 1.4rem;
     border-radius: 4rem;
-    background: rgba(50, 56, 66, 0.75);
+    background: rgba(11, 11, 15, 0.75);
     color: #fff;
     font-size: 1.3rem;
     font-weight: 500;
@@ -336,14 +341,6 @@ body {
 .q-final-cta .mil-btn {
     flex: 0 0 auto;
 }
-.q-final-cta-kicker {
-    margin: 0 0 1rem;
-    font-size: 1.4rem;
-    font-weight: 600;
-    letter-spacing: 0.1rem;
-    text-transform: uppercase;
-    color: var(--q-yellow);
-}
 .q-final-cta-text {
     margin: 0;
     color: rgba(255, 255, 255, 0.85);
@@ -475,7 +472,7 @@ address {
     font-size: 1.7rem;
 }
 .q-receipt div + div {
-    border-top: 0.1rem solid rgba(50, 56, 66, 0.08);
+    border-top: 0.1rem solid rgba(11, 11, 15, 0.08);
 }
 .q-receipt dt {
     color: var(--q-grey);
@@ -713,23 +710,9 @@ address {
     margin: 0 auto 4rem;
     color: rgba(255, 255, 255, 0.85);
 }
-.q-home-sub {
-    margin: 0 0 2.4rem;
-    font-size: 3.2rem;
-    font-weight: 600;
-    line-height: 1.2;
-    text-align: center;
-    color: var(--q-yellow);
-}
 .q-home-intro-line {
     display: inline-block;
     margin-top: 1rem;
-}
-.q-hero-micro {
-    margin: 2rem 0 0;
-    font-size: 1.6rem;
-    text-align: center;
-    color: rgba(255, 255, 255, 0.85);
 }
 .q-hero-actions {
     display: flex;
@@ -1197,9 +1180,8 @@ body.q-modal-open {
     cursor: pointer;
 }
 .q-tile-select:hover,
-.q-tile-select:focus-within,
-.q-calc-airbnb:hover {
-    border-color: rgba(90, 140, 245, 0.35);
+.q-tile-select:focus-within {
+    border-color: rgba(139, 92, 246, 0.35);
 }
 .q-tile-select select:focus-visible,
 .q-tile-select input:focus-visible {
@@ -1208,43 +1190,50 @@ body.q-modal-open {
 .q-tile-select:focus-within {
     border-color: var(--q-blue);
 }
-.q-calc-cleaning,
+.q-calc-cleaning {
+    grid-column: span 4;
+}
 .q-calc-date,
-.q-calc-home {
+.q-calc-time {
     grid-column: span 3;
 }
-.q-calc-time {
+.q-calc-crew {
     grid-column: span 2;
 }
-.q-calc-airbnb {
-    grid-column: span 1;
+.q-calc-crew legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+}
+.q-crew-options {
+    clear: both;
+    display: flex;
+    gap: 0.6rem;
+}
+.q-crew-option {
+    flex: 1;
+    display: flex;
     align-items: center;
+    justify-content: center;
+    min-height: 3.6rem;
+    border-radius: 0.8rem;
+    background: var(--q-light);
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--q-dark);
     cursor: pointer;
-    font-size: 2.8rem;
-    color: #ff5a5f;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
-.q-calc-airbnb i {
-    opacity: 0.45;
-    transition: opacity 0.15s ease, transform 0.15s ease;
+.q-crew-option:hover {
+    background: #E9E3DA;
 }
-.q-calc-airbnb:has(input:checked) {
-    border-color: #ff5a5f;
+.q-crew-option:has(input:checked) {
+    background: var(--q-blue);
+    color: #fff;
 }
-.q-calc-airbnb:has(input:checked) i {
-    opacity: 1;
-    transform: scale(1.1);
-}
-.q-calc-airbnb:has(input:focus-visible) {
+.q-crew-option:has(input:focus-visible) {
     outline: 0.3rem solid var(--q-blue);
     outline-offset: 0.2rem;
-}
-.q-calc-airbnb-text {
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: var(--q-grey);
-    text-align: center;
-    line-height: 1.2;
-    margin-top: 0.4rem;
 }
 .q-tile-row {
     flex-direction: row;
@@ -1384,7 +1373,7 @@ body.q-modal-open {
     font-size: 2rem;
 }
 .q-calc-rooms .q-bk-stepper .mil-room-btn:not(:disabled):hover {
-    background: #24479a;
+    background: #4C1D95;
 }
 .q-calc-rooms .q-bk-stepper .mil-room-count {
     min-width: 3.6rem;
@@ -1416,12 +1405,44 @@ label.q-service {
     cursor: pointer;
 }
 label.q-service:hover {
-    border-color: rgba(90, 140, 245, 0.35);
+    border-color: rgba(139, 92, 246, 0.35);
 }
 .q-service-title {
     font-size: 1.6rem;
     font-weight: 600;
     line-height: 1.3;
+}
+.q-service-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+}
+.q-service-price {
+    font-weight: 700;
+    color: var(--q-blue);
+    white-space: nowrap;
+}
+.q-service-detail {
+    font-size: 1.4rem;
+    line-height: 1.4;
+    color: var(--q-grey);
+}
+.q-calc-addons {
+    margin-top: 1.2rem;
+}
+.q-calc-addons-title {
+    float: left;
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 0 0.6rem;
+    font-size: 2rem;
+    font-weight: 800;
+    font-family: var(--font-display), sans-serif;
+    color: var(--q-dark);
+}
+.q-calc-addons .q-service {
+    align-items: flex-start;
 }
 .q-service-check {
     flex: 0 0 auto;
@@ -1495,22 +1516,12 @@ label.q-service:hover {
 
 @media (max-width: 1200px) {
     .q-calc-cleaning,
-    .q-calc-date,
-    .q-calc-time {
-        grid-column: span 4;
-    }
-    .q-calc-home,
-    .q-calc-airbnb {
+    .q-calc-date {
         grid-column: span 6;
     }
-    .q-calc-airbnb {
-        flex-direction: row;
-        justify-content: center;
-        gap: 1rem;
-    }
-    .q-calc-airbnb-text {
-        margin: 0;
-        font-size: 1.4rem;
+    .q-calc-time,
+    .q-calc-crew {
+        grid-column: span 6;
     }
     .q-calc-address,
     .q-calc-area {
@@ -1545,8 +1556,7 @@ label.q-service:hover {
         border-radius: 1.6rem;
     }
     .q-calc-cleaning,
-    .q-calc-home,
-    .q-calc-airbnb {
+    .q-calc-crew {
         grid-column: 1 / -1;
     }
     .q-calc-date,
@@ -1859,7 +1869,6 @@ li > a.mil-a-2,
     .q-service-title,
     .q-areas li,
     .q-areas li.q-pill-light,
-    .q-calc-airbnb-text,
     .q-bk-hint,
     .q-bk-error,
     .q-tile-control .q-bk-hint,
@@ -1895,12 +1904,12 @@ li > a.mil-a-2,
 }
 .mil-btn.mil-bg-a-2:hover,
 .mil-btn.mil-bg-a-2:focus-visible {
-    background-color: #24479a !important;
+    background-color: #4C1D95 !important;
     filter: none;
 }
 @media (max-width: 576px) {
     .q-header-call:hover {
-        background: #24479a;
+        background: #4C1D95;
     }
 }
 
@@ -1952,11 +1961,6 @@ footer .mil-footer-content.q-footer {
     grid-template-columns: 1.5fr repeat(4, 1fr);
     gap: 4rem 3rem;
     padding-bottom: 5rem;
-}
-.q-footer-blurb {
-    margin: 2rem 0 2.4rem;
-    font-size: 1.6rem;
-    line-height: 1.6;
 }
 .q-footer-social {
     display: flex;
@@ -2039,4 +2043,256 @@ footer .mil-footer-content.q-footer {
     .q-footer-main {
         grid-template-columns: repeat(2, 1fr);
     }
+}
+
+/* -------------------------------------------
+Nightlife look: dark hero with neon glows and grain,
+pink and lime accents, display type, marquee strip.
+------------------------------------------- */
+::selection {
+    background: var(--q-pink);
+    color: var(--q-ink);
+}
+
+/* Wordmark, set in type until there is a drawn logo */
+.q-wordmark {
+    font-family: var(--font-display), var(--font-outfit), system-ui, sans-serif;
+    font-size: 3.2rem;
+    font-weight: 800;
+    letter-spacing: -0.12rem;
+    line-height: 1;
+    color: var(--q-ink);
+    transition: color 0.3s ease, font-size 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+.mil-top-panel.mil-scroll .q-wordmark {
+    font-size: 2.8rem;
+}
+.q-wordmark-dot {
+    color: var(--q-pink);
+}
+@media (min-width: 993px) {
+    .mil-tp-invert .mil-top-panel.mil-home-page:not(.mil-scroll) .q-wordmark {
+        color: var(--q-light);
+    }
+}
+.q-footer-wordmark {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-display), var(--font-outfit), system-ui, sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: -0.15rem;
+    color: #fff;
+}
+
+/* Home hero */
+.mil-hero-5 {
+    background-color: var(--q-ink);
+}
+.mil-hero-5 .mil-bg-img {
+    z-index: 0;
+}
+.mil-hero-5 .mil-bg-img img {
+    filter: grayscale(0.5) brightness(0.4) contrast(1.1);
+}
+.mil-hero-5 .mil-bg-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(60rem 40rem at 15% 20%, rgba(255, 46, 136, 0.35), transparent 70%),
+        radial-gradient(60rem 45rem at 85% 75%, rgba(139, 92, 246, 0.35), transparent 70%),
+        linear-gradient(180deg, rgba(11, 11, 15, 0.2) 0%, rgba(11, 11, 15, 0.85) 100%);
+}
+.mil-hero-5 .mil-bg-img::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.12;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+}
+.q-star {
+    color: var(--q-pink);
+}
+.mil-hero-5 .q-star {
+    color: var(--q-lime);
+}
+.q-home-title [class*="mil-fs-"] {
+    letter-spacing: -0.3rem;
+}
+.q-neon-text {
+    color: var(--q-pink);
+    text-shadow: 0 0 2rem rgba(255, 46, 136, 0.55), 0 0 6rem rgba(255, 46, 136, 0.3);
+}
+.q-neon-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9em;
+    height: 0.82em;
+    margin-right: 0.25em;
+    border-radius: 1em;
+    vertical-align: middle;
+    background: linear-gradient(120deg, var(--q-pink), #8B5CF6);
+    box-shadow: 0 0 2.4rem rgba(255, 46, 136, 0.55);
+    color: var(--q-ink);
+    font-size: inherit;
+}
+.q-neon-pill svg {
+    width: 0.38em;
+    height: 0.38em;
+}
+
+/* Buttons glow on hover */
+.mil-btn.mil-bg-a-1 {
+    transition: box-shadow 0.25s ease, filter 0.25s ease, transform 0.25s ease;
+}
+.mil-btn.mil-bg-a-1:hover,
+.q-glow {
+    box-shadow: 0 0 3rem rgba(255, 46, 136, 0.55);
+}
+
+/* Marquee strip */
+.q-marquee {
+    overflow: hidden;
+    padding: 2rem 0;
+    background: var(--q-ink);
+    border-block: 0.1rem solid rgba(198, 255, 61, 0.25);
+    color: var(--q-light);
+}
+.q-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: q-marquee 40s linear infinite;
+}
+.q-marquee:hover .q-marquee-track {
+    animation-play-state: paused;
+}
+.q-marquee-run {
+    display: flex;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.q-marquee-run li {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    font-family: var(--font-display), var(--font-outfit), system-ui, sans-serif;
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: 0.05rem;
+    text-transform: uppercase;
+}
+.q-marquee-run li:nth-child(even) {
+    color: var(--q-lime);
+}
+.q-marquee-sep {
+    margin: 0 3rem;
+    color: var(--q-pink);
+}
+@keyframes q-marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Dark closing sections get a neon glow */
+.q-final-cta.mil-bg-m-1 {
+    background-image:
+        radial-gradient(40rem 25rem at 0% 0%, rgba(255, 46, 136, 0.3), transparent 70%),
+        radial-gradient(40rem 25rem at 100% 100%, rgba(139, 92, 246, 0.3), transparent 70%);
+}
+.q-final-cta h2 {
+    font-size: 4.8rem;
+    letter-spacing: -0.2rem;
+}
+@media (max-width: 768px) {
+    .q-final-cta h2 {
+        font-size: 3.4rem;
+    }
+}
+
+/* Running-text links get a pink underline */
+.q-prose a {
+    text-decoration-color: var(--q-pink);
+    text-decoration-thickness: 0.15em;
+    text-underline-offset: 0.25em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .q-marquee-track {
+        animation: none;
+    }
+}
+
+/* Inner-page hero glow, in place of the template's blue and yellow blob image */
+.q-hero-glow {
+    width: 100%;
+    background:
+        radial-gradient(28% 34% at 45% 45%, rgba(255, 46, 136, 0.45), transparent 70%),
+        radial-gradient(26% 30% at 62% 60%, rgba(139, 92, 246, 0.4), transparent 70%);
+}
+
+/* Extras menu on the home page */
+.q-extras-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem 3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.q-extras-list li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.2rem 1rem;
+    padding: 1.4rem 0;
+    border-top: 0.1rem solid rgba(11, 11, 15, 0.1);
+}
+.q-extras-name {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--q-dark);
+}
+.q-extras-price {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--q-blue);
+}
+.q-extras-detail {
+    grid-column: 1 / -1;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: var(--q-grey);
+}
+@media (max-width: 992px) {
+    .q-extras-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 576px) {
+    .q-extras-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Contrast fixes */
+.mil-section-title b {
+    color: #7A7680;
+}
+.q-footer-bottom p {
+    color: rgba(255, 255, 255, 0.72);
+}
+.q-calc-rooms .q-bk-stepper .mil-room-btn:disabled {
+    opacity: 1;
+    background: #E9E3DA;
+    color: #7A7680;
+}
+.mil-discount-card .mil-dscnt-part img {
+    filter: hue-rotate(28deg) saturate(1.3);
 }

@@ -35,7 +35,7 @@ export default function ContactForm({ initialTopic = '' }: { initialTopic?: stri
             });
             const data = await response.json().catch(() => ({}));
             if (!response.ok) throw new Error(data.error ?? 'That didn\'t send. Please try again.');
-            setStatus({ tone: 'success', text: 'Thanks, it\'s with us. We reply within a few hours during the day.' });
+            setStatus({ tone: 'success', text: 'Got it. We reply within a few hours during the day. No ghosting.' });
             setForm((f) => ({ ...f, message: '' }));
         } catch (error) {
             setStatus({ tone: 'error', text: error instanceof Error ? error.message : 'That didn\'t send.' });

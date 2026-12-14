@@ -6,9 +6,10 @@ import type { IconName } from '@/components/icons/paths';
 
 type ServiceTileProps =
     | { included: true; checked?: never; onChange?: never; children: ReactNode }
-    | { included?: false; checked: boolean; onChange: () => void; children: ReactNode };
+    | { included?: false; checked: boolean; onChange: () => void; price?: string; detail?: string; children: ReactNode };
 
-export function ServiceTile({ included, checked, onChange, children }: ServiceTileProps) {
+export function ServiceTile(props: ServiceTileProps) {
+    const { included, children } = props;
     if (included) {
         return (
             <div className="q-tile q-service is-included">
@@ -21,9 +22,15 @@ export function ServiceTile({ included, checked, onChange, children }: ServiceTi
         );
     }
     return (
-        <label className={`q-tile q-service${checked ? ' is-checked' : ''}`}>
-            <input className="q-sr-only" type="checkbox" checked={checked} onChange={onChange} />
-            <span className="q-service-title">{children}</span>
+        <label className={`q-tile q-service${props.checked ? ' is-checked' : ''}`}>
+            <input className="q-sr-only" type="checkbox" checked={props.checked} onChange={props.onChange} />
+            <span className="q-service-text">
+                <span className="q-service-title">
+                    {children}
+                    {props.price && <span className="q-service-price"> {props.price}</span>}
+                </span>
+                {props.detail && <span className="q-service-detail">{props.detail}</span>}
+            </span>
             <span className="q-service-check" aria-hidden="true">
                 <Icon name="check" />
             </span>

@@ -1,6 +1,14 @@
 # Cleaningus website
 
-Marketing site and online booking for Cleaningus (formerly QleanMe), the home cleaning brand of Workbelt Automation Inc. Built with Next.js (App Router), React, Stripe Checkout and zod.
+Marketing site and online booking for Cleaningus (formerly QleanMe), the condo cleaning brand of Workbelt Automation Inc. Built with Next.js (App Router), React, Stripe Checkout and zod.
+
+Cleaningus cleans **condos only, in Downtown Vancouver only** (postal codes V6B, V6C, V6E, V6G, V6Z), for people aged roughly 25 to 45. Contact: info@cleaningus.zone.
+
+## Brand voice
+
+Edgy and nightlife-toned: cheeky innuendo and attitude, never explicit, no nudity. The look is near-black, hot pink `#FF2E88`, acid lime `#C6FF3D` and violet `#6D28D9` on warm off-white, with Bricolage Grotesque for headings. Pink and lime only go on dark backgrounds or behind black text; violet is the text and link colour on light backgrounds (see the note at the top of `src/styles/site.css`).
+
+The jokes stop where facts start. Prices, policies, the legal pages and validation messages stay plain. Never claim anything we can't show: insurance, WorkSafeBC, background checks and eco products stay off the site until `verifiedClaims` in `site.ts` says otherwise, and reviews must be real and linked.
 
 ## Run it
 
@@ -16,10 +24,11 @@ The end-to-end tests mock Stripe, Telegram, SMS and address lookups, so they nev
 
 ## Where things live
 
-- `src/content/site.ts`: every business fact (phone, address, hours, areas, founders, reviews, re-clean and cancellation windows). Change it here and it updates everywhere, including the legal pages (`{{address}}`, `{{email}}`, `{{cancelHours}}` and `{{reCleanHours}}` in `content/*.md`) and structured data.
-- `src/content/services.ts`, `faq.ts`, `plans.ts`, `areas.ts`: page copy. Each entry in `areas.ts` becomes a page at `/areas/<slug>` and a footer link.
+- `src/content/site.ts`: every business fact (phone, email, hours, service area and postal prefixes, neighbourhoods, founders, reviews, re-clean and cancellation windows). Change it here and it updates everywhere, including the legal pages (`{{address}}`, `{{domain}}`, `{{email}}`, `{{cancelHours}}` and `{{reCleanHours}}` in `content/*.md`) and structured data. There is no street address on purpose.
+- `src/content/services.ts`, `faq.ts`, `plans.ts`, `areas.ts`: page copy. Each entry in `areas.ts` is a downtown neighbourhood and becomes a page at `/areas/<slug>` and a footer link. The old city pages redirect (see `next.config.ts`).
 - `src/components/icons/`: the inline SVG icons. To add one, copy its path from `node_modules/@fortawesome/fontawesome-free/svgs` into `paths.ts`.
-- `src/lib/pricing.ts`: the price formula, shared by the calculator and the checkout API. Prices include GST. The server recalculates every price, so the browser can't change what gets charged.
+- `src/lib/pricing.ts`: the price formula, shared by the calculator, the recurring plans and the checkout API. Condos only, so there is no property type. Prices are before GST; 5% GST is added on top and charged as its own line in Stripe. Extras have flat prices and a list of the cleans they apply to; a second cleaner adds 15% to the clean itself. The server recalculates every price, so the browser can't change what gets charged.
+- `src/lib/address.ts` and `src/lib/order.ts`: the downtown check. An address whose postal code isn't on the list (or a suggestion in another city) is turned away in the form and again on the server.
 - `content/*.md`: privacy, terms and cookies drafts. Have a lawyer review them before launch.
 
 ## Services to configure
@@ -34,15 +43,15 @@ The end-to-end tests mock Stripe, Telegram, SMS and address lookups, so they nev
 
 ### Map and address search
 
-The contact page shows an embedded OpenStreetMap map. It needs no key.
+The contact page shows an embedded OpenStreetMap map of the downtown service area. It needs no key.
 
 The booking form suggests addresses as you type, through `/api/address/suggest`, which runs on our server so the key never reaches the browser:
 
-- **With `MAPBOX_ACCESS_TOKEN`:** uses the [Mapbox Geocoding API](https://docs.mapbox.com/api/search/geocode/) (v6), which matches half-typed words and adds the postal code. Like the first version of the site, it only searches Greater Vancouver out to the Fraser Valley, shows up to five matches and includes streets as well as exact addresses. Picking a street without a number puts the cursor at the start and asks for the house number. Mapbox requires the "© Mapbox" credit shown under the suggestions.
+- **With `MAPBOX_ACCESS_TOKEN`:** uses the [Mapbox Geocoding API](https://docs.mapbox.com/api/search/geocode/) (v6), which matches half-typed words and adds the postal code. It only searches the downtown peninsula, shows up to five matches and includes streets as well as exact addresses. Picking a street without a number puts the cursor at the start and asks for the house number. Mapbox requires the "© Mapbox" credit shown under the suggestions.
 - **With `GEOAPIFY_API_KEY`:** used if Mapbox isn't set up, fails or finds nothing. [Geoapify](https://myprojects.geoapify.com)'s autocomplete works the same way. The free plan covers 3,000 lookups a day and asks for the "Powered by Geoapify" credit.
-- **No key, or both are down:** uses the public Nominatim server, limited to Metro Vancouver. Its rules allow one request a second, so the server queues and caches lookups. It only matches complete words.
+- **No key, or both are down:** uses the public Nominatim server, limited to downtown. Its rules allow one request a second, so the server queues and caches lookups. It only matches complete words.
 
-None of these services knows apartment numbers. As in the first version of the calculator, Unit # and Buzzer fields slide in next to the address once one is picked from the list (or typed and left). The unit is required for an apartment or condo and optional otherwise; the buzzer is always optional and goes to Stripe and Telegram on its own line. If a customer types the unit into the address anyway ("Apt 304, 1000 Beach Ave", "1000 Beach Ave #304", "304-1000 Beach"), `src/lib/address.ts` moves it into the Unit field and the building is looked up without it. Stripe, Telegram and the receipt get the full address as Canada Post writes it ("304-1000 Beach Avenue, Vancouver, BC V6E 4M2"), and Telegram also lists the unit on its own line.
+None of these services knows apartment numbers. As in the first version of the calculator, Unit # and Buzzer fields slide in next to the address once one is picked from the list (or typed and left). The unit is always required (every condo has one); the buzzer is always optional and goes to Stripe and Telegram on its own line. If a customer types the unit into the address anyway ("Apt 304, 1000 Beach Ave", "1000 Beach Ave #304", "304-1000 Beach"), `src/lib/address.ts` moves it into the Unit field and the building is looked up without it. Stripe, Telegram and the receipt get the full address as Canada Post writes it ("304-1000 Beach Avenue, Vancouver, BC V6E 4M2"), and Telegram also lists the unit on its own line.
 
 ## Before launch
 
@@ -51,14 +60,15 @@ None of these services knows apartment numbers. As in the first version of the c
 - Turn on `verifiedClaims` (insurance, WorkSafeBC, background checks) only once you can show proof. The FAQ adds those answers automatically.
 - Confirm recurring plan prices and rules in `plans.ts`.
 - Work through `COPY-REVIEW.md`: facts in the new Cleaningus copy that need confirming, plus anything that disagrees with something else on the site.
-- The domain (`qlean.me`) and support email are still the old ones. Swap them in `site.ts`, `.env.example` and the going-live steps below once the Cleaningus domain exists.
+- A drawn logo and favicon. The header, footer and share image set the `cleaningus.` wordmark in type, and `public/img/logo.png`, `src/app/icon.png` and `apple-icon.png` are still the old blue house.
+- Real photography for the hero and footer (night-time downtown, condo interiors). The hero currently darkens the old photo and adds neon glows in CSS.
 - Legal review of `content/*.md`.
 
 ## Going live
 
 1. In Vercel, import the GitHub repo. Set every variable from `.env.example` for Production (live Stripe keys) and Preview (Stripe test keys). Keep `MAPBOX_ACCESS_TOKEN` and `GEOAPIFY_API_KEY` out of git; they only belong in Vercel and `.env.local`.
-2. Add the `qlean.me` domain and set `NEXT_PUBLIC_SITE_URL=https://qlean.me`.
-3. In Stripe (live mode), add a webhook to `https://qlean.me/api/stripe/webhook` for `checkout.session.completed` and copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
+2. Add the `cleaningus.zone` domain and set `NEXT_PUBLIC_SITE_URL=https://cleaningus.zone`. Redirect `qlean.me` to it.
+3. In Stripe (live mode), add a webhook to `https://cleaningus.zone/api/stripe/webhook` for `checkout.session.completed` and copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
 4. Smoke test on production: book the cheapest clean with a real card, check the Telegram message and the receipt, then refund it in Stripe.
-5. In Google Search Console, verify the domain and submit `https://qlean.me/sitemap.xml`. Claim the Google Business Profile with exactly the name, address and phone in `site.ts`.
+5. In Google Search Console, verify the domain and submit `https://cleaningus.zone/sitemap.xml`. Claim the Google Business Profile as a service-area business (Downtown Vancouver, address hidden) with the name, email and phone in `site.ts`.
 6. If something breaks, promote the previous deployment in Vercel (Deployments, then "Promote to Production"). Watch the Vercel logs and the Stripe dashboard for the first 48 hours.

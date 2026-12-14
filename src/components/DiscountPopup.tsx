@@ -63,7 +63,6 @@ export default function DiscountPopup({ isOpen, onClose }: DiscountPopupProps) {
                                 <div className="mil-fs-40 mil-lh-100 mil-m-3 mil-fw-700">{site.firstCleanDiscountPercent}%</div>
                             </div>
                             <div>
-                                <p className="mil-m-1 mil-mb-15">First time with us?</p>
                                 <h2 id="discount-title" className="mil-fs-32 mil-mb-20">
                                     Take {site.firstCleanDiscountPercent}% off your first clean
                                 </h2>
@@ -74,7 +73,9 @@ export default function DiscountPopup({ isOpen, onClose }: DiscountPopupProps) {
                     <div className="mil-dscnt-part">
                         <Image src="/img/discount-light.svg" alt="" width={120} height={120} />
                         <div className="mil-up-text mil-m-4">
-                            <Image src="/img/logo.png" alt="" width={512} height={512} sizes="80px" style={{ width: '8rem', height: 'auto' }} />
+                            <span className="q-wordmark" aria-hidden="true">
+                                cleaningus<span className="q-wordmark-dot">.</span>
+                            </span>
                         </div>
                     </div>
                 </div>

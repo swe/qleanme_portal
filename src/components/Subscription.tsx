@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { plans } from '@/content/plans';
+import { formatCad } from '@/lib/pricing';
 import SectionTitle from './SectionTitle';
 
 export default function Subscription({ number, showIntro = true }: { number?: string; showIntro?: boolean }) {
@@ -7,14 +8,12 @@ export default function Subscription({ number, showIntro = true }: { number?: st
         <section className="mil-p-0-15" id="plans" aria-labelledby="plans-title">
             <div className="container">
                 <SectionTitle id="plans-title" number={number}>
-                    Keep it clean.
+                    Ready to commit?
                 </SectionTitle>
                 {showIntro && (
                     <p className="mil-fs-20 mil-lh-160 mil-mb-60 q-measure">
-                        Imagine coming home to a clean place without having to think about it. Pick a schedule that
-                        works for you, and we&apos;ll handle the rest. A plan holds your time slot and, when we can, your
-                        cleaner, so you never have to rebook. We set each plan up by phone or email, so we can check the
-                        details of your place first.
+                        We hold your time slot and, when we can, your cleaner. Plans are set up by email or phone, so we can
+                        check your condo first.
                     </p>
                 )}
                 <div className="row">
@@ -26,11 +25,12 @@ export default function Subscription({ number, showIntro = true }: { number?: st
                                 </div>
                                 <div className="mil-card-body">
                                     <p className="mil-m-1 mil-fs-20 mil-fw-600 mil-mb-15">
-                                        from $<span className="mil-fs-52">{plan.pricePerMonth}</span>{' '}
-                                        <span className="mil-fw-400 mil-fs-16">/month</span>
+                                        from $<span className="mil-fs-52">{Math.floor(plan.pricePerMonth / 100)}</span>
+                                        .{String(plan.pricePerMonth % 100).padStart(2, '0')}{' '}
+                                        <span className="mil-fw-400 mil-fs-16">/month + GST</span>
                                     </p>
                                     <p className="mil-mb-10">
-                                        {plan.visits}, about ${Math.round(plan.pricePerMonth / plan.visitsPerMonth)} a visit
+                                        {plan.visits}, {formatCad(Math.round(plan.pricePerMonth / plan.visitsPerMonth))} a visit
                                     </p>
                                     <p className="mil-mb-30 q-muted">{plan.fits}</p>
                                     <div className="mil-dots mil-mb-30" aria-hidden="true"></div>
@@ -53,8 +53,8 @@ export default function Subscription({ number, showIntro = true }: { number?: st
                 </div>
                 {showIntro && (
                     <p className="q-note mil-mt-15">
-                        Prices are per month and include GST. Skipping a visit, pausing and cancelling are covered in the
-                        questions below.
+                        Monthly prices, plus 5% GST. They come from the same calculator as a one-off clean, with 5% off
+                        every two weeks and 10% off weekly. Bigger condo? We&apos;ll quote it when we set the plan up.
                     </p>
                 )}
             </div>

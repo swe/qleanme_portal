@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { quoteInputSchema } from '@/lib/pricing';
 import { site } from '@/content/site';
-import { normalizeUnit } from '@/lib/address';
+import { isOutsideArea, normalizeUnit } from '@/lib/address';
 
 export const TIME_SLOTS = [
     '8:00 AM',
@@ -66,10 +66,12 @@ const phoneSchema = z
         return phone;
     });
 
-/** An apartment or condo needs a unit; a townhouse may not have one. */
-export function missingUnitMessage(propertyType: string, unit: string): string | null {
-    return propertyType === 'apartment' && !unit.trim() ? 'Add your unit or apartment number.' : null;
+/** We only clean condos, and every condo has a unit. */
+export function missingUnitMessage(unit: string): string | null {
+    return !unit.trim() ? 'Add your unit number.' : null;
 }
+
+export const OUT_OF_AREA_MESSAGE = `Not downtown, not yet. We only clean ${site.serviceArea.name} condos (postal codes starting ${site.serviceArea.postalPrefixes.join(', ')}). Think we got it wrong? Email ${site.email}.`;
 
 export const orderSchema = z
     .object({
@@ -111,7 +113,10 @@ export const orderSchema = z
                 message: `Pick a date between ${min} and ${max}.`,
             });
         }
-        const unitProblem = missingUnitMessage(order.quote.propertyType, order.unit);
+        if (isOutsideArea(order.address, site.serviceArea.postalPrefixes)) {
+            ctx.addIssue({ code: 'custom', path: ['address'], message: OUT_OF_AREA_MESSAGE });
+        }
+        const unitProblem = missingUnitMessage(order.unit);
         if (unitProblem) ctx.addIssue({ code: 'custom', path: ['unit'], message: unitProblem });
     });
 

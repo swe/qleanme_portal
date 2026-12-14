@@ -1,10 +1,10 @@
 _Last updated: December 2026_
 
-These terms cover bookings made with Workbelt Automation Inc., operating as Cleaningus ("Cleaningus", "we") through qlean.me, by phone or by chat. By booking, you agree to them. We've tried to keep them short and plain.
+These terms cover bookings made with Workbelt Automation Inc., operating as Cleaningus ("Cleaningus", "we") through {{domain}}, by phone or by chat. By booking, you agree to them. We've tried to keep them short and plain.
 
 ## 1. Your price
 
-The price the calculator shows is the full price for the home you described, including GST (5%). Your receipt shows the GST amount. There are no other fees.
+The calculator shows the price for the home you described, the number of cleaners and the extras you picked. GST (5%) is added on top, and you see the total, GST included, before you pay. Your receipt shows the GST as a separate line. There are no other fees.
 
 If we arrive and the home is a lot bigger, or needs a very different kind of clean from what was booked (say, a "regular" clean in a place that clearly needs a move-out clean), we'll talk to you **before** doing extra work. You can agree to an updated price, cut back the scope to fit the original price, or cancel with a full refund.
 
@@ -65,7 +65,7 @@ We run Cleaningus with a few outside services. Their own terms apply when you us
 - **Twilio** texts verification codes to your phone. Your carrier's usual message rates may apply.
 - **tawk.to** runs the live chat, if you open it.
 - **Mapbox**, with **Geoapify** and **OpenStreetMap** as backups, suggest addresses as you type. The suggestions can be wrong or out of date, so check the address before you book. We clean the address you confirm.
-- **OpenStreetMap** shows the map on our contact page, and **Google Maps** opens if you ask for directions.
+- **OpenStreetMap** shows the map of our service area on our contact page.
 - **Telegram** is how our team receives your booking and messages internally.
 - **Vercel** hosts the website.
 

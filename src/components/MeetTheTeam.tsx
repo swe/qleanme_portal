@@ -20,10 +20,10 @@ export default function MeetTheTeam({ number }: { number?: string }) {
         <section className="mil-p-0-15" id="founders" aria-labelledby="founders-title">
             <div className="container">
                 <SectionTitle id="founders-title" number={number}>
-                    Meet the people behind the clean.
+                    Who&apos;s behind this.
                 </SectionTitle>
                 <p className="mil-fs-20 mil-lh-160 mil-mb-60 q-measure">
-                    Cleaningus is run by Workbelt Automation Inc. Three founders, one goal: fewer weekends spent scrubbing.
+                    Cleaningus is run by Workbelt Automation Inc.
                 </p>
                 <div className="row">
                     {founders.map((founder) => (

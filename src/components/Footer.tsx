@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { site } from '@/content/site';
 import { areaPath, areas } from '@/content/areas';
 import FooterVideo from './FooterVideo';
@@ -24,11 +23,9 @@ export default function Footer() {
                 <div className="container">
                     <div className="q-footer-main">
                         <div className="q-footer-brand">
-                            <Link href="/" className="mil-logo mil-hover-bri-105 mil-logo-width" aria-label={`${site.name} home`}>
-                                <Image src="/img/logo.png" alt={site.name} width={512} height={512} sizes="96px" style={{ width: '7.2rem', height: 'auto' }} />
+                            <Link href="/" className="q-footer-wordmark mil-hover-bri-105" aria-label={`${site.name} home`}>
+                                cleaningus<span className="q-wordmark-dot">.</span>
                             </Link>
-                            <p className="q-footer-wordmark">cleaningus.</p>
-                            <p className="q-footer-blurb">Life&apos;s dirty. We get it. Home cleaning across Metro Vancouver, booked online in minutes.</p>
                             <Link href="/#booking" className="mil-btn mil-bg-a-1 mil-br-xl mil-hover-bri-105 mil-icon-btn">
                                 Book a clean
                                 <Icon name="arrow-right" className="mil-bg-m-1 mil-a-1" />
@@ -64,26 +61,23 @@ export default function Footer() {
                             </ul>
                         </nav>
                         <nav className="q-footer-col" aria-labelledby="footer-areas">
-                            <h2 id="footer-areas" className="q-footer-title">Where we clean</h2>
+                            <h2 id="footer-areas" className="q-footer-title">Downtown only</h2>
                             <ul>
                                 {areas.map((area) => (
                                     <li key={area.slug}>
-                                        <Link href={areaPath(area)}>{area.city}</Link>
+                                        <Link href={areaPath(area)}>{area.name}</Link>
                                     </li>
                                 ))}
                             </ul>
                         </nav>
                         <div className="q-footer-col">
-                            <h2 className="q-footer-title">Office</h2>
+                            <h2 className="q-footer-title">Hit us up</h2>
                             <address>
                                 <ul>
-                                    <li className="q-footer-plain">
-                                        {site.address.street},<br />
-                                        {site.address.city}, {site.address.region} {site.address.postalCode}
-                                    </li>
-                                    <li><a href={site.phone.href} className="q-footer-phone">{site.phone.display}</a></li>
-                                    <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+                                    <li><a href={`mailto:${site.email}`} className="q-footer-phone">{site.email}</a></li>
+                                    <li><a href={site.phone.href}>{site.phone.display}</a></li>
                                     <li className="q-footer-plain">{site.hours}</li>
+                                    <li className="q-footer-plain">{site.serviceArea.name}. We come to you.</li>
                                 </ul>
                             </address>
                         </div>

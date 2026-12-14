@@ -11,7 +11,8 @@ function orderMessage(session: Stripe.Checkout.Session): string {
         '<b>New paid booking</b>',
         '',
         `<b>${e(m.cleaning)}</b> on <b>${e(m.date)}</b> at <b>${e(m.time)}</b>`,
-        `${e(m.propertyType)}: ${e(m.bedrooms)} bed, ${e(m.bathrooms)} bath, ${e(m.otherRooms)} other, ${e(m.areaSqft)} sq ft${m.airbnb === 'true' ? ' (Airbnb)' : ''}`,
+        `Condo: ${e(m.bedrooms)} bed, ${e(m.bathrooms)} bath, ${e(m.otherRooms)} other, ${e(m.areaSqft)} sq ft`,
+        `Cleaners: ${e(m.cleaners ?? '1')}`,
         m.addons ? `Extras: ${e(m.addons)}` : null,
         '',
         `<b>Name:</b> ${e(m.name)}`,
@@ -22,7 +23,7 @@ function orderMessage(session: Stripe.Checkout.Session): string {
         m.buzzer ? `<b>Buzzer:</b> ${e(m.buzzer)}` : null,
         m.notes ? `<b>Notes:</b> ${e(m.notes)}` : null,
         '',
-        `<b>Paid:</b> ${formatCad(session.amount_total ?? 0)} (incl. ${formatCad(Number(m.gst ?? 0))} GST)`,
+        `<b>Paid:</b> ${formatCad(session.amount_total ?? 0)} (${formatCad(Number(m.subtotal ?? 0))} + ${formatCad(Number(m.gst ?? 0))} GST)`,
         `Stripe: ${e(session.id)}`,
     ];
     return lines.filter((line): line is string => typeof line === 'string').join('\n');

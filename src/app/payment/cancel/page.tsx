@@ -21,7 +21,7 @@ export default function PaymentCancelPage() {
                     </div>
                     <h1 className="mil-fs-48 mil-fw-700 mil-m-1 mil-mb-15">No payment made</h1>
                     <p className="mil-fs-20 mil-m-2 mil-mb-40">
-                        You left the payment page, so nothing was charged and nothing is booked. If something about the
+                        Cold feet? No problem. You left the payment page, so nothing was charged and nothing is booked. If something about the
                         price or the form put you off, we&apos;d honestly like to know: {' '}
                         <a href={site.phone.href} className="mil-a-2">{site.phone.display}</a>.
                     </p>

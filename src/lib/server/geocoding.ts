@@ -3,7 +3,7 @@ import { site } from '@/content/site';
 import { parseUnit } from '@/lib/address';
 
 /**
- * Address suggestions for Greater Vancouver, the area we clean, Metro Vancouver first.
+ * Address suggestions for Downtown Vancouver, the only area we clean.
  *
  * Neither provider knows apartment numbers, so we take the unit out of what
  * the customer typed, look up the building, and hand the unit back separately
@@ -11,7 +11,7 @@ import { parseUnit } from '@/lib/address';
  *
  * Providers, in order, each used only if the one before is missing or fails:
  * Mapbox (MAPBOX_ACCESS_TOKEN), Geoapify (GEOAPIFY_API_KEY), then the public
- * Nominatim server bounded to Metro Vancouver. Mapbox and Geoapify match
+ * Nominatim server bounded to downtown. Mapbox and Geoapify match
  * half-typed words and return postal codes. Nominatim's usage policy allows at
  * most one request per second and asks for caching and an identifying
  * User-Agent, and it only matches whole words.
@@ -32,12 +32,12 @@ interface Lookup {
     source: AddressSource;
 }
 
-const LAT = 49.2488;
-const LNG = -122.9805;
-/** Greater Vancouver out to the Fraser Valley, west,south,east,north. */
-const SERVICE_RECT = '-123.35,49.0,-122.0,49.5';
-/** Metro Vancouver, west,north,east,south. */
-const VIEWBOX = '-123.45,49.45,-122.2,48.95';
+const LAT = site.serviceArea.latitude;
+const LNG = site.serviceArea.longitude;
+/** The downtown peninsula with a little margin, west,south,east,north. */
+const SERVICE_RECT = '-123.155,49.265,-123.085,49.302';
+/** Same box for Nominatim, west,north,east,south. */
+const VIEWBOX = '-123.155,49.302,-123.085,49.265';
 const USER_AGENT = `Cleaningus website (${site.email})`;
 const MAX_RESULTS = 5;
 /** Cycle routes, trails and bridges show up as streets but nobody lives on them. */

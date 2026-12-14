@@ -2,17 +2,17 @@ import { expect, test } from '@playwright/test';
 import { areas } from '../../src/content/areas';
 
 const PAGES = [
-    { path: '/', heading: /life's dirty/i },
+    { path: '/', heading: /dirty condo/i },
     { path: '/regular', heading: /regular/i },
     { path: '/deep', heading: /deep/i },
     { path: '/moving', heading: /move/i },
     { path: '/subscription', heading: /recurring/i },
     { path: '/about', heading: /about/i },
-    { path: '/contact', heading: /contact|touch|talk/i },
+    { path: '/contact', heading: /contact|touch|talk|inbox/i },
     { path: '/privacy', heading: /privacy/i },
     { path: '/terms', heading: /terms/i },
     { path: '/cookies', heading: /cookies/i },
-    ...areas.map((area) => ({ path: `/areas/${area.slug}`, heading: new RegExp(area.city, 'i') })),
+    ...areas.map((area) => ({ path: `/areas/${area.slug}`, heading: new RegExp(area.name, 'i') })),
 ];
 
 for (const { path, heading } of PAGES) {
@@ -46,6 +46,18 @@ test('unknown pages show the 404 page', async ({ page }) => {
 test('unknown service areas are 404s, not empty pages', async ({ page }) => {
     const response = await page.goto('/areas/nowhere');
     expect(response?.status()).toBe(404);
+});
+
+test('old city pages redirect instead of 404ing', async ({ page }) => {
+    await page.goto('/areas/vancouver');
+    await expect(page).toHaveURL(/\/areas\/downtown-core$/);
+    await page.goto('/areas/burnaby');
+    await expect(page).toHaveURL(/\/$/);
+});
+
+test('the email address is on the page', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('a[href="mailto:info@cleaningus.zone"]').first()).toBeAttached();
 });
 
 test('phone number is one tap away', async ({ page }) => {

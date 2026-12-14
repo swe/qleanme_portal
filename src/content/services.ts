@@ -44,27 +44,27 @@ export const services: Record<CleaningId, ServiceContent> = {
     regular: {
         id: 'regular',
         path: '/regular',
-        metaTitle: 'Regular house cleaning in Metro Vancouver',
+        metaTitle: 'Regular condo cleaning in Downtown Vancouver',
         metaDescription:
-            'Regular house and condo cleaning across Metro Vancouver, one-off or on repeat. Supplies and tax included, booked online in minutes.',
+            'Regular condo cleaning in Downtown Vancouver: Yaletown, Coal Harbour, the West End and Gastown. One-off or on repeat, supplies included, booked online.',
         heroTitle: 'Regular',
         heroTitleEnd: 'cleaning',
-        tagline: 'Cleaning keeps getting pushed to next weekend. We\'ll take it from here.',
+        tagline: 'Quick, regular, no strings attached.',
         intro: [
-            'For when life gets busy and cleaning keeps getting pushed to next weekend. We\'ll keep your place looking good without getting in the way.',
+            'For when life gets busy and cleaning keeps getting pushed to next weekend. We keep your condo date-ready without getting in the way.',
             'We go through the whole place, with the kitchen and bathrooms getting the most time. You come home to it done.',
             'It works best when your place is already in decent shape. If it\'s been a few months, start with a deep clean, then switch to regular and keep it that way.',
         ],
-        goodFor: ['Busy weeks', 'Condos and apartments', 'Staying on top of things', 'Having people over'],
+        goodFor: ['Busy weeks', 'Having people over', 'Staying on top of things', 'The morning after'],
         rooms: [
             { name: 'Kitchen', items: kitchenBasics },
             { name: 'Bathrooms', items: bathroomBasics },
             { name: 'Bedrooms and living areas', items: roomBasics },
         ],
         notIncluded:
-            'Inside the fridge, oven and windows are add-ons. Laundry, dishes piled in the sink and anything above about 2 metres aren\'t part of a regular clean.',
+            'Inside the fridge, oven and windows, laundry and dishes are extras you can add. Anything above about 2 metres isn\'t part of a regular clean.',
         visit: [
-            { title: 'You book', text: 'Pick your home size and a time. The price you see includes tax.' },
+            { title: 'You book', text: 'Pick your condo size, a time and how many cleaners. You see the full price, GST included, before you pay.' },
             { title: 'We confirm', text: 'The day before, we check how to get in and anything we should know.' },
             { title: 'We clean', text: 'We bring the supplies and text when we\'re on the way.' },
             { title: 'You check', text: `Something missed? Tell us within ${site.reCleanWindowHours} hours and we'll come back.` },
@@ -92,14 +92,14 @@ export const services: Record<CleaningId, ServiceContent> = {
     deep: {
         id: 'deep',
         path: '/deep',
-        metaTitle: 'Deep cleaning in Vancouver and Metro Vancouver',
+        metaTitle: 'Deep condo cleaning in Downtown Vancouver',
         metaDescription:
-            'Deep cleaning for Metro Vancouver condos, apartments and houses: baseboards, grout, vents and everything a regular clean skips. See your price and book online.',
+            'Deep cleaning for Downtown Vancouver condos: baseboards, grout, vents and everything a regular clean skips. See your price and book online.',
         heroTitle: 'Deep',
         heroTitleEnd: 'cleaning',
         tagline: 'For the spots you\'ve been pretending not to notice.',
         intro: [
-            'When things have gone a little too far. We tackle the spots you\'ve been pretending not to notice.',
+            'When things have gone a little too far. We get into the spots you\'ve been pretending not to notice.',
             'A deep clean is a regular clean plus everything that usually gets skipped: baseboards, door frames, switches, vents, grout and the tops of things. It takes longer and costs more, and it\'s worth doing once or twice a year.',
             'It\'s also a good first clean with us. We get your place to a proper starting point, and every regular visit after that is easier. Book one if it\'s been a while, after a renovation, or just because spring finally showed up.',
         ],
@@ -113,11 +113,11 @@ export const services: Record<CleaningId, ServiceContent> = {
             },
         ],
         notIncluded:
-            'Inside the fridge and oven are add-ons. We don\'t do carpet shampooing, mould remediation or post-construction debris.',
+            'Inside the fridge and oven are extras. We don\'t do carpet shampooing, mould remediation or post-construction debris.',
         visit: [
             { title: 'You book', text: 'Tell us the size of the place. Deep cleans are priced by the work involved.' },
             { title: 'We confirm', text: 'We ask about problem spots so we bring the right products.' },
-            { title: 'We clean', text: 'Usually a few hours. For bigger homes we send two people.' },
+            { title: 'We clean', text: 'Usually a few hours. Pick two cleaners and it takes about half as long.' },
             { title: 'You check', text: `Walk through it. If something isn't right, tell us within ${site.reCleanWindowHours} hours and we'll fix it.` },
         ],
         prep: ['Put away valuables, papers and anything fragile', 'Clear counters and floors so we can get to them', 'Leave access details: concierge, key or lockbox code', 'Tell us about pets, alarms or anything we should avoid', 'Point out problem spots in the notes so we bring the right products'],
@@ -128,11 +128,11 @@ export const services: Record<CleaningId, ServiceContent> = {
             },
             {
                 q: 'How long does a deep clean take?',
-                a: 'Usually a few hours. For bigger homes we send two people so it gets done in one visit.',
+                a: 'Usually a few hours with one cleaner. Pick two cleaners in the calculator and it takes about half as long.',
             },
             {
                 q: 'Is the inside of the fridge and oven included?',
-                a: "They're add-ons. Tick them in the calculator if you want them done.",
+                a: "They're extras. Tick them in the calculator if you want them done.",
             },
             {
                 q: 'Do you do carpet shampooing or mould?',
@@ -143,14 +143,14 @@ export const services: Record<CleaningId, ServiceContent> = {
     move: {
         id: 'move',
         path: '/moving',
-        metaTitle: 'Move-out and move-in cleaning in Metro Vancouver',
+        metaTitle: 'Move-out and move-in condo cleaning in Downtown Vancouver',
         metaDescription:
-            'Move-out and move-in cleaning for condos, apartments and houses in Vancouver, Burnaby, Coquitlam and nearby. Inside cabinets, oven and fridge included. See your price and book online.',
+            'Move-out and move-in cleaning for Downtown Vancouver condos. Inside cabinets, oven and fridge included, ready for the walk-through. See your price and book online.',
         heroTitle: 'Move in/out',
         heroTitleEnd: 'cleaning',
-        tagline: 'You\'ve got enough boxes to deal with.',
+        tagline: 'It\'s not you, it\'s the lease.',
         intro: [
-            'New place? Old place? Either way, leave the mess to us. You\'ve got enough boxes to deal with.',
+            'It\'s not you, it\'s the lease. New place or old place, leave the mess to us. You\'ve got enough boxes to deal with.',
             'We clean the empty place properly: inside the cabinets, inside the oven and fridge, every surface. You hand over the keys, or move in, without a second thought.',
             'Book it for after the movers leave. An empty place is faster to clean and nothing gets missed behind boxes. The oven and cabinets are the usual trouble spots at a walk-through, and they\'re on our checklist.',
         ],

@@ -2,6 +2,23 @@
 
 Things to confirm or decide before launch. None of these were "fixed" by inventing an answer. Where the old site said something unverifiable, the new copy either drops it or keeps it as-is and lists it here.
 
+## 0. Downtown condo rebrand (December 2026)
+
+The site now sells **condo cleaning in Downtown Vancouver only**, to 25 to 45 year olds, in an edgy, nightlife voice (innuendo, never explicit). Contact is **info@cleaningus.zone** on **cleaningus.zone**. Please check:
+
+- **Service area.** "Downtown" means postal codes starting V6B, V6C, V6E, V6G and V6Z (`site.serviceArea`). The booking form and the checkout API both turn away addresses with any other postal code, or a suggestion in another city. Addresses typed without a postal code are let through. Parts of Gastown's east side, Chinatown and Strathcona are V6A and are **not** covered; the Gastown page says so. Widen the list if dispatch disagrees.
+- **Office address removed.** No street address appears anywhere. The legal pages say "Vancouver, BC". PIPEDA and consumer-protection practice usually expect a mailing address for privacy requests; have the lawyer confirm whether email alone is enough.
+- **Condos only.** The calculator has no home type any more; every quote is priced as a condo, and the unit number is always required. House and townhouse pricing is gone from `pricing.ts`.
+- **Recurring plans** are now derived from the calculator: a regular clean times the visits, 5% off every two weeks and 10% off weekly. That fixes the old plan/calculator mismatch (section 1, item 1), and plans now say 24 hours' notice to skip, matching the Terms (item 2). They're now before GST: $115.71, $219.24 and $438.48 a month.
+- **Neighbourhood pages** (Yaletown, Coal Harbour, West End, Gastown, Crosstown, Downtown core) are written from general public knowledge, like the old city pages. They make no track-record claims. Old city URLs redirect: `/areas/vancouver` to `/areas/downtown-core`, the other five to the home page.
+- **Voice.** Taglines and headings carry the innuendo ("Dirty condo? We don't judge.", "Pick your pleasure.", "Kiss and tell.", "We bring the toys"). Answers, prices, policies, legal pages and error messages stay plain. Run the ad copy past Meta and Google policy before spending money; "We bring the toys" is the riskiest line left on the site.
+- **Phone** stays the toll-free 1 (877) 235-0829. "Talk to a human, small local team in Port Moody" is gone from Why Us.
+- **Pricing (second pass).** Prices are now **before GST**, with 5% GST added on top and shown as its own line in the summary and on the Stripe receipt. Rates end in odd cents: $31.45 a bedroom, $29.45 a bathroom, $15.45 an other room, $9.95 per extra 50 sq ft, $31.45 an hour for deep and move cleans. A one-bedroom regular clean is $60.90 + GST. Confirm these rates.
+- **Cleaners.** Customers pick one or two cleaners. Two cleaners add **15% to the clean itself** (extras cost the same) and the summary says it takes about half as long. The 15% is a placeholder business decision; change `SECOND_CLEANER_MARKUP` in `pricing.ts`. The old "for bigger condos we send two people" line is gone.
+- **Extras** now have flat prices and only show for the cleans they make sense for: After-party cleanup $49.45, Balcony $34.45, Inside the fridge $29.45, Inside the oven $39.45, Inside kitchen cabinets $34.45, Inside windows $39.45 (regular only, deep and move include them), Blinds $29.45, Wall scuffs $29.45, Odour reset $39.45, Bed changed $12.45, Laundry $24.45, Dishes $19.45, Pet hair $24.45. Ops should confirm the team can actually deliver **Odour reset** (what products, what result to promise) and **Laundry** (in-suite machines only, one load) before launch.
+- **Short-term rental switch removed** from the calculator, the pricing and the Downtown core page.
+- **Removed filler lines:** the hero badge, "We just fix it.", "No phone calls. No awkward quotes. No questions asked.", "First time? We'll be gentle.", the service-card nicknames (The Quickie, Go Deep, Clean Break), the closing-section kicker, the footer blurb and the calculator intro.
+
 ## 1. Facts that disagree with each other
 
 | # | Where | Problem | What the copy does for now |
@@ -17,9 +34,9 @@ Things to confirm or decide before launch. None of these were "fixed" by inventi
 
 ## 2. Domain, email and legal
 
-- **Domain is still `qlean.me`** in `site.ts`, `.env.example`, the README go-live steps, the Stripe webhook URL, and the Terms and Privacy Policy. **`support@qlean.me`** is shown in the footer, contact page and error messages. I didn't invent a new domain or mailbox. Swap them once they exist, and update the Stripe webhook and Google Business Profile.
+- **Domain and email: done.** `cleaningus.zone` and `info@cleaningus.zone` are in `site.ts`, `.env.example`, the README and the legal pages (through `{{domain}}` and `{{email}}`). Still to do outside the code: point the domain at Vercel, redirect `qlean.me`, move the Stripe webhook and update the Google Business Profile.
 - **Legal docs:** only the brand name changed ("operating as Cleaningus"). Please confirm Cleaningus is registered as a trade name for Workbelt Automation Inc. before launch. "Last updated" dates were not changed, and the README already says to get the docs reviewed by a lawyer.
-- **Logo, favicon and Open Graph image:** `logo.png`, `icon.png` and `apple-icon.png` are unchanged and contain no wordmark. The lowercase `cleaningus.` wordmark is set in type in the footer and the share image. A real logo is a design job.
+- **Logo, favicon and Open Graph image:** the old blue house `logo.png` is no longer shown; the header, footer, discount popup and share image set the `cleaningus.` wordmark in type. `icon.png` and `apple-icon.png` are still the old icon. A real logo is a design job.
 
 ## 3. Operational claims kept from the old site (need someone to confirm)
 

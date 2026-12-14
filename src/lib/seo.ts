@@ -13,7 +13,7 @@ export function pageMetadata(title: string, description: string, path: string): 
 }
 
 export function localBusinessJsonLd() {
-    const { address } = site;
+    const { address, serviceArea } = site;
     const rating = verifiedClaims.googleRating;
 
     return {
@@ -30,21 +30,19 @@ export function localBusinessJsonLd() {
         currenciesAccepted: 'CAD',
         address: {
             '@type': 'PostalAddress',
-            streetAddress: address.street,
             addressLocality: address.city,
             addressRegion: address.region,
-            postalCode: address.postalCode,
             addressCountry: address.country,
         },
-        geo: {
-            '@type': 'GeoCoordinates',
-            latitude: address.latitude,
-            longitude: address.longitude,
+        areaServed: {
+            '@type': 'Place',
+            name: `${serviceArea.name}, BC`,
+            geo: {
+                '@type': 'GeoCoordinates',
+                latitude: serviceArea.latitude,
+                longitude: serviceArea.longitude,
+            },
         },
-        areaServed: site.serviceAreas.map((city) => ({
-            '@type': 'City',
-            name: `${city}, BC`,
-        })),
         openingHoursSpecification: {
             '@type': 'OpeningHoursSpecification',
             dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
@@ -53,7 +51,7 @@ export function localBusinessJsonLd() {
         },
         hasOfferCatalog: {
             '@type': 'OfferCatalog',
-            name: 'Home cleaning',
+            name: 'Condo cleaning',
             itemListElement: CLEANING_OPTIONS.map((option) => ({
                 '@type': 'Offer',
                 itemOffered: { '@type': 'Service', name: option.label },
@@ -61,7 +59,7 @@ export function localBusinessJsonLd() {
                     '@type': 'PriceSpecification',
                     minPrice: startingPrice(option.id) / 100,
                     priceCurrency: 'CAD',
-                    valueAddedTaxIncluded: true,
+                    valueAddedTaxIncluded: false,
                 },
             })),
         },
@@ -87,15 +85,15 @@ export function faqJsonLd(items: { q: string; a: string }[]) {
     };
 }
 
-export function areaJsonLd(city: string, path: string) {
+export function areaJsonLd(neighbourhood: string, path: string) {
     return {
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: `House cleaning in ${city}, BC`,
-        serviceType: 'House cleaning',
+        name: `Condo cleaning in ${neighbourhood}, Vancouver`,
+        serviceType: 'Condo cleaning',
         url: `${site.url}${path}`,
         provider: { '@id': `${site.url}/#business` },
-        areaServed: { '@type': 'City', name: `${city}, BC` },
+        areaServed: { '@type': 'Place', name: `${neighbourhood}, Vancouver, BC` },
     };
 }
 
@@ -107,7 +105,7 @@ export function serviceJsonLd(name: string, description: string, path: string, m
         description,
         url: `${site.url}${path}`,
         provider: { '@id': `${site.url}/#business` },
-        areaServed: site.serviceAreas.map((city) => `${city}, BC`),
+        areaServed: `${site.serviceArea.name}, BC`,
         offers: {
             '@type': 'Offer',
             priceCurrency: 'CAD',
@@ -116,7 +114,7 @@ export function serviceJsonLd(name: string, description: string, path: string, m
                 '@type': 'PriceSpecification',
                 minPrice: minPriceCents / 100,
                 priceCurrency: 'CAD',
-                valueAddedTaxIncluded: true,
+                valueAddedTaxIncluded: false,
             },
         },
     };

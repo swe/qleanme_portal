@@ -19,9 +19,9 @@ interface LegalPageProps {
     file: string;
 }
 
-const { street, city, region, postalCode } = site.address;
 const FACTS: Record<string, string> = {
-    address: `${street}, ${city}, ${region} ${postalCode}`,
+    address: `${site.address.city}, ${site.address.region}`,
+    domain: new URL(site.url).host,
     email: site.email,
     phone: site.phone.display,
     cancelHours: String(site.cancellationNoticeHours),

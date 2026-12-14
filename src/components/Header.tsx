@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
@@ -59,7 +58,9 @@ export default function Header() {
                 <div className="mil-tp-content">
                     <div className="mil-left">
                         <Link href="/" className="mil-logo mil-hover-bri-105" aria-label={`${site.name} home`}>
-                            <Image src="/img/logo.png" alt={site.name} width={512} height={512} priority sizes="96px" className="q-header-logo" />
+                            <span className="q-wordmark" aria-hidden="true">
+                                cleaningus<span className="q-wordmark-dot">.</span>
+                            </span>
                         </Link>
                     </div>
 

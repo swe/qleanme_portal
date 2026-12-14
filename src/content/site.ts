@@ -10,31 +10,34 @@ export const site = {
     name: 'Cleaningus',
     /** Cleaningus is the operating name of this company. Confirm the trade name is registered before launch. */
     legalName: 'Workbelt Automation Inc.',
-    /** Still the old qlean.me domain. Swap it (and `email` below) once the Cleaningus domain and mailbox exist. */
-    url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://qlean.me',
-    tagline: 'Life\'s dirty. We get it.',
+    url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://cleaningus.zone',
+    tagline: 'Dirty condo? We don\'t judge.',
     description:
-        'Professional home cleaning in Metro Vancouver. Regular, deep and move-out cleans for condos, apartments and houses, booked online in minutes.',
+        'Condo cleaning in Downtown Vancouver only. Yaletown, Coal Harbour, the West End and Gastown. Regular, deep and move-out cleans, booked online in minutes.',
 
     phone: {
         display: '1 (877) 235-0829',
         href: 'tel:+18772350829',
         note: 'Toll-free',
     },
-    email: 'support@qlean.me',
+    email: 'info@cleaningus.zone',
     hours: 'Monday to Sunday, 8am to 8pm',
+    /** No street address on purpose: we come to you. City and region are used for structured data and the legal pages. */
     address: {
-        street: '3012 Murray Street',
-        city: 'Port Moody',
+        city: 'Vancouver',
         region: 'BC',
-        postalCode: 'V3H 2C5',
         country: 'CA',
-        note: 'Office visits by appointment',
-        latitude: 49.2793,
-        longitude: -122.8437,
     },
 
-    serviceAreas: ['Port Moody', 'Coquitlam', 'Burnaby', 'Vancouver', 'Richmond', 'Surrey'],
+    /** The only area we clean. Addresses outside these postal prefixes are turned away at booking. */
+    serviceArea: {
+        name: 'Downtown Vancouver',
+        postalPrefixes: ['V6B', 'V6C', 'V6E', 'V6G', 'V6Z'],
+        latitude: 49.2827,
+        longitude: -123.1207,
+    },
+    serviceAreas: ['Downtown Vancouver'],
+    neighbourhoods: ['Yaletown', 'Coal Harbour', 'West End', 'Gastown', 'Crosstown', 'the Downtown core'],
 
     firstCleanDiscountPercent: 20,
     reCleanWindowHours: 24,

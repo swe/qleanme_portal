@@ -10,7 +10,7 @@ import { areaPath, areas } from '@/content/areas';
 import SectionTitle from '@/components/SectionTitle';
 import Icon from '@/components/icons/Icon';
 
-export const metadata: Metadata = pageMetadata('About us', 'Cleaningus is a home cleaning service in Metro Vancouver for people who\'ve got better things to do than scrub toilets. Here\'s why we exist and how we work.', '/about');
+export const metadata: Metadata = pageMetadata('About us', 'Cleaningus cleans condos in Downtown Vancouver. Only condos, only downtown, never judging. Here\'s why we do it this way.', '/about');
 
 export default function AboutPage() {
     return (
@@ -20,7 +20,7 @@ export default function AboutPage() {
                 <PageHero
                     title="About"
                     titleEnd="us"
-                    intro={<p>A home cleaning service for people who&apos;ve got better things to do.</p>}
+                    intro={<p>Condos only. Downtown only. No judgment. That&apos;s the whole pitch.</p>}
                 />
 
                 <section className="mil-p-0-15 mil-relative" id="scroll">
@@ -29,49 +29,41 @@ export default function AboutPage() {
                             <div className="col-12 col-lg-8">
                                 <article className="mil-publication mil-mb-15 q-prose">
                                     <h2>Why Cleaningus exists</h2>
-                                    <p>We think weekends are too short to spend them scrubbing toilets.</p>
+                                    <p>Downtown is for living. Rooftop drinks, late dinners, the seawall at sunset, sleeping in on Sunday.</p>
                                     <p>
-                                        That&apos;s why we created Cleaningus: a home cleaning service for people who&apos;ve got
-                                        better things to do.
-                                    </p>
-                                    <p>
-                                        No complicated booking processes, unnecessary phone calls, or outdated ways of doing
-                                        things. Just professional cleaning that fits around your life.
+                                        Scrubbing a shower isn&apos;t on that list. So we built a cleaning service for one kind of
+                                        home, in one part of the city, for people with better plans.
                                     </p>
                                     <blockquote>We&apos;re serious about cleaning. Everything else? Not so much.</blockquote>
 
-                                    <h2>What a clean looks like</h2>
+                                    <h2>Why only condos</h2>
                                     <p>
-                                        You pick the clean, the date and your address, and the calculator shows your price.
-                                        Pay online, and that&apos;s the booking done.
-                                    </p>
-                                    <p>
-                                        The day before, we check how to get in and anything we should know. On the day, we
-                                        bring the supplies and text you when we&apos;re on the way. You don&apos;t need to be
-                                        home.
-                                    </p>
-                                    <p>
-                                        Afterwards, have a look around. If something&apos;s not right, tell us and we&apos;ll
-                                        sort it out.
+                                        Because we&apos;d rather be very good at one thing. Concierge desks, fobs, buzzers, elevator
+                                        bookings, compact kitchens, glass everywhere: condo life has its own rules, and we know them.
                                     </p>
 
-                                    <h2>How we work</h2>
+                                    <h2>Why only downtown</h2>
+                                    <p>
+                                        Short trips between buildings mean we spend our time cleaning, not stuck on a bridge.
+                                        {' '}{site.neighbourhoods.slice(0, -1).join(', ')} and {site.neighbourhoods.at(-1)}. That&apos;s our
+                                        turf, and we&apos;re staying in it.
+                                    </p>
+
+                                    <h2>How it goes down</h2>
                                     <ul>
-                                        <li>You see your price before you book. GST is included.</li>
+                                        <li>You pick the clean, the date and your address. The price shows up straight away, with GST on top.</li>
+                                        <li>The day before, we check how to get in. You don&apos;t need to be home.</li>
                                         <li>
                                             Missed a spot? Tell us within {site.reCleanWindowHours} hours and we&apos;ll come back
                                             and redo it at no charge.
                                         </li>
-                                        <li>
-                                            Reviews on this site are real. Each one links to where the customer wrote it.
-                                        </li>
+                                        <li>Reviews on this site are real. Each one links to where the customer wrote it.</li>
                                     </ul>
 
                                     <h2>Where we are now</h2>
                                     <p>
-                                        We&apos;re new, and based in {site.address.city}. That means fewer reviews than the big
-                                        names. It also means we&apos;re a small local team. Call {site.phone.display} and
-                                        you&apos;ll reach us.
+                                        We&apos;re new. That means fewer reviews than the big names, and a team that actually picks up.
+                                        Email <a href={`mailto:${site.email}`}>{site.email}</a> or call {site.phone.display}.
                                     </p>
                                 </article>
                             </div>
@@ -92,7 +84,7 @@ export default function AboutPage() {
                                     <div className="mil-sidebar-card mil-mb-15 mil-bg-a-2">
                                         <h2 className="mil-fs-24 mil-m-4 mil-mb-30">Want to talk first?</h2>
                                         <Link href="/contact" className="mil-link mil-m-4">
-                                            Get in touch <Icon name="arrow-right" className="mil-bg-a-1 mil-m-1" />
+                                            Slide into our inbox <Icon name="arrow-right" className="mil-bg-a-1 mil-m-1" />
                                         </Link>
                                     </div>
                                 </div>
@@ -104,16 +96,16 @@ export default function AboutPage() {
                 <section className="mil-p-0-15" aria-labelledby="about-areas">
                     <div className="container">
                         <SectionTitle id="about-areas" number="02">
-                            Where we clean.
+                            Our turf.
                         </SectionTitle>
                         <p className="mil-fs-20 mil-lh-160 mil-mb-20 q-measure">
-                            We&apos;re based in {site.address.city} and clean homes across Metro Vancouver. Pick your city
-                            to see what&apos;s different about cleaning there.
+                            We clean condos in {site.serviceArea.name} and nowhere else. Pick your neighbourhood to see what we
+                            know about it.
                         </p>
                         <ul className="q-areas">
                             {areas.map((area) => (
                                 <li key={area.slug} className="q-pill-light">
-                                    <Link href={areaPath(area)}>{area.city}</Link>
+                                    <Link href={areaPath(area)}>{area.name}</Link>
                                 </li>
                             ))}
                         </ul>

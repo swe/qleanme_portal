@@ -5,11 +5,11 @@ import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
 import SectionTitle from '@/components/SectionTitle';
 import ContactForm from '@/components/ContactForm';
-import OfficeMap from '@/components/OfficeMap';
+import ServiceAreaMap from '@/components/ServiceAreaMap';
 import { site } from '@/content/site';
 import Icon from '@/components/icons/Icon';
 
-export const metadata: Metadata = pageMetadata('Contact', `Questions about home cleaning in Metro Vancouver? Call ${site.phone.display}, email ${site.email}, or send Cleaningus a note.`, '/contact');
+export const metadata: Metadata = pageMetadata('Contact', `Questions about condo cleaning in Downtown Vancouver? Call ${site.phone.display}, email ${site.email}, or slide into our inbox.`, '/contact');
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ topic?: string | string[] }> }) {
     const { topic } = await searchParams;
@@ -20,12 +20,13 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <Header />
             <main id="main">
                 <PageHero
-                    title="Get in"
-                    titleEnd="touch"
+                    title="Slide into"
+                    titleEnd="our inbox"
                     intro={
                         <p>
-                            Calling is fastest. We&apos;re on <a href={site.phone.href} className="mil-a-2">{site.phone.display}</a>{' '}
-                            (toll-free), {site.hours}. Or write and we&apos;ll get back to you within a few hours.
+                            Write to <a href={`mailto:${site.email}`} className="mil-a-2">{site.email}</a> or call{' '}
+                            <a href={site.phone.href} className="mil-a-2">{site.phone.display}</a>, {site.hours}. We
+                            answer fast. Faster than your last date did.
                         </p>
                     }
                 />
@@ -33,14 +34,14 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                 <section className="mil-p-0-15" id="write" aria-labelledby="contact-title">
                     <div className="container">
                         <SectionTitle id="contact-title" number="01">
-                            Write to us
+                            Say something.
                         </SectionTitle>
                         <div className="row">
                             <div className="col-lg-6 mil-mb-15">
                                 <ContactForm initialTopic={initialTopic} />
                             </div>
                             <div className="col-lg-6 mil-mb-15">
-                                <OfficeMap />
+                                <ServiceAreaMap />
                             </div>
                         </div>
                     </div>
@@ -54,26 +55,22 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                         <div className="mil-features mil-bg-m-4 mil-br-md">
                             <div className="row">
                                 <div className="col-lg-4 mil-tac mil-mb-60">
-                                    <Icon name="phone" className="q-contact-icon" />
-                                    <h3 className="mil-fs-30 mil-mb-20 mil-lh-110">Call</h3>
-                                    <a href={site.phone.href} className="mil-fs-20 mil-a-2">{site.phone.display}</a>
-                                    <p className="q-note mil-mt-15">{site.phone.note}. {site.hours}</p>
-                                </div>
-                                <div className="col-lg-4 mil-tac mil-mb-60">
                                     <Icon name="envelope" className="q-contact-icon" />
                                     <h3 className="mil-fs-30 mil-mb-20 mil-lh-110">Email</h3>
                                     <a href={`mailto:${site.email}`} className="mil-fs-20 mil-a-2">{site.email}</a>
                                     <p className="q-note mil-mt-15">We reply the same day, usually sooner.</p>
                                 </div>
                                 <div className="col-lg-4 mil-tac mil-mb-60">
+                                    <Icon name="phone" className="q-contact-icon" />
+                                    <h3 className="mil-fs-30 mil-mb-20 mil-lh-110">Call</h3>
+                                    <a href={site.phone.href} className="mil-fs-20 mil-a-2">{site.phone.display}</a>
+                                    <p className="q-note mil-mt-15">{site.phone.note}. {site.hours}</p>
+                                </div>
+                                <div className="col-lg-4 mil-tac mil-mb-60">
                                     <Icon name="location-dot" className="q-contact-icon" />
-                                    <h3 className="mil-fs-30 mil-mb-20 mil-lh-110">Office</h3>
-                                    <address className="mil-fs-20 mil-lh-160">
-                                        {site.address.street}
-                                        <br />
-                                        {site.address.city}, {site.address.region} {site.address.postalCode}
-                                    </address>
-                                    <p className="q-note mil-mt-15">{site.address.note}</p>
+                                    <h3 className="mil-fs-30 mil-mb-20 mil-lh-110">Where</h3>
+                                    <p className="mil-fs-20 mil-lh-160">{site.serviceArea.name} condos. Only.</p>
+                                    <p className="q-note mil-mt-15">No office to visit. We come to you.</p>
                                 </div>
                             </div>
                         </div>

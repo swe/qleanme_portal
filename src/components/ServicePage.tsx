@@ -24,8 +24,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                     titleEnd={service.heroTitleEnd}
                     intro={
                         <p>
-                            {service.tagline} From {formatCad(from, { decimals: false })} for a one-bedroom condo, tax
-                            included.{' '}
+                            {service.tagline} From {formatCad(from)} + GST for a one-bedroom condo.{' '}
                             <a href="#booking" className="mil-a-2">
                                 Get a price for your place
                             </a>
@@ -66,7 +65,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                 <section className="mil-p-0-15" aria-labelledby="included-title">
                     <div className="container">
                         <SectionTitle id="included-title" number="02">
-                            What we do, room by room
+                            Where we put our hands, room by room
                         </SectionTitle>
                         <div className="mil-includes mil-bg-m-4 mil-br-md q-includes">
                             <div className="row">
@@ -94,7 +93,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                     <section className="mil-p-f-15" aria-labelledby="sample-title">
                         <div className="container">
                             <SectionTitle id="sample-title" number="03">
-                                Before and after
+                                The morning after
                             </SectionTitle>
                             <BeforeAfter {...service.sample} />
                         </div>
@@ -104,7 +103,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                 <section className={service.sample ? 'mil-p-0-15' : 'mil-p-f-15'} aria-labelledby="visit-title">
                     <div className="container">
                         <SectionTitle id="visit-title" number={n(3)}>
-                            How it goes
+                            How it goes down
                         </SectionTitle>
                         <ol className="row q-plain-list">
                             {service.visit.map((step, i) => (
@@ -150,7 +149,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                 <section className="mil-p-0-15" aria-labelledby="others-title">
                     <div className="container">
                         <SectionTitle id="others-title" number={n(5)}>
-                            Not the clean you need?
+                            Not your type?
                         </SectionTitle>
                         <ul className="row q-plain-list">
                             {others.map((other) => (
@@ -160,7 +159,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                                             {other.heroTitle} {other.heroTitleEnd}
                                         </h3>
                                         <p className="mil-lh-160 mil-mb-15">{other.tagline}</p>
-                                        <p>From {formatCad(startingPrice(other.id), { decimals: false })}, tax included</p>
+                                        <p>From {formatCad(startingPrice(other.id))} + GST</p>
                                     </Link>
                                 </li>
                             ))}

@@ -1,5 +1,6 @@
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
+import Marquee from '@/components/Marquee';
 import BasicServices from '@/components/BasicServices';
 import HowItWorks from '@/components/HowItWorks';
 import WhyUs from '@/components/WhyUs';
@@ -21,6 +22,10 @@ export default function Home() {
             <Header />
             <main id="main">
                 <Hero />
+                <Marquee
+                    label="What we're about"
+                    items={['Condos only', 'Downtown only', 'No judgment', 'No awkward small talk', 'Two cleaners if you\u2019re in a hurry', 'We bring the toys', 'You don\u2019t have to be home']}
+                />
                 <BasicServices number="01" />
                 <HowItWorks number="02" />
                 <BookingFlow number="03" />

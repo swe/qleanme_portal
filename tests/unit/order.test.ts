@@ -41,12 +41,11 @@ function validOrder() {
     return {
         quote: {
             cleaning: 'regular',
-            propertyType: 'apartment',
             bedrooms: 1,
             bathrooms: 1,
             otherRooms: 0,
             areaSqft: 550,
-            isAirbnb: false,
+            cleaners: 1,
             addons: [],
         },
         date: min,
@@ -54,7 +53,7 @@ function validOrder() {
         name: 'Sam Lee',
         email: 'sam@example.com',
         phone: '(604) 555-0123',
-        address: '123 Main St, Vancouver',
+        address: '1000 Beach Avenue, Vancouver, BC V6E 1T7',
         unit: 'Apt 4',
         requestId: crypto.randomUUID(),
     };
@@ -71,16 +70,25 @@ describe('orderSchema', () => {
         expect(orderSchema.parse(validOrder()).unit).toBe('4');
     });
 
-    it('needs a unit for an apartment', () => {
+    it('needs a unit, because every condo has one', () => {
         const result = orderSchema.safeParse({ ...validOrder(), unit: '' });
         expect(result.success).toBe(false);
         expect(result.error?.issues[0].path).toEqual(['unit']);
     });
 
-    it('lets a townhouse go without a unit and keeps one for a house with a suite', () => {
-        const order = validOrder();
-        expect(orderSchema.safeParse({ ...order, unit: '', quote: { ...order.quote, propertyType: 'townhouse' } }).success).toBe(true);
-        expect(orderSchema.parse({ ...order, unit: 'B', quote: { ...order.quote, propertyType: 'house' } }).unit).toBe('B');
+    it('only takes Downtown Vancouver postal codes', () => {
+        for (const address of ['1000 Beach Avenue, Vancouver, BC V6E 1T7', '1 Water St, Vancouver V6B 1A1', '1288 W Georgia St, Vancouver BC V6E4R3']) {
+            expect(orderSchema.safeParse({ ...validOrder(), address }).success).toBe(true);
+        }
+        for (const address of ['4500 W 10th Ave, Vancouver, BC V6R 2J1', '4700 Kingsway, Burnaby, BC V5H 4M1']) {
+            const result = orderSchema.safeParse({ ...validOrder(), address });
+            expect(result.success).toBe(false);
+            expect(result.error?.issues[0].path).toEqual(['address']);
+        }
+    });
+
+    it('gives an address without a postal code the benefit of the doubt', () => {
+        expect(orderSchema.safeParse({ ...validOrder(), address: '1000 Beach Ave' }).success).toBe(true);
     });
 
     it('takes an optional buzzer code', () => {
@@ -89,8 +97,8 @@ describe('orderSchema', () => {
         expect(orderSchema.safeParse({ ...validOrder(), buzzer: '<script>' }).success).toBe(false);
     });
 
-    it('needs a house number in the address', () => {
-        const result = orderSchema.safeParse({ ...validOrder(), address: 'Murray Street, Port Moody, BC V3H 1X2' });
+    it('needs a building number in the address', () => {
+        const result = orderSchema.safeParse({ ...validOrder(), address: 'Beach Avenue, Vancouver, BC V6E 1T7' });
         expect(result.success).toBe(false);
         expect(result.error?.issues[0].path).toEqual(['address']);
     });

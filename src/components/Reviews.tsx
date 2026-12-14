@@ -8,7 +8,7 @@ export default function Reviews({ number }: { number?: string }) {
             <section className="mil-p-0-15" id="reviews" aria-labelledby="reviews-title">
                 <div className="container">
                     <SectionTitle id="reviews-title" number={number}>
-                        Don&apos;t just take our word for it.
+                        Kiss and tell.
                     </SectionTitle>
                     <p className="mil-fs-20 mil-lh-160 q-measure">
                         There&apos;s nothing here yet, because we&apos;re new and we won&apos;t make reviews up. After your
@@ -24,7 +24,7 @@ export default function Reviews({ number }: { number?: string }) {
         <section className="mil-p-0-15" id="reviews" aria-labelledby="reviews-title">
             <div className="container">
                 <SectionTitle id="reviews-title" number={number}>
-                    Don&apos;t just take our word for it.
+                    Kiss and tell.
                 </SectionTitle>
                 <ul className="q-reviews">
                     {reviews.map((review) => (

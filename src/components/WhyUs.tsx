@@ -9,23 +9,23 @@ import SectionTitle from './SectionTitle';
 const PROMISES = [
     {
         icon: 'circle-check',
-        title: 'Price first',
-        text: 'You see your exact price before you book, GST included. If a job turns out much bigger than booked, we\'ll ask before adding anything.',
+        title: 'No surprises',
+        text: 'You see your exact price before you book, GST and all. If a job turns out much bigger than booked, we\'ll ask before adding anything.',
     },
     {
         icon: 'wand-magic-sparkles',
-        title: 'Missed a spot?',
-        text: `Tell us within ${site.reCleanWindowHours} hours and we'll come back and redo it at no charge.`,
+        title: 'We come back',
+        text: `Missed a spot? Tell us within ${site.reCleanWindowHours} hours and we'll come back and redo it at no charge.`,
     },
     {
         icon: 'couch',
-        title: 'No need to be home',
-        text: 'We bring all the supplies. Leave a key with the concierge or a lockbox code, and we\'ll text you when we\'re on the way.',
+        title: 'No awkward small talk',
+        text: 'You don\'t need to be home. Leave a fob with the concierge or a lockbox code. We bring everything and text when we\'re on the way.',
     },
     {
-        icon: 'phone',
-        title: 'Talk to a human',
-        text: `We're a small local team in ${site.address.city}. Call ${site.phone.display}, ${site.hours}.`,
+        icon: 'envelope',
+        title: 'Zero judgment',
+        text: `Pizza boxes, a sink full of dishes, whatever happened Saturday. We've seen worse. Questions? ${site.email}.`,
     },
 ] as const;
 
@@ -34,7 +34,7 @@ export default function WhyUs({ number }: { number?: string }) {
         <section className="mil-p-0-15" id="why-us" aria-labelledby="why-us-title">
             <div className="container">
                 <SectionTitle id="why-us-title" number={number}>
-                    The small print, up front.
+                    The fine print, minus the fine print.
                 </SectionTitle>
                 <div className="mil-features mil-bg-m-4 mil-br-md">
                     <div className="row">

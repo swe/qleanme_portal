@@ -9,24 +9,24 @@ import {
     AREA_STEP,
     CLEANING_OPTIONS,
     INCLUDED_ITEMS,
-    PROPERTY_OPTIONS,
     ROOMS_MAX,
+    addonAvailable,
     calculateQuote,
+    chosenAddons,
     formatCad,
     presetArea,
     type AddonId,
     type CleaningId,
-    type PropertyType,
     type QuoteInput,
 } from '@/lib/pricing';
-import { TIME_SLOTS, bookingWindow, formatPhoneInput, missingUnitMessage, orderSchema, type OrderInput } from '@/lib/order';
-import { addonLabels, cleaningLabel, formatServiceDate, homeSummary, propertyLabel } from '@/lib/orderSummary';
+import { OUT_OF_AREA_MESSAGE, TIME_SLOTS, bookingWindow, formatPhoneInput, missingUnitMessage, orderSchema, type OrderInput } from '@/lib/order';
+import { addonLabels, cleaningLabel, crewLabel, formatServiceDate, homeSummary } from '@/lib/orderSummary';
 import { site } from '@/content/site';
 import SectionTitle from '../SectionTitle';
 import VerificationModal from '../VerificationModal';
 import { Field, ServiceTile, Stepper } from './fields';
 import AddressInput, { type AddressPick } from './AddressInput';
-import { fullAddress, parseUnit } from '@/lib/address';
+import { fullAddress, isOutsideArea, parseUnit } from '@/lib/address';
 import Icon from '@/components/icons/Icon';
 
 const STEPS = ['Your place', 'Details and payment'] as const;
@@ -45,12 +45,11 @@ interface BookingFlowProps {
 export default function BookingFlow({ initialCleaning = 'regular', number, title = 'How much for a clean?' }: BookingFlowProps) {
     const [step, setStep] = useState(0);
     const [cleaning, setCleaning] = useState<CleaningId>(initialCleaning);
-    const [propertyType, setPropertyType] = useState<PropertyType>('apartment');
     const [bedrooms, setBedrooms] = useState(1);
     const [bathrooms, setBathrooms] = useState(1);
     const [otherRooms, setOtherRooms] = useState(0);
     const [areaOverride, setAreaOverride] = useState<number | null>(null);
-    const [isAirbnb, setIsAirbnb] = useState(false);
+    const [cleaners, setCleaners] = useState<1 | 2>(1);
     const [addons, setAddons] = useState<AddonId[]>([]);
     const [date, setDate] = useState('');
     const [time, setTime] = useState('');
@@ -68,15 +67,15 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
     const areaSqft = areaOverride ?? presetArea(bedrooms, bathrooms);
     const quoteInput: QuoteInput = {
         cleaning,
-        propertyType,
         bedrooms,
         bathrooms,
         otherRooms,
         areaSqft,
-        isAirbnb,
-        addons: cleaning === 'move' ? [] : addons,
+        cleaners,
+        addons: addons.filter((id) => addonAvailable(id, cleaning)),
     };
     const quote = calculateQuote(quoteInput);
+    const outOfArea = details.address.trim().length >= 6 && isOutsideArea(details.address, site.serviceArea.postalPrefixes, addressPick?.city);
 
     const order: OrderInput = {
         quote: quoteInput,
@@ -96,8 +95,9 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                 if (fields.includes(key) && !found[key]) found[key] = issue.message;
             }
         }
-        const unitProblem = missingUnitMessage(propertyType, order.unit ?? '');
+        const unitProblem = missingUnitMessage(order.unit ?? '');
         if (fields.includes('unit') && unitProblem) found.unit ??= unitProblem;
+        if (fields.includes('address') && outOfArea) found.address ??= OUT_OF_AREA_MESSAGE;
         setErrors(found);
         return fields.find((f) => found[f]) ?? null;
     }
@@ -188,14 +188,15 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
     }
 
     const priceLabel = formatCad(quote.total);
+    const subtotalLabel = formatCad(quote.subtotal);
+    const hours = Math.max(1, Math.round(quote.hoursOnSite * 2) / 2);
+    const hoursLabel = `About ${hours} hour${hours === 1 ? '' : 's'} with ${cleaners === 2 ? 'two cleaners' : 'one cleaner'}`;
     const areaLabel = areaSqft >= AREA_MAX ? '1,800+ sq ft' : `${areaSqft.toLocaleString('en-CA')} sq ft`;
-    const addressCity = addressPick?.city ?? null;
-    const outOfArea = addressCity && !site.serviceAreas.some((c) => c.toLowerCase() === addressCity.toLowerCase());
     const needsNumber = addressPick !== null && !/^\d/.test(addressPick.label);
     const addressHint =
         errors.address ??
-        (needsNumber ? 'Add the house or building number at the start.' : null) ??
-        (outOfArea ? `${addressCity} is outside our usual area. Book anyway and we'll confirm we can get there, or refund you.` : null);
+        (needsNumber ? 'Add the building number at the start.' : null) ??
+        (outOfArea ? OUT_OF_AREA_MESSAGE : null);
     const included = cleaning === 'move' ? [...INCLUDED_ITEMS, ...MOVE_INCLUDED] : INCLUDED_ITEMS;
 
     return (
@@ -204,10 +205,6 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                 <SectionTitle id="booking-title" number={number}>
                     {title}
                 </SectionTitle>
-                <p className="mil-fs-20 mil-lh-160 mil-mb-30 q-measure">
-                    Tell us a little about your place, pick what needs cleaning, and see your price. No back-and-forth
-                    emails or mysterious quotes.
-                </p>
 
                 <ol className="q-bk-steps" aria-label="Booking steps">
                     {STEPS.map((label, i) => (
@@ -304,22 +301,18 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                 )}
                             </div>
 
-                            <label className="q-tile q-tile-select q-calc-home">
-                                <span className="q-tile-caption">Type of home</span>
-                                <select value={propertyType} onChange={(e) => setPropertyType(e.target.value as PropertyType)}>
-                                    {PROPERTY_OPTIONS.map((option) => (
-                                        <option key={option.id} value={option.id}>
-                                            {option.label}
-                                        </option>
+                            <fieldset className="q-tile q-calc-crew">
+                                <legend className="q-tile-caption">Cleaners</legend>
+                                <div className="q-crew-options">
+                                    {([1, 2] as const).map((n) => (
+                                        <label key={n} className="q-crew-option">
+                                            <input type="radio" name="cleaners" className="q-sr-only" checked={cleaners === n} onChange={() => setCleaners(n)} />
+                                            <span>{n}</span>
+                                            <span className="q-sr-only">{n === 1 ? ' cleaner' : ' cleaners'}</span>
+                                        </label>
                                     ))}
-                                </select>
-                            </label>
-
-                            <label className="q-tile q-calc-airbnb" title="Short-term rental (Airbnb, VRBO)">
-                                <input type="checkbox" className="q-sr-only" checked={isAirbnb} onChange={(e) => setIsAirbnb(e.target.checked)} />
-                                <Icon name="airbnb" />
-                                <span className="q-calc-airbnb-text">Short-term rental</span>
-                            </label>
+                                </div>
+                            </fieldset>
 
                             <div className={`q-tile q-tile-row q-calc-address${addressSet ? ' has-extras' : ''}${errors.address || errors.unit || errors.buzzer ? ' is-invalid' : ''}`}>
                                 <label htmlFor="bk-address" className="q-tile-label">
@@ -328,7 +321,7 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                 <div className="q-tile-control q-calc-address-control">
                                     <AddressInput
                                         id="bk-address"
-                                        placeholder="Start typing your address..."
+                                        placeholder="Your downtown condo address..."
                                         aria-invalid={Boolean(errors.address)}
                                         aria-describedby={addressHint ? 'bk-address-hint' : undefined}
                                         value={details.address}
@@ -361,7 +354,7 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                                 aria-describedby={errors.unit ? 'bk-unit-error' : undefined}
                                                 value={details.unit}
                                                 onChange={(e) => updateDetail('unit', e.target.value)}
-                                                required={propertyType === 'apartment'}
+                                                required
                                             />
                                             {errors.unit && (
                                                 <span id="bk-unit-error" className="q-bk-error">
@@ -435,28 +428,36 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                 <p className="q-bk-hint">Den, office, or a separate dining or family room.</p>
                             </fieldset>
 
-                            <fieldset className="q-calc-services">
-                                <legend className="q-sr-only">Anything else? What&apos;s included, and optional extras</legend>
+                            <div className="q-calc-services" role="group" aria-label="Included in every clean">
                                 {included.map((item) => (
                                     <ServiceTile key={item} included>
                                         {item}
                                     </ServiceTile>
                                 ))}
-                                {cleaning !== 'move' &&
-                                    ADDON_OPTIONS.map((option) => (
-                                        <ServiceTile key={option.id} checked={addons.includes(option.id)} onChange={() => toggleAddon(option.id)}>
-                                            {option.label}
-                                        </ServiceTile>
-                                    ))}
+                            </div>
+
+                            <fieldset className="q-calc-services q-calc-addons">
+                                <legend className="q-calc-addons-title">Extras</legend>
+                                {ADDON_OPTIONS.filter((option) => option.for.includes(cleaning)).map((option) => (
+                                    <ServiceTile
+                                        key={option.id}
+                                        checked={addons.includes(option.id)}
+                                        onChange={() => toggleAddon(option.id)}
+                                        price={`+${formatCad(option.price)}`}
+                                        detail={option.detail}
+                                    >
+                                        {option.label}
+                                    </ServiceTile>
+                                ))}
                             </fieldset>
 
                             <div className="q-tile q-calc-footer">
                                 <p className="q-calc-footer-note">
-                                    Fixed price, tax included. You don&apos;t pay until the last step.
+                                    {hoursLabel}. Fixed price, you don&apos;t pay until the last step.
                                 </p>
                                 <p className="q-calc-total">
-                                    <span>Total</span>
-                                    <strong aria-live="polite">{priceLabel}</strong>
+                                    <strong aria-live="polite">{subtotalLabel}</strong>{' '}
+                                    <span>+ GST</span>
                                 </p>
                                 <button type="submit" className="mil-btn mil-bg-a-2 mil-icon-btn mil-br-xl mil-hover-bri-105 q-calc-next">
                                     <span>Continue</span>
@@ -468,8 +469,8 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
 
                     {step === 0 && (
                         <p className="q-note mil-mt-15">
-                            Supplies and GST are included. Paid parking, or a job much bigger than the one you booked, is only
-                            added with your OK. Details are in our{' '}
+                            Supplies are included. 5% GST is added at the last step. Paid parking, or a job much bigger than the
+                            one you booked, is only added with your OK. Details are in our{' '}
                             <Link href="/terms" className="mil-a-2">
                                 Terms
                             </Link>
@@ -552,10 +553,11 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                     <h3 className="mil-fs-24 mil-lh-120 mil-mb-20">Here&apos;s what we&apos;ve got.</h3>
                                     <p className="q-bk-summary-kicker">{cleaningLabel(cleaning)}</p>
                                     <p className="q-bk-summary-home">
-                                        {propertyLabel(propertyType)}, {homeSummary(quoteInput)}
+                                        {homeSummary(quoteInput)}
                                     </p>
-                                    {cleaning !== 'move' && addons.length > 0 && (
-                                        <p className="q-bk-summary-home">Extras: {addonLabels(addons).join(', ')}</p>
+                                    <p className="q-bk-summary-home">{crewLabel(cleaners)}</p>
+                                    {chosenAddons(quoteInput).length > 0 && (
+                                        <p className="q-bk-summary-home">Extras: {addonLabels(quoteInput).join(', ')}</p>
                                     )}
                                     <p className="q-bk-summary-home">
                                         {formatServiceDate(date)}, {time}
@@ -565,18 +567,21 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                         {details.buzzer && `, buzzer ${details.buzzer}`}
                                     </p>
                                     <dl className="q-bk-lines">
+                                        <div>
+                                            <dt>Subtotal</dt>
+                                            <dd>{subtotalLabel}</dd>
+                                        </div>
+                                        <div>
+                                            <dt>GST (5%)</dt>
+                                            <dd>{formatCad(quote.gst)}</dd>
+                                        </div>
                                         <div className="q-bk-total">
                                             <dt>Total</dt>
                                             <dd>{priceLabel}</dd>
                                         </div>
-                                        <div>
-                                            <dt>Includes GST</dt>
-                                            <dd>{formatCad(quote.gst)}</dd>
-                                        </div>
                                     </dl>
                                     <p className="q-bk-summary-note">
-                                        Roughly {Math.round(quote.estimatedHours * 2) / 2} hours of work. The price is fixed, so if it takes us
-                                        longer, that&apos;s on us.
+                                        {hoursLabel}. The price is fixed, so if it takes us longer, that&apos;s on us.
                                     </p>
                                 </aside>
                             </div>
@@ -586,8 +591,8 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                     {/* On phones this bar replaces the in-grid total on step one, so it stays reachable there */}
                     <div className="q-bk-bar" aria-hidden={step === 0 ? undefined : true}>
                         <div>
-                            <span className="q-bk-bar-label">Total</span>
-                            <strong>{priceLabel}</strong>
+                            <span className="q-bk-bar-label">{step === 0 ? 'Before GST' : 'Total'}</span>
+                            <strong>{step === 0 ? subtotalLabel : priceLabel}</strong>
                         </div>
                         <button type="submit" className="mil-btn mil-sm mil-bg-a-1 mil-br-xl" tabIndex={step === 0 ? undefined : -1} disabled={submitting}>
                             {step === 0 ? 'Continue' : 'Pay'}

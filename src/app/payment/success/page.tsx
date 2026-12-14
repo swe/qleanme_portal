@@ -87,7 +87,7 @@ function Confirmed({ result }: { result: { kind: 'paid' | 'processing'; session:
                 <div className="mil-payment-icon-bg"></div>
             </div>
             <h1 className="mil-fs-48 mil-fw-700 mil-m-1 mil-mb-15">
-                {result.kind === 'paid' ? `You're booked${firstName ? `, ${firstName}` : ''}.` : 'Almost there.'}
+                {result.kind === 'paid' ? `It's a date${firstName ? `, ${firstName}` : ''}.` : 'Almost there.'}
             </h1>
             {result.kind === 'paid' && <p className="mil-fs-28 mil-fw-600 mil-m-1 mil-mb-15">We&apos;ve got the mess.</p>}
             <p className="mil-fs-20 mil-m-2 mil-mb-30">
