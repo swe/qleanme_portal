@@ -75,7 +75,6 @@ export default function BasicServices({ number = '01' }: { number?: string }) {
                         {ADDON_OPTIONS.map((option) => (
                             <li key={option.id} className="q-pill-light">
                                 {option.label}
-                                {option.popular && <span className="q-pill-tag">Popular</span>}
                             </li>
                         ))}
                         <li className="q-pill-light is-soon">And more to come&hellip;</li>

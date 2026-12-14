@@ -1412,19 +1412,6 @@ label.q-service:hover {
     font-weight: 600;
     line-height: 1.3;
 }
-.q-calc-addons {
-    margin-top: 1.2rem;
-}
-.q-calc-addons-title {
-    float: left;
-    grid-column: 1 / -1;
-    width: 100%;
-    padding: 0 0.6rem;
-    font-size: 2rem;
-    font-weight: 800;
-    font-family: var(--font-display), sans-serif;
-    color: var(--q-dark);
-}
 .q-service-check {
     flex: 0 0 auto;
     display: inline-flex;
@@ -2251,14 +2238,4 @@ pink and lime accents, display type, marquee strip.
     border: 0.2rem dashed #D9D2C7;
     background: transparent;
     color: var(--q-grey);
-}
-.q-pill-tag {
-    margin-left: 0.8rem;
-    padding: 0.2rem 0.8rem;
-    border-radius: 0.4rem;
-    background: var(--q-lime);
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--q-dark);
-    vertical-align: 0.15em;
 }

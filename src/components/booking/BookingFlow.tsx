@@ -436,8 +436,8 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                                 ))}
                             </div>
 
-                            <fieldset className="q-calc-services q-calc-addons">
-                                <legend className="q-calc-addons-title">Extras</legend>
+                            <fieldset className="q-calc-services">
+                                <legend className="q-sr-only">Extras</legend>
                                 {ADDON_OPTIONS.filter((option) => option.for.includes(cleaning)).map((option) => (
                                     <ServiceTile key={option.id} checked={addons.includes(option.id)} onChange={() => toggleAddon(option.id)} popular={option.popular}>
                                         {option.label}
