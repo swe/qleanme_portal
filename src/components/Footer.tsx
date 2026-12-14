@@ -27,10 +27,7 @@ export default function Footer() {
                             <Link href="/" className="q-footer-wordmark mil-hover-bri-105" aria-label={`${site.name} home`}>
                                 cleaningus<span className="q-wordmark-dot">.</span>
                             </Link>
-                            <Link href="/#booking" className="mil-btn mil-bg-a-1 mil-br-xl mil-hover-bri-105 mil-icon-btn">
-                                Book a clean
-                                <Icon name="arrow-right" className="mil-bg-m-1 mil-a-1" />
-                            </Link>
+                            <p className="q-footer-tagline">Condos only. Downtown only. No judgment.</p>
                             {social.length > 0 && (
                                 <ul className="q-footer-social">
                                     {social.map((s) => (
