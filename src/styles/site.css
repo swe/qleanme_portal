@@ -1412,22 +1412,6 @@ label.q-service:hover {
     font-weight: 600;
     line-height: 1.3;
 }
-.q-service-text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    min-width: 0;
-}
-.q-service-price {
-    font-weight: 700;
-    color: var(--q-blue);
-    white-space: nowrap;
-}
-.q-service-detail {
-    font-size: 1.4rem;
-    line-height: 1.4;
-    color: var(--q-grey);
-}
 .q-calc-addons {
     margin-top: 1.2rem;
 }
@@ -1440,9 +1424,6 @@ label.q-service:hover {
     font-weight: 800;
     font-family: var(--font-display), sans-serif;
     color: var(--q-dark);
-}
-.q-calc-addons .q-service {
-    align-items: flex-start;
 }
 .q-service-check {
     flex: 0 0 auto;
@@ -2238,49 +2219,6 @@ pink and lime accents, display type, marquee strip.
         radial-gradient(26% 30% at 62% 60%, rgba(139, 92, 246, 0.4), transparent 70%);
 }
 
-/* Extras menu on the home page */
-.q-extras-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.2rem 3rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-.q-extras-list li {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.2rem 1rem;
-    padding: 1.4rem 0;
-    border-top: 0.1rem solid rgba(11, 11, 15, 0.1);
-}
-.q-extras-name {
-    font-size: 1.8rem;
-    font-weight: 600;
-    color: var(--q-dark);
-}
-.q-extras-price {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--q-blue);
-}
-.q-extras-detail {
-    grid-column: 1 / -1;
-    font-size: 1.5rem;
-    line-height: 1.5;
-    color: var(--q-grey);
-}
-@media (max-width: 992px) {
-    .q-extras-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-@media (max-width: 576px) {
-    .q-extras-list {
-        grid-template-columns: 1fr;
-    }
-}
-
 /* Contrast fixes */
 .mil-section-title b {
     color: #7A7680;
@@ -2295,4 +2233,32 @@ pink and lime accents, display type, marquee strip.
 }
 .mil-discount-card .mil-dscnt-part img {
     filter: hue-rotate(28deg) saturate(1.3);
+}
+
+/* Extras: popular tag and the "more to come" tile */
+.q-service-tag.is-popular {
+    background: var(--q-lime);
+}
+.q-service.is-soon {
+    margin: 0;
+    border: 0.2rem dashed #D9D2C7;
+    background: transparent;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--q-grey);
+}
+.q-areas li.is-soon {
+    border: 0.2rem dashed #D9D2C7;
+    background: transparent;
+    color: var(--q-grey);
+}
+.q-pill-tag {
+    margin-left: 0.8rem;
+    padding: 0.2rem 0.8rem;
+    border-radius: 0.4rem;
+    background: var(--q-lime);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--q-dark);
+    vertical-align: 0.15em;
 }

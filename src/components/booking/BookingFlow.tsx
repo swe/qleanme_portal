@@ -439,16 +439,11 @@ export default function BookingFlow({ initialCleaning = 'regular', number, title
                             <fieldset className="q-calc-services q-calc-addons">
                                 <legend className="q-calc-addons-title">Extras</legend>
                                 {ADDON_OPTIONS.filter((option) => option.for.includes(cleaning)).map((option) => (
-                                    <ServiceTile
-                                        key={option.id}
-                                        checked={addons.includes(option.id)}
-                                        onChange={() => toggleAddon(option.id)}
-                                        price={`+${formatCad(option.price)}`}
-                                        detail={option.detail}
-                                    >
+                                    <ServiceTile key={option.id} checked={addons.includes(option.id)} onChange={() => toggleAddon(option.id)} popular={option.popular}>
                                         {option.label}
                                     </ServiceTile>
                                 ))}
+                                <p className="q-tile q-service is-soon">And more to come&hellip;</p>
                             </fieldset>
 
                             <div className="q-tile q-calc-footer">

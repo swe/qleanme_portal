@@ -5,11 +5,10 @@ import Icon from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/paths';
 
 type ServiceTileProps =
-    | { included: true; checked?: never; onChange?: never; children: ReactNode }
-    | { included?: false; checked: boolean; onChange: () => void; price?: string; detail?: string; children: ReactNode };
+    | { included: true; checked?: never; onChange?: never; popular?: never; children: ReactNode }
+    | { included?: false; checked: boolean; onChange: () => void; popular?: boolean; children: ReactNode };
 
-export function ServiceTile(props: ServiceTileProps) {
-    const { included, children } = props;
+export function ServiceTile({ included, checked, onChange, popular, children }: ServiceTileProps) {
     if (included) {
         return (
             <div className="q-tile q-service is-included">
@@ -22,15 +21,10 @@ export function ServiceTile(props: ServiceTileProps) {
         );
     }
     return (
-        <label className={`q-tile q-service${props.checked ? ' is-checked' : ''}`}>
-            <input className="q-sr-only" type="checkbox" checked={props.checked} onChange={props.onChange} />
-            <span className="q-service-text">
-                <span className="q-service-title">
-                    {children}
-                    {props.price && <span className="q-service-price"> {props.price}</span>}
-                </span>
-                {props.detail && <span className="q-service-detail">{props.detail}</span>}
-            </span>
+        <label className={`q-tile q-service${checked ? ' is-checked' : ''}`}>
+            <input className="q-sr-only" type="checkbox" checked={checked} onChange={onChange} />
+            <span className="q-service-title">{children}</span>
+            {popular && <span className="q-service-tag is-popular">Popular</span>}
             <span className="q-service-check" aria-hidden="true">
                 <Icon name="check" />
             </span>

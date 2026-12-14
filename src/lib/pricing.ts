@@ -49,26 +49,26 @@ export type AddonId = (typeof ADDON_IDS)[number];
 export interface AddonOption {
     id: AddonId;
     label: string;
-    detail: string;
     /** Cents, before GST. */
     price: number;
     for: CleaningId[];
+    popular?: boolean;
 }
 
 export const ADDON_OPTIONS: AddonOption[] = [
-    { id: 'after-party', label: 'After-party cleanup', detail: 'Bottles and cans out, sticky floors and counters degreased, glitter hunted down.', price: 4945, for: LIVED_IN },
-    { id: 'balcony', label: 'Balcony', detail: 'Swept and wiped down, railings and glass included.', price: 3445, for: ALL },
-    { id: 'fridge', label: 'Inside the fridge', detail: 'Emptied, shelves and drawers washed, put back.', price: 2945, for: LIVED_IN },
-    { id: 'oven', label: 'Inside the oven', detail: 'Racks, glass and walls degreased.', price: 3945, for: LIVED_IN },
-    { id: 'cabinets', label: 'Inside kitchen cabinets', detail: 'Emptied, wiped out and put back.', price: 3445, for: LIVED_IN },
-    { id: 'windows', label: 'Inside windows', detail: 'Glass, frames and sliding-door tracks.', price: 3945, for: ['regular'] },
-    { id: 'blinds', label: 'Blinds', detail: 'Dusted and wiped slat by slat.', price: 2945, for: ALL },
-    { id: 'walls', label: 'Wall scuffs', detail: 'Marks and fingerprints spot-cleaned off painted walls.', price: 2945, for: ALL },
-    { id: 'odour', label: 'Odour reset', detail: 'Smoke, weed or last week\'s takeout. Hard surfaces washed down, the air freshened.', price: 3945, for: ALL },
-    { id: 'sheets', label: 'Bed changed', detail: 'Fresh sheets on, used ones in the hamper. Your sheets.', price: 1245, for: LIVED_IN },
-    { id: 'laundry', label: 'Laundry', detail: 'One load in your in-suite machine, dried and folded.', price: 2445, for: LIVED_IN },
-    { id: 'dishes', label: 'Dishes', detail: 'Washed by hand or loaded and run, then put away.', price: 1945, for: LIVED_IN },
-    { id: 'pet', label: 'Pet hair', detail: 'Off the sofa, the rugs and the corners it hides in.', price: 2445, for: LIVED_IN },
+    { id: 'after-party', label: 'After-party cleanup', price: 4945, for: LIVED_IN, popular: true },
+    { id: 'balcony', label: 'Balcony clean', price: 3445, for: ALL },
+    { id: 'fridge', label: 'Inside the fridge', price: 2945, for: LIVED_IN },
+    { id: 'oven', label: 'Inside the oven', price: 3945, for: LIVED_IN, popular: true },
+    { id: 'cabinets', label: 'Inside kitchen cabinets', price: 3445, for: LIVED_IN },
+    { id: 'windows', label: 'Inside windows', price: 3945, for: ['regular'] },
+    { id: 'blinds', label: 'Blinds dusted', price: 2945, for: ALL },
+    { id: 'walls', label: 'Wall scuffs removed', price: 2945, for: ALL },
+    { id: 'odour', label: 'Odour reset', price: 3945, for: ALL },
+    { id: 'sheets', label: 'Fresh sheets on the bed', price: 1245, for: LIVED_IN, popular: true },
+    { id: 'laundry', label: 'Laundry, washed and folded', price: 2445, for: LIVED_IN },
+    { id: 'dishes', label: 'Dishes done', price: 1945, for: LIVED_IN },
+    { id: 'pet', label: 'Pet hair clean-up', price: 2445, for: LIVED_IN },
 ];
 
 /** Labour price for one cleaner. All rates are before GST. */

@@ -71,18 +71,18 @@ export default function BasicServices({ number = '01' }: { number?: string }) {
                     <h3 className="mil-fs-30 mil-lh-110 mil-mb-20">
                         Extras, if you&apos;re into that.
                     </h3>
-                    <ul className="q-extras-list">
+                    <ul className="q-areas">
                         {ADDON_OPTIONS.map((option) => (
-                            <li key={option.id}>
-                                <span className="q-extras-name">{option.label}</span>
-                                <span className="q-extras-price">+{formatCad(option.price)}</span>
-                                <span className="q-extras-detail">{option.detail}</span>
+                            <li key={option.id} className="q-pill-light">
+                                {option.label}
+                                {option.popular && <span className="q-pill-tag">Popular</span>}
                             </li>
                         ))}
+                        <li className="q-pill-light is-soon">And more to come&hellip;</li>
                     </ul>
                     <p className="q-note mil-mt-15">
-                        Prices before GST. Tick them in the calculator. A move-out clean already covers the fridge, oven
-                        and cabinets, so the calculator only shows the extras that make sense for each clean.
+                        Tick them in the calculator and your price updates. A move-out clean already covers the fridge,
+                        oven and cabinets, so the calculator only shows the extras that make sense for each clean.
                     </p>
                 </div>
             </div>
