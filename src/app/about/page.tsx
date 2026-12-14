@@ -22,6 +22,22 @@ export default function AboutPage() {
                     title="About"
                     titleEnd="us"
                     intro={<p>Condos only. Downtown only. That&apos;s the whole pitch.</p>}
+                    aside={
+                        <dl className="q-numbers">
+                            <div>
+                                <dt>1</dt>
+                                <dd>kind of home</dd>
+                            </div>
+                            <div>
+                                <dt>{site.neighbourhoods.length}</dt>
+                                <dd>neighbourhoods</dd>
+                            </div>
+                            <div>
+                                <dt>0</dt>
+                                <dd>bridges to cross</dd>
+                            </div>
+                        </dl>
+                    }
                 />
 
                 <section className="mil-p-0-15 mil-relative" id="scroll">

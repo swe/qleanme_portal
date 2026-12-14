@@ -33,6 +33,29 @@ const planFaq: FaqItem[] = [
     },
 ];
 
+const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const CLEAN_DAY = 3;
+
+function PlanCalendar() {
+    return (
+        <figure className="q-calendar">
+            <div className="q-calendar-grid" aria-hidden="true">
+                {WEEKDAYS.map((day, i) => (
+                    <span key={`h${i}`} className="q-calendar-head">
+                        {day}
+                    </span>
+                ))}
+                {Array.from({ length: 28 }, (_, i) => (
+                    <span key={i} className={i % 7 === CLEAN_DAY ? 'is-clean' : undefined}>
+                        {i + 1}
+                    </span>
+                ))}
+            </div>
+            <figcaption>Thursdays at 10. Every week, or every other one. You never rebook.</figcaption>
+        </figure>
+    );
+}
+
 export default function SubscriptionPage() {
     return (
         <>
@@ -42,6 +65,7 @@ export default function SubscriptionPage() {
                     title="Recurring"
                     titleEnd="condo cleaning"
                     intro={<p>Commitment, minus the drama. One monthly price, the same cleaner when we can, and nothing to rebook.</p>}
+                    aside={<PlanCalendar />}
                 />
                 <div className="mil-p-f-15" id="scroll">
                     <Subscription number="01" />

@@ -11,6 +11,18 @@ import Icon from '@/components/icons/Icon';
 
 export const metadata: Metadata = pageMetadata('Contact', `Questions about condo cleaning in Downtown Vancouver? Call ${site.phone.display}, email ${site.email}, or slide into our inbox.`, '/contact');
 
+function TextThread() {
+    return (
+        <div className="q-thread" aria-hidden="true">
+            <p className="q-thread-time">Sat 1:12 AM</p>
+            <p className="q-bubble is-you">u up?</p>
+            <p className="q-bubble is-you">my place is a crime scene</p>
+            <p className="q-bubble is-us">We&apos;re up. Tomorrow at 10?</p>
+            <p className="q-bubble is-you">yes pls</p>
+        </div>
+    );
+}
+
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ topic?: string | string[] }> }) {
     const { topic } = await searchParams;
     const initialTopic = typeof topic === 'string' ? topic.slice(0, 80) : '';
@@ -29,6 +41,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                             answer fast. Faster than your last date did.
                         </p>
                     }
+                    aside={<TextThread />}
                 />
 
                 <section className="mil-p-0-15" id="write" aria-labelledby="contact-title">

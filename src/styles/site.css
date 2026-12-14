@@ -607,13 +607,10 @@ address {
     display: none;
 }
 .q-hero-title {
-    margin: 0;
+    margin: 0 0 2rem;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-}
-.q-hero-title .mil-word-frame {
-    display: flex;
 }
 .q-hero-intro {
     margin-top: 1rem;
@@ -686,14 +683,6 @@ address {
 .q-home-title .mil-word-frame {
     display: flex;
     justify-content: center;
-}
-.q-hero-title .mil-word-frame {
-    position: relative;
-    width: fit-content;
-}
-.q-hero-title .q-page-star {
-    top: -4.5rem;
-    right: -10rem;
 }
 .q-home-title .mil-text-star.q-star-start {
     top: -30%;
@@ -2097,24 +2086,6 @@ pink and lime accents, display type, marquee strip.
     color: var(--q-pink);
     text-shadow: 0.045em 0.045em 0 var(--q-blue);
 }
-.q-neon-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.9em;
-    height: 0.82em;
-    margin-right: 0.25em;
-    border-radius: 1em;
-    vertical-align: middle;
-    background: linear-gradient(120deg, var(--q-pink), #8B5CF6);
-    box-shadow: 0 0 2.4rem rgba(255, 46, 136, 0.55);
-    color: var(--q-ink);
-    font-size: inherit;
-}
-.q-neon-pill svg {
-    width: 0.38em;
-    height: 0.38em;
-}
 
 /* Buttons glow on hover */
 .mil-btn.mil-bg-a-1 {
@@ -2287,4 +2258,282 @@ footer .q-dot {
     font-size: 1.6rem;
     line-height: 1.5;
     color: rgba(255, 255, 255, 0.72);
+}
+
+/* Inner page heroes: headline left, a panel that's different on every page right */
+.q-hero-row {
+    align-items: flex-end;
+    row-gap: 5rem;
+}
+.q-hero-title > span {
+    display: block;
+}
+.q-hero-aside {
+    display: flex;
+    justify-content: flex-end;
+}
+.q-hero-compact {
+    padding-top: 22rem;
+    padding-bottom: 6rem;
+}
+@media (max-width: 992px) {
+    .q-hero-aside {
+        justify-content: flex-start;
+    }
+    .q-hero-compact {
+        padding-top: 16rem;
+        padding-bottom: 2rem;
+    }
+}
+
+/* Service pages: a price tag */
+.q-price-tag {
+    position: relative;
+    width: 100%;
+    max-width: 36rem;
+    padding: 5.5rem 3.5rem 3.5rem;
+    border-radius: 2rem;
+    background: var(--q-ink);
+    box-shadow: 0 2.4rem 5rem rgba(11, 11, 15, 0.18);
+    transform: rotate(-3deg);
+    color: #fff;
+}
+.q-price-tag-hole {
+    position: absolute;
+    top: 2rem;
+    left: 50%;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-left: -0.8rem;
+    border-radius: 50%;
+    background: var(--q-light);
+}
+.q-price-tag-from {
+    margin: 0 0 0.6rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    color: var(--q-lime);
+}
+.q-price-tag-price {
+    margin: 0 0 1.6rem;
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-size: 6.4rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.2rem;
+    color: #fff;
+}
+.q-price-tag-price span {
+    font-family: var(--font-outfit), system-ui, sans-serif;
+    font-size: 1.8rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 0.72);
+}
+.q-price-tag-note {
+    margin: 0 0 3rem;
+    font-size: 1.6rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+/* Contact: a late-night text thread */
+.q-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+    max-width: 38rem;
+    padding: 3rem;
+    border-radius: 3rem;
+    background: #fff;
+    box-shadow: 0 2.4rem 5rem rgba(11, 11, 15, 0.08);
+}
+.q-thread-time {
+    margin: 0 0 1rem;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--q-grey);
+}
+.q-bubble {
+    max-width: 80%;
+    margin: 0;
+    padding: 1.2rem 1.8rem;
+    border-radius: 2.2rem;
+    font-size: 1.7rem;
+    line-height: 1.35;
+}
+.q-bubble.is-you {
+    align-self: flex-end;
+    border-bottom-right-radius: 0.6rem;
+    background: var(--q-blue);
+    color: #fff;
+}
+.q-bubble.is-us {
+    align-self: flex-start;
+    border-bottom-left-radius: 0.6rem;
+    background: #ECE7E0;
+    color: var(--q-ink);
+}
+
+/* About: the business in three numbers */
+.q-numbers {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    width: 100%;
+    max-width: 36rem;
+    margin: 0;
+}
+.q-numbers > div {
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+    padding-bottom: 2.4rem;
+    border-bottom: 0.2rem dashed #D9D2C7;
+}
+.q-numbers > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+.q-numbers dt {
+    min-width: 6rem;
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-size: 8rem;
+    font-weight: 800;
+    line-height: 0.9;
+    color: var(--q-blue);
+}
+.q-numbers dd {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--q-ink);
+}
+
+/* Subscription: a month with the clean days marked */
+.q-calendar {
+    width: 100%;
+    max-width: 38rem;
+    margin: 0;
+    padding: 3rem;
+    border-radius: 2rem;
+    background: var(--q-ink);
+    color: #fff;
+}
+.q-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.6rem;
+    margin-bottom: 2.4rem;
+}
+.q-calendar-grid span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+.q-calendar-grid .q-calendar-head {
+    aspect-ratio: auto;
+    padding-bottom: 0.6rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.45);
+}
+.q-calendar-grid .is-clean {
+    background: var(--q-lime);
+    font-weight: 700;
+    color: var(--q-ink);
+}
+.q-calendar figcaption {
+    font-size: 1.6rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Area pages: an all-access pass */
+.q-pass {
+    position: relative;
+    width: 100%;
+    max-width: 34rem;
+    padding: 4.4rem 3.2rem 3rem;
+    border-radius: 2rem;
+    background: linear-gradient(160deg, var(--q-blue), #2A0F5E);
+    box-shadow: 0 2.4rem 5rem rgba(42, 15, 94, 0.25);
+    transform: rotate(2.5deg);
+    color: #fff;
+}
+.q-pass::before {
+    content: '';
+    position: absolute;
+    top: 1.6rem;
+    left: 50%;
+    width: 6rem;
+    height: 1rem;
+    margin-left: -3rem;
+    border-radius: 1rem;
+    background: var(--q-light);
+}
+.q-pass-kicker {
+    margin: 0 0 0.4rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.3rem;
+    text-transform: uppercase;
+    color: var(--q-lime);
+}
+.q-pass-name {
+    margin: 0 0 2rem;
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-size: 4.8rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.1rem;
+    color: #fff;
+}
+.q-pass ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin: 0 0 2.4rem;
+    padding: 0;
+    list-style: none;
+}
+.q-pass li {
+    font-size: 1.6rem;
+    color: rgba(255, 255, 255, 0.88);
+}
+.q-pass-foot {
+    margin: 0;
+    padding-top: 1.6rem;
+    border-top: 0.2rem dashed rgba(255, 255, 255, 0.3);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+}
+.q-fs-72 {
+    font-size: 7.2rem;
+}
+@media (max-width: 992px) {
+    .q-hero-aside {
+        margin-bottom: 4rem;
+    }
+}
+@media (max-width: 576px) {
+    .q-fs-72 {
+        font-size: 5.2rem;
+    }
+}
+
+/* Legal pages are markdown, so their headings get the pink full stop here */
+.q-legal h2::after {
+    content: '.';
+    color: var(--q-pink-deep);
 }

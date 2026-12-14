@@ -10,6 +10,22 @@ import { formatCad, startingPrice } from '@/lib/pricing';
 import { faqJsonLd, serviceJsonLd } from '@/lib/seo';
 import { services, type ServiceContent } from '@/content/services';
 
+function PriceTag({ cents }: { cents: number }) {
+    return (
+        <div className="q-price-tag">
+            <span className="q-price-tag-hole" aria-hidden="true" />
+            <p className="q-price-tag-from">From</p>
+            <p className="q-price-tag-price">
+                {formatCad(cents)} <span>+ GST</span>
+            </p>
+            <p className="q-price-tag-note">One-bedroom condo, one cleaner, supplies in the bag.</p>
+            <a href="#booking" className="mil-btn mil-sm mil-bg-a-1 mil-br-xl mil-hover-bri-105">
+                Price my place
+            </a>
+        </div>
+    );
+}
+
 export default function ServicePage({ service }: { service: ServiceContent }) {
     const from = startingPrice(service.id);
     const others = Object.values(services).filter((other) => other.id !== service.id);
@@ -22,15 +38,8 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                 <PageHero
                     title={service.heroTitle}
                     titleEnd={service.heroTitleEnd}
-                    intro={
-                        <p>
-                            {service.tagline} From {formatCad(from)} + GST for a one-bedroom condo.{' '}
-                            <a href="#booking" className="mil-a-2">
-                                Get a price for your place
-                            </a>
-                            .
-                        </p>
-                    }
+                    intro={<p>{service.tagline}</p>}
+                    aside={<PriceTag cents={from} />}
                 />
 
                 <section className="mil-p-f-15" id="scroll" aria-labelledby="about-service">

@@ -42,12 +42,12 @@ export default async function LegalPage({ title, file }: LegalPageProps) {
         <>
             <Header />
             <main id="main">
-                <PageHero title={title} showScrollCue={false} />
+                <PageHero title={title} compact />
                 <div className="mil-p-0-15 mil-relative">
                     <div className="container">
                         <div className="row mil-jcb">
                             <div className="col-12 col-lg-8">
-                                <article className="mil-publication mil-mb-15 q-prose" dangerouslySetInnerHTML={{ __html: html }} />
+                                <article className="mil-publication mil-mb-15 q-prose q-legal" dangerouslySetInnerHTML={{ __html: html }} />
                             </div>
                             <div className="col-12 col-lg-4">
                                 <aside className="mil-sidebar mil-mb-f">

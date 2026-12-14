@@ -53,6 +53,18 @@ export default async function AreaPage({ params }: Props) {
                             .
                         </p>
                     }
+                    aside={
+                        <div className="q-pass">
+                            <p className="q-pass-kicker">All access</p>
+                            <p className="q-pass-name">{area.name}</p>
+                            <ul>
+                                <li>Condos only</li>
+                                <li>Concierge friendly</li>
+                                <li>You don&apos;t have to be home</li>
+                            </ul>
+                            <p className="q-pass-foot">Downtown Vancouver</p>
+                        </div>
+                    }
                 />
 
                 <section className="mil-p-f-15" id="scroll" aria-labelledby="area-about">
