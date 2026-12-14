@@ -58,7 +58,6 @@ None of these services knows apartment numbers. As in the first version of the c
 - Turn on `verifiedClaims` (insurance, WorkSafeBC, background checks) only once you can show proof. The FAQ adds those answers automatically.
 - Confirm recurring plan prices and rules in `plans.ts`.
 - Work through `COPY-REVIEW.md`: facts in the new Cleaningus copy that need confirming, plus anything that disagrees with something else on the site.
-- A drawn logo and favicon. The header, footer and share image set the `cleaningus.` wordmark in type, and `public/img/logo.png`, `src/app/icon.png` and `apple-icon.png` are still the old blue house.
 - Real photography for the hero and footer (night-time downtown, condo interiors). The hero currently darkens the old photo and adds neon glows in CSS.
 - Legal review of `content/*.md`.
 

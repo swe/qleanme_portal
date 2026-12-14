@@ -23,7 +23,16 @@ export default function OpengraphImage() {
                 }}
             >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-                    <div style={{ width: 56, height: 56, borderRadius: 28, background: '#FF2E88' }} />
+                    <svg width="60" height="60" viewBox="0 0 100 100">
+                        <path
+                            d="M88.4 24.4A46.1 46.1 0 1 0 88.4 75.6L71.5 67.1A27.5 27.5 0 1 1 71.5 32.9Z"
+                            fill="#F4F1EC"
+                            stroke="#F4F1EC"
+                            strokeWidth="4"
+                            strokeLinejoin="round"
+                        />
+                        <circle cx="50" cy="50" r="13.8" fill="#FF2E88" />
+                    </svg>
                     <div style={{ fontSize: 44, fontWeight: 800 }}>cleaningus.</div>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column' }}>

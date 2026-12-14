@@ -26,6 +26,7 @@ export function localBusinessJsonLd() {
         email: site.email,
         telephone: site.phone.href.replace('tel:', ''),
         image: `${site.url}/opengraph-image`,
+        logo: `${site.url}/logo.png`,
         priceRange: '$$',
         currenciesAccepted: 'CAD',
         address: {

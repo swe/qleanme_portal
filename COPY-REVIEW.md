@@ -37,7 +37,7 @@ The site now sells **condo cleaning in Downtown Vancouver only**, to 25 to 45 ye
 
 - **Domain and email: done.** `cleaningus.zone` and `info@cleaningus.zone` are in `site.ts`, `.env.example`, the README and the legal pages (through `{{domain}}` and `{{email}}`). Still to do outside the code: point the domain at Vercel, redirect `qlean.me`, move the Stripe webhook and update the Google Business Profile.
 - **Legal docs:** only the brand name changed ("operating as Cleaningus"). Please confirm Cleaningus is registered as a trade name for Workbelt Automation Inc. before launch. "Last updated" dates were not changed, and the README already says to get the docs reviewed by a lawyer.
-- **Logo, favicon and Open Graph image:** the old blue house `logo.png` is no longer shown; the header, footer, discount popup and share image set the `cleaningus.` wordmark in type. `icon.png` and `apple-icon.png` are still the old icon. A real logo is a design job.
+- **Logo, favicon and Open Graph image: done.** The C mark is redrawn as SVG in `src/components/LogoMark.tsx` and sits in front of the `cleaningus.` wordmark in the header, footer and share image. Favicons: `src/app/icon.svg` (turns white in dark mode), `icon.png` and `apple-icon.png`; `public/logo.png` is the 512px logo in the business schema. The dot uses the site pink (#FF2E88), a touch lighter than the PNG it was traced from.
 
 ## 3. Operational claims kept from the old site (need someone to confirm)
 
