@@ -32,7 +32,7 @@ const areaList: AreaContent[] = [
         slug: 'yaletown',
         name: 'Yaletown',
         metaDescription:
-            'Condo and loft cleaning in Yaletown, Vancouver. Regular, deep and move-out cleans, booked online in minutes. Downtown only, no judgment.',
+            'Condo and loft cleaning in Yaletown, Vancouver. Regular, deep and move-out cleans, booked online in minutes. Downtown only.',
         intro: [
             "Brick lofts, glass towers, a patio on every corner. Yaletown knows how to have a good time, and the condo usually pays for it on Sunday.",
             "Exposed brick and concrete look great until the dust settles into every ledge. Open-plan lofts show every crumb. We clean them like we mean it, and we don't ask what happened.",

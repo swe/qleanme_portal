@@ -72,7 +72,7 @@ export default function DiscountPopup({ isOpen, onClose }: DiscountPopupProps) {
                     </div>
                     <div className="mil-dscnt-part">
                         <Image src="/img/discount-light.svg" alt="" width={120} height={120} />
-                        <div className="mil-up-text mil-m-4">
+                        <div className="mil-up-text mil-m-1">
                             <span className="q-wordmark" aria-hidden="true">
                                 cleaningus<span className="q-wordmark-dot">.</span>
                             </span>

@@ -24,7 +24,7 @@ const PROMISES = [
     },
     {
         icon: 'envelope',
-        title: 'Zero judgment',
+        title: 'Seen it all',
         text: `Pizza boxes, a sink full of dishes, whatever happened Saturday. We've seen worse. Questions? ${site.email}.`,
     },
 ] as const;

@@ -27,7 +27,7 @@ export default function Footer() {
                             <Link href="/" className="q-footer-wordmark mil-hover-bri-105" aria-label={`${site.name} home`}>
                                 cleaningus<span className="q-wordmark-dot">.</span>
                             </Link>
-                            <p className="q-footer-tagline">Condos only. Downtown only. No judgment.</p>
+                            <p className="q-footer-tagline">Condos only. Downtown only.</p>
                             {social.length > 0 && (
                                 <ul className="q-footer-social">
                                     {social.map((s) => (

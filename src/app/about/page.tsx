@@ -11,7 +11,7 @@ import SectionTitle from '@/components/SectionTitle';
 import Icon from '@/components/icons/Icon';
 import { withDot } from '@/components/HeadingDot';
 
-export const metadata: Metadata = pageMetadata('About us', 'Cleaningus cleans condos in Downtown Vancouver. Only condos, only downtown, never judging. Here\'s why we do it this way.', '/about');
+export const metadata: Metadata = pageMetadata('About us', 'Cleaningus cleans condos in Downtown Vancouver. Only condos, only downtown. Here\'s why we do it this way.', '/about');
 
 export default function AboutPage() {
     return (
@@ -21,7 +21,7 @@ export default function AboutPage() {
                 <PageHero
                     title="About"
                     titleEnd="us"
-                    intro={<p>Condos only. Downtown only. No judgment. That&apos;s the whole pitch.</p>}
+                    intro={<p>Condos only. Downtown only. That&apos;s the whole pitch.</p>}
                 />
 
                 <section className="mil-p-0-15 mil-relative" id="scroll">

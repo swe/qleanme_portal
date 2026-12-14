@@ -72,7 +72,7 @@ export default function RotatingCircleText() {
                 <g>
                     <use xlinkHref="#circlePath" fill="none" />
                     <text className="mil-link mil-dark" style={{ letterSpacing: '.75rem' }}>
-                        <textPath xlinkHref="#circlePath">No judgment - No judgment - </textPath>
+                        <textPath xlinkHref="#circlePath">Scroll down - Scroll down - </textPath>
                     </text>
                 </g>
             </svg>

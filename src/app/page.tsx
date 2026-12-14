@@ -24,7 +24,7 @@ export default function Home() {
                 <Hero />
                 <Marquee
                     label="What we're about"
-                    items={['Condos only', 'Downtown only', 'No judgment', 'No awkward small talk', 'Two cleaners if you\u2019re in a hurry', 'We bring the toys', 'You don\u2019t have to be home']}
+                    items={['Condos only', 'Downtown only', 'No awkward small talk', 'Two cleaners if you\u2019re in a hurry', 'We bring the toys', 'You don\u2019t have to be home']}
                 />
                 <BasicServices number="01" />
                 <HowItWorks number="02" />

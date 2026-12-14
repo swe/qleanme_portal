@@ -2220,9 +2220,6 @@ pink and lime accents, display type, marquee strip.
     background: #E9E3DA;
     color: #7A7680;
 }
-.mil-discount-card .mil-dscnt-part img {
-    filter: hue-rotate(28deg) saturate(1.3);
-}
 
 /* Extras: popular tag and the "more to come" tile */
 .q-service-tag.is-popular {
