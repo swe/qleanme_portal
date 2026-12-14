@@ -22,9 +22,6 @@ export default function MeetTheTeam({ number }: { number?: string }) {
                 <SectionTitle id="founders-title" number={number}>
                     Who&apos;s behind this.
                 </SectionTitle>
-                <p className="mil-fs-20 mil-lh-160 mil-mb-60 q-measure">
-                    Cleaningus is run by Workbelt Automation Inc.
-                </p>
                 <div className="row">
                     {founders.map((founder) => (
                         <div key={founder.id} className="col-md-6 col-lg-4 mil-mb-15">
