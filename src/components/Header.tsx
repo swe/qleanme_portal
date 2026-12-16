@@ -9,8 +9,8 @@ import Icon from '@/components/icons/Icon';
 const SERVICES = [
     { href: "/regular", label: "Regular cleaning" },
     { href: "/deep", label: "Deep cleaning" },
+    { href: "/after-party", label: "After-party cleaning" },
     { href: "/moving", label: "Move in/out cleaning" },
-    { href: "/subscription", label: "Recurring plans" },
 ];
 
 const PAGES = [

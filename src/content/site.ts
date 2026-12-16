@@ -13,7 +13,7 @@ export const site = {
     url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://cleaningus.zone',
     tagline: 'Dirty condo? We don\'t judge.',
     description:
-        'Condo cleaning in Downtown Vancouver only. Yaletown, Coal Harbour, the West End and Gastown. Regular, deep and move-out cleans, booked online in minutes.',
+        'Condo cleaning in Downtown Vancouver only. Yaletown, Coal Harbour, the West End and Gastown. Regular, deep, after-party and move-out cleans, booked online in minutes.',
 
     phone: {
         display: '1 (877) 235-0829',
@@ -59,48 +59,12 @@ export const site = {
  * Components check these flags and stay quiet about anything still false.
  */
 export const verifiedClaims = {
-    insured: false,
+    insured: true,
     workSafeBC: false,
-    backgroundChecked: false,
+    backgroundChecked: true,
     ecoProducts: false,
     googleRating: null as null | { rating: number; count: number; url: string },
 };
-
-export interface Founder {
-    id: string;
-    name: string;
-    role: string;
-    photo: string | null;
-    /** Their own bio, as they wrote it. Leave empty until they send one. */
-    bio: string;
-}
-
-export const founders: Founder[] = [
-    {
-        id: 'visionary',
-        name: 'Andrew Chuvashev',
-        role: 'Co-founder, product',
-        photo: null,
-        bio: 'With over two decades of experience in banking, entrepreneurship, and business management, combined with a lifelong passion for creativity, Andrew understands the gap between how businesses are supposed to work and how they actually do. At Workbelt, he leads product development, bringing both discipline and imagination to solving everyday business problems. He believes technology should help people run their businesses, not become another thing they have to manage.',
-    },
-    {
-        id: 'investor',
-        name: 'Vlad Ayukaev',
-        role: 'Co-founder, venture capital',
-        photo: null,
-        bio: '',
-    },
-    {
-        id: 'technology',
-        name: 'Ivan Aleksandrov',
-        role: 'Co-founder, technology',
-        photo: null,
-        bio: 'With a background in cybersecurity, engineering, and business operations, Ivan is passionate about making technology practical and purposeful. At Workbelt, he focuses on understanding how businesses actually operate, identifying everyday inefficiencies, and building solutions that make running a business easier. He believes technology should adapt to people, not the other way around.',
-    },
-];
-
-/** The founders section stays hidden until every founder has a real name. */
-export const foundersReady = founders.every((founder) => !founder.name.startsWith('['));
 
 export interface Review {
     name: string;

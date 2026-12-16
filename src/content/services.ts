@@ -73,7 +73,7 @@ export const services: Record<CleaningId, ServiceContent> = {
         faq: [
             {
                 q: 'How often should I book?',
-                a: 'Whenever suits you. Some people book once, some book every couple of weeks. If you want a regular schedule, have a look at our recurring plans or give us a call.',
+                a: 'Whenever suits you. Some people book once, some book every couple of weeks. Want it weekly or every two weeks? Call, email or use the contact form and we\'ll set up a repeat schedule at the regular price.',
             },
             {
                 q: 'Do I need to be home?',
@@ -137,6 +137,60 @@ export const services: Record<CleaningId, ServiceContent> = {
             {
                 q: 'Do you do carpet shampooing or mould?',
                 a: "No. We don't do carpet shampooing, mould remediation or post-construction debris.",
+            },
+        ],
+    },
+    'after-party': {
+        id: 'after-party',
+        path: '/after-party',
+        metaTitle: 'After-party condo cleaning in Downtown Vancouver',
+        metaDescription:
+            'After-party cleaning for Downtown Vancouver condos: a full deep clean plus the cups, bottles, sticky floors and everything else the night left behind. See your price and book online.',
+        heroTitle: 'After-party',
+        heroTitleEnd: 'cleaning',
+        tagline: 'What happens at your party stays at your party.',
+        intro: [
+            'Great night. Rough morning. The cups are everywhere, the floor is sticky and something happened to the bathroom. Go get brunch. We\'ve got it.',
+            'An after-party clean is a full deep clean with the party taken care of first: cups, cans and bottles gathered up, trash and recycling out, spills and sticky surfaces scrubbed, and the bathroom brought back to life.',
+            'We don\'t ask questions and we don\'t tell stories. What happens at your party stays at your party.',
+        ],
+        goodFor: ['The morning after', 'Birthdays and house parties', 'Game nights that went long', 'Before the landlord drops by'],
+        rooms: [
+            {
+                name: 'The party',
+                items: ['Cups, cans and bottles gathered up', 'Trash and recycling taken out', 'Spills and sticky surfaces scrubbed', 'Sticky floors mopped twice if they need it'],
+            },
+            { name: 'Kitchen and bathrooms', items: [...kitchenBasics.slice(0, 3), 'Cabinet fronts degreased', 'Toilet, sink and shower disinfected', 'Grout and tile scrubbed'] },
+            {
+                name: 'Every room',
+                items: ['Baseboards and door frames', 'Light switches and handles', 'Vents and window sills', 'Under and behind light furniture'],
+            },
+        ],
+        notIncluded:
+            'Dishes, inside the fridge and oven, and fresh sheets are extras. We don\'t clean up anything dangerous, hazardous or biological beyond normal bathroom cleaning, and we don\'t remove carpet stains that need shampooing.',
+        visit: [
+            { title: 'You book', text: 'Pick the size of your place and a time. Same price as a deep clean, so no party tax.' },
+            { title: 'We confirm', text: 'We check how to get in. You can stay in bed, or leave a fob with the concierge.' },
+            { title: 'We clean', text: 'Party debris first, then a full deep clean. Pick two cleaners and it takes about half as long.' },
+            { title: 'You check', text: `If something got missed, tell us within ${site.reCleanWindowHours} hours and we'll come back and fix it.` },
+        ],
+        prep: ['Put away valuables, cash and anything fragile', 'Let us know about broken glass so we bring the right gear', 'Leave access details: concierge, key or lockbox code', 'Tell us about pets, alarms or anything we should avoid', 'Anything you want kept, like leftovers or bottles with something in them, put it aside'],
+        faq: [
+            {
+                q: 'How is this different from a deep clean?',
+                a: 'It costs the same and includes everything in a deep clean. We just start with the party: cups, bottles, trash, spills and sticky floors, then do the deep clean on top.',
+            },
+            {
+                q: 'How soon after the party can you come?',
+                a: 'As soon as tomorrow. Pick the earliest date and time in the calculator that suits you.',
+            },
+            {
+                q: 'Will you do the dishes?',
+                a: 'Yes, if you add them. Tick "Dishes done" under the extras in the calculator.',
+            },
+            {
+                q: 'Do I need to be home?',
+                a: "No. Leave a key with the concierge or a lockbox code in the notes, and we'll text when we're on the way.",
             },
         ],
     },

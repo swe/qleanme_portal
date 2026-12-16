@@ -45,7 +45,7 @@ export default async function AreaPage({ params }: Props) {
                     titleEnd={area.name}
                     intro={
                         <p>
-                            Regular, deep and move-out condo cleans in {area.name}, from{' '}
+                            Regular, deep, after-party and move-out condo cleans in {area.name}, from{' '}
                             {formatCad(startingPrice('regular'))} + GST.{' '}
                             <a href="#booking" className="mil-a-2">
                                 Get a price for your place
@@ -128,7 +128,7 @@ export default async function AreaPage({ params }: Props) {
                         </SectionTitle>
                         <ul className="row q-plain-list">
                             {serviceList.map((service) => (
-                                <li key={service.id} className="col-md-4 mil-mb-15">
+                                <li key={service.id} className="col-md-6 col-lg-3 mil-mb-15">
                                     <Link href={service.path} className="mil-step-card mil-bg-m-4 mil-br-md q-area-service">
                                         <h3 className="mil-fs-28 mil-lh-110 mil-mb-15">
                                             {service.heroTitle} {service.heroTitleEnd}

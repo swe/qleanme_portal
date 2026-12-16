@@ -8,12 +8,12 @@ import BookingFlow from '@/components/booking/BookingFlow';
 import RecurringTeaser from '@/components/RecurringTeaser';
 import Reviews from '@/components/Reviews';
 import Samples from '@/components/Samples';
-import MeetTheTeam from '@/components/MeetTheTeam';
+import OurStory from '@/components/OurStory';
+import Standards from '@/components/Standards';
 import FAQ from '@/components/FAQ';
 import FinalCta from '@/components/FinalCta';
 import Footer from '@/components/Footer';
 import { faq } from '@/content/faq';
-import { foundersReady } from '@/content/site';
 import { faqJsonLd } from '@/lib/seo';
 
 export default function Home() {
@@ -24,17 +24,18 @@ export default function Home() {
                 <Hero />
                 <Marquee
                     label="What we're about"
-                    items={['Condos only', 'Downtown only', 'No awkward small talk', 'Two cleaners if you\u2019re in a hurry', 'We bring the toys', 'You don\u2019t have to be home']}
+                    items={['No calls', 'No waiting', 'No guesswork', 'Your price in seconds', 'Condos only', 'Downtown only', 'No awkward small talk', 'Two cleaners if you\u2019re in a hurry', 'We bring the toys', 'You don\u2019t have to be home']}
                 />
                 <BasicServices number="01" />
                 <HowItWorks number="02" />
                 <BookingFlow number="03" />
                 <WhyUs number="04" />
-                <RecurringTeaser number="05" />
-                <Reviews number="06" />
-                <Samples number="07" />
-                <MeetTheTeam number="08" />
-                <FAQ number={foundersReady ? '09' : '08'} />
+                <Standards number="05" />
+                <RecurringTeaser number="06" />
+                <Reviews number="07" />
+                <Samples number="08" />
+                <OurStory number="09" />
+                <FAQ number="10" />
                 <FinalCta />
             </main>
             <Footer />

@@ -3,7 +3,7 @@ import { z } from 'zod';
 // Our CSP blocks eval, so stop zod probing for it (the probe logs a CSP violation in the browser).
 z.config({ jitless: true });
 
-export type CleaningId = 'regular' | 'deep' | 'move';
+export type CleaningId = 'regular' | 'deep' | 'after-party' | 'move';
 
 export const GST_RATE = 0.05;
 
@@ -15,6 +15,7 @@ export const ROOMS_MAX = 10;
 export const CLEANING_OPTIONS: { id: CleaningId; label: string; short: string }[] = [
     { id: 'regular', label: 'Regular cleaning', short: 'Regular' },
     { id: 'deep', label: 'Deep cleaning', short: 'Deep' },
+    { id: 'after-party', label: 'After-party cleaning', short: 'After-party' },
     { id: 'move', label: 'Move in/out cleaning', short: 'Move in/out' },
 ];
 
@@ -25,12 +26,11 @@ export const INCLUDED_ITEMS = [
     'Trash taken out',
 ];
 
-const ALL: CleaningId[] = ['regular', 'deep', 'move'];
+const ALL: CleaningId[] = ['regular', 'deep', 'after-party', 'move'];
 /** A move-out clean already covers the inside of appliances and cabinets, and there's nobody living there. */
-const LIVED_IN: CleaningId[] = ['regular', 'deep'];
+const LIVED_IN: CleaningId[] = ['regular', 'deep', 'after-party'];
 
 export const ADDON_IDS = [
-    'after-party',
     'balcony',
     'fridge',
     'oven',
@@ -56,7 +56,6 @@ export interface AddonOption {
 }
 
 export const ADDON_OPTIONS: AddonOption[] = [
-    { id: 'after-party', label: 'After-party cleanup', price: 4945, for: LIVED_IN, popular: true },
     { id: 'balcony', label: 'Balcony clean', price: 3445, for: ALL },
     { id: 'fridge', label: 'Inside the fridge', price: 2945, for: LIVED_IN },
     { id: 'oven', label: 'Inside the oven', price: 3945, for: LIVED_IN, popular: true },
@@ -71,25 +70,29 @@ export const ADDON_OPTIONS: AddonOption[] = [
     { id: 'pet', label: 'Pet hair clean-up', price: 2445, for: LIVED_IN },
 ];
 
-/** Labour price for one cleaner. All rates are before GST. */
-const HOURLY_RATE = 31.45;
-const BEDROOM_RATE = 31.45;
-const BATHROOM_RATE = 29.45;
-const OTHER_ROOM_RATE = 15.45;
-const EXTRA_AREA_RATE = 9.95;
+/** Dollars per hour of work for one cleaner, before GST. Mid-market for Vancouver. */
+export const HOURLY_RATES: Record<CleaningId, number> = {
+    regular: 50,
+    deep: 58,
+    'after-party': 58,
+    move: 58,
+};
 /** Two cleaners finish in about half the time; the extra cost covers the second trip downtown. */
 const SECOND_CLEANER_MARKUP = 0.15;
 
-const BASE_HOURS: Record<CleaningId, number> = {
-    regular: 2,
-    deep: 3,
-    move: 4,
-};
-
-const SQFT_PER_SQM = 10.7639;
+/** A regular clean of a one-bedroom, one-bathroom condo at its preset area. */
+const REGULAR_BASE_HOURS = 2;
+const HOURS_PER_EXTRA_BEDROOM = 0.75;
+const HOURS_PER_EXTRA_BATHROOM = 0.5;
+const HOURS_PER_OTHER_ROOM = 0.3;
+/** Every full 50 sq ft above the preset area for the layout. */
+const HOURS_PER_EXTRA_AREA_BLOCK = 0.125;
+const DEEP_MULTIPLIER = 1.6;
+/** Inside every cabinet, the oven and the fridge on top of a deep clean. */
+const MOVE_EXTRA_HOURS = 1;
 
 export const quoteInputSchema = z.object({
-    cleaning: z.enum(['regular', 'deep', 'move']),
+    cleaning: z.enum(['regular', 'deep', 'after-party', 'move']),
     bedrooms: z.number().int().min(1).max(ROOMS_MAX),
     bathrooms: z.number().int().min(1).max(ROOMS_MAX),
     otherRooms: z.number().int().min(0).max(ROOMS_MAX),
@@ -130,25 +133,22 @@ export function presetArea(bedrooms: number, bathrooms: number): number {
 }
 
 export function estimateHours(input: QuoteInput): number {
-    let hours = BASE_HOURS[input.cleaning];
-    const areaSqm = input.areaSqft / SQFT_PER_SQM;
-    if (areaSqm > 30) hours += (areaSqm - 30) / 10;
-    hours += (input.bedrooms - 1) * 0.5;
-    hours += (input.bathrooms - 1) * 0.3;
-    hours += input.otherRooms * 0.4;
-    return Math.max(1, hours);
-}
-
-function regularBasePrice(input: QuoteInput): number {
     const { bedrooms, bathrooms, otherRooms, areaSqft } = input;
-    const extraArea = Math.max(0, areaSqft - presetArea(bedrooms, bathrooms));
-    const extraBlocks = Math.floor(extraArea / 50);
-    return bedrooms * BEDROOM_RATE + bathrooms * BATHROOM_RATE + otherRooms * OTHER_ROOM_RATE + extraBlocks * EXTRA_AREA_RATE;
+    const extraBlocks = Math.floor(Math.max(0, areaSqft - presetArea(bedrooms, bathrooms)) / 50);
+    const regular =
+        REGULAR_BASE_HOURS +
+        (bedrooms - 1) * HOURS_PER_EXTRA_BEDROOM +
+        (bathrooms - 1) * HOURS_PER_EXTRA_BATHROOM +
+        otherRooms * HOURS_PER_OTHER_ROOM +
+        extraBlocks * HOURS_PER_EXTRA_AREA_BLOCK;
+    if (input.cleaning === 'regular') return regular;
+    const deep = regular * DEEP_MULTIPLIER;
+    return input.cleaning === 'move' ? deep + MOVE_EXTRA_HOURS : deep;
 }
 
 export function calculateQuote(input: QuoteInput): Quote {
     const estimatedHours = estimateHours(input);
-    const labour = input.cleaning === 'regular' ? regularBasePrice(input) : estimatedHours * HOURLY_RATE;
+    const labour = estimatedHours * HOURLY_RATES[input.cleaning];
     const crew = input.cleaners === 2 ? 1 + SECOND_CLEANER_MARKUP : 1;
     const extras = chosenAddons(input).reduce((sum, addon) => sum + addon.price, 0);
 

@@ -27,6 +27,8 @@ const SERVICES: { id: CleaningId; href: string; title: [string, string]; blurb: 
     },
 ];
 
+const AFTER_PARTY_POINTS = ['Cups, cans and bottles gone', 'Trash and recycling out', 'Spills and sticky floors scrubbed', 'Then a full deep clean'];
+
 export default function BasicServices({ number = '01' }: { number?: string }) {
     return (
         <section className="mil-p-f-15" id="services" aria-labelledby="services-title">
@@ -34,6 +36,30 @@ export default function BasicServices({ number = '01' }: { number?: string }) {
                 <SectionTitle id="services-title" number={number}>
                     Pick your pleasure.
                 </SectionTitle>
+                <Link href="/after-party" className="q-featured-service mil-bg-m-1 mil-br-md mil-mb-15">
+                    <div className="q-featured-service-text">
+                        <p className="q-featured-service-kicker">Our specialty</p>
+                        <h3 className="mil-fs-48 mil-lh-110 mil-m-4 mil-mb-20">After-party cleaning</h3>
+                        <p className="mil-fs-20 mil-lh-150 q-featured-service-tagline mil-mb-20">
+                            What happens at your party stays at your party.
+                        </p>
+                        <p className="mil-fs-18 mil-lh-160 q-final-cta-text">
+                            A full deep clean that starts with the cups, the bottles and the sticky floor. Same price as a
+                            deep clean. No questions, no stories.
+                        </p>
+                    </div>
+                    <div className="q-featured-service-side">
+                        <ul className="mil-check-list">
+                            {AFTER_PARTY_POINTS.map((point) => (
+                                <li key={point}>{point}</li>
+                            ))}
+                        </ul>
+                        <p className="q-featured-service-price">from {formatCad(startingPrice('after-party'))}</p>
+                        <span className="mil-btn mil-sm mil-bg-a-1 mil-br-xl mil-hover-bri-105 q-glow">
+                            See what you get
+                        </span>
+                    </div>
+                </Link>
                 <div className="row">
                     {SERVICES.map((service) => (
                         <div key={service.id} className="col-sm-6 col-lg-4 mil-mb-15">
@@ -64,8 +90,7 @@ export default function BasicServices({ number = '01' }: { number?: string }) {
                 </div>
                 <p className="q-note mil-mt-15">
                     Prices are before 5% GST and are for a one-bedroom condo with one cleaner. Bigger place? The calculator below shows your exact
-                    price. Want it on repeat?{' '}
-                    <Link href="/subscription" className="mil-a-2">See recurring plans</Link>.
+                    price.
                 </p>
 
                 <div className="q-extras mil-bg-m-4 mil-br-md">

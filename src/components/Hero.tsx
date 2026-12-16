@@ -105,6 +105,9 @@ export default function Hero() {
                                     <span>See my price</span>
                                 </Link>
                             </div>
+                            <p className="q-hero-promise">
+                                No calls. No waiting. No guesswork. <span>Get your price in seconds.</span>
+                            </p>
                         </div>
                     </div>
                     <div className="mil-hero-cards-frame">

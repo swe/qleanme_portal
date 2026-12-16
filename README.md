@@ -8,7 +8,7 @@ Cleaningus cleans **condos only, in Downtown Vancouver only** (postal codes V6B,
 
 Edgy and nightlife-toned: cheeky innuendo and attitude, never explicit, no nudity. The look is near-black, hot pink `#FF2E88`, acid lime `#C6FF3D` and violet `#6D28D9` on warm off-white, with Bricolage Grotesque for headings. Pink and lime only go on dark backgrounds or behind black text; violet is the text and link colour on light backgrounds (see the note at the top of `src/styles/site.css`).
 
-The jokes stop where facts start. Prices, policies, the legal pages and validation messages stay plain. Never claim anything we can't show: insurance, WorkSafeBC, background checks and eco products stay off the site until `verifiedClaims` in `site.ts` says otherwise, and reviews must be real and linked.
+The jokes stop where facts start. Prices, policies, the legal pages and validation messages stay plain. Never claim anything we can't show: insurance, WorkSafeBC, background checks and eco products only appear while `verifiedClaims` in `site.ts` says they're true (insurance and background checks are on; the "Dirty jokes. Serious standards." block and the FAQ read these flags), and reviews must be real and linked.
 
 ## Run it
 
@@ -24,10 +24,10 @@ The end-to-end tests mock Stripe, Telegram, SMS and address lookups, so they nev
 
 ## Where things live
 
-- `src/content/site.ts`: every business fact (phone, email, hours, service area and postal prefixes, neighbourhoods, founders, reviews, re-clean and cancellation windows). Change it here and it updates everywhere, including the legal pages (`{{address}}`, `{{domain}}`, `{{email}}`, `{{cancelHours}}` and `{{reCleanHours}}` in `content/*.md`) and structured data. There is no street address on purpose.
-- `src/content/services.ts`, `faq.ts`, `plans.ts`, `areas.ts`: page copy. Each entry in `areas.ts` is a downtown neighbourhood and becomes a page at `/areas/<slug>` and a footer link. The old city pages redirect (see `next.config.ts`).
+- `src/content/site.ts`: every business fact (phone, email, hours, service area and postal prefixes, neighbourhoods, reviews, re-clean and cancellation windows). Change it here and it updates everywhere, including the legal pages (`{{address}}`, `{{domain}}`, `{{email}}`, `{{cancelHours}}` and `{{reCleanHours}}` in `content/*.md`) and structured data. There is no street address on purpose.
+- `src/content/services.ts`, `faq.ts`, `plans.ts` (paused), `areas.ts`: page copy. Each entry in `services.ts` is a service page (regular, deep, after-party, move in/out). Each entry in `areas.ts` is a downtown neighbourhood and becomes a page at `/areas/<slug>` and a footer link. The old city pages redirect (see `next.config.ts`).
 - `src/components/icons/`: the inline SVG icons. To add one, copy its path from `node_modules/@fortawesome/fontawesome-free/svgs` into `paths.ts`.
-- `src/lib/pricing.ts`: the price formula, shared by the calculator, the recurring plans and the checkout API. Condos only, so there is no property type. Prices are before GST; 5% GST is added on top and charged as its own line in Stripe. Extras have flat prices and a list of the cleans they apply to; a second cleaner adds 15% to the clean itself. The server recalculates every price, so the browser can't change what gets charged.
+- `src/lib/pricing.ts`: the price formula, shared by the calculator, the recurring plans and the checkout API. Condos only, so there is no property type. Every clean is estimated hours of work times an hourly rate aimed at the middle of the Vancouver market (`HOURLY_RATES`: $50 regular, $58 deep, after-party and move in/out). A regular one-bedroom is two hours; deep and after-party take 1.6 times the regular hours, and move in/out adds another hour. Prices are before GST; 5% GST is added on top and charged as its own line in Stripe. Extras have flat prices and a list of the cleans they apply to; a second cleaner adds 15% to the clean itself. The server recalculates every price, so the browser can't change what gets charged.
 - `src/lib/address.ts` and `src/lib/order.ts`: the downtown check. An address whose postal code isn't on the list (or a suggestion in another city) is turned away in the form and again on the server.
 - `content/*.md`: privacy, terms and cookies drafts. Have a lawyer review them before launch.
 
@@ -53,10 +53,9 @@ None of these services knows apartment numbers. As in the first version of the c
 
 ## Before launch
 
-- Founder photos (`photo` in `site.ts`; cards show initials until then) and Vlad's bio.
 - Add real reviews to `reviews` in `site.ts`, each with the customer's permission and a link to where they posted it. Until then the home page says plainly that we're new.
-- Turn on `verifiedClaims` (insurance, WorkSafeBC, background checks) only once you can show proof. The FAQ adds those answers automatically.
-- Confirm recurring plan prices and rules in `plans.ts`.
+- `verifiedClaims.insured` and `backgroundChecked` are on. Keep the insurance certificate and the background-check process on file, and switch a flag off if either lapses. WorkSafeBC stays off until it's in place.
+- Recurring plans are paused: `/subscription` temporarily redirects to `/regular` (`next.config.ts`) and nothing links to it. `plans.ts`, `Subscription.tsx` and the page are kept for when the unit economics are clear; remove the redirect and restore the nav, footer and sitemap links to bring them back.
 - Work through `COPY-REVIEW.md`: facts in the new Cleaningus copy that need confirming, plus anything that disagrees with something else on the site.
 - Real photography for the hero and footer (night-time downtown, condo interiors). The hero currently darkens the old photo and adds neon glows in CSS.
 - Legal review of `content/*.md`.

@@ -9,7 +9,7 @@ const expected = calculateQuote({
     otherRooms: 0,
     areaSqft: presetArea(2, 1),
     cleaners: 2,
-    addons: ['after-party'],
+    addons: ['oven'],
 });
 
 async function mockApis(page: Page) {
@@ -37,7 +37,7 @@ async function fillFirstStep(page: Page) {
     await booking.getByRole('button', { name: 'More bedrooms' }).click();
     await booking.locator('.q-crew-option', { hasText: '2' }).click();
     await expect(booking.getByRole('radio', { name: '2 cleaners' })).toBeChecked();
-    await booking.getByText('After-party cleanup').click();
+    await booking.getByText('Inside the oven').click();
 }
 
 test('the price updates and the order reaches checkout with the same total', async ({ page }) => {
@@ -73,7 +73,7 @@ test('the price updates and the order reaches checkout with the same total', asy
     const body = checkoutBody as unknown as { quote: { bedrooms: number; cleaners: number; addons: string[] }; address: string; unit: string; buzzer: string; time: string };
     expect(body.quote.bedrooms).toBe(2);
     expect(body.quote.cleaners).toBe(2);
-    expect(body.quote.addons).toEqual(['after-party']);
+    expect(body.quote.addons).toEqual(['oven']);
     expect(body.address).toBe('1000 Beach Avenue, Vancouver, BC V6E 4M2');
     expect(body.unit).toBe('304');
     expect(body.buzzer).toBe('3041');

@@ -7,7 +7,7 @@ import { Field } from './booking/fields';
 const TOPICS = [
     'A question before booking',
     'Change or cancel a booking',
-    'Recurring plan',
+    'Regular cleans on repeat',
     'Something went wrong',
     'Something else',
 ];

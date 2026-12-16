@@ -47,7 +47,7 @@ const base: (FaqItem | false)[] = [
     },
     {
         q: 'Do you clean offices or carpets?',
-        a: 'No. We only clean condos: regular, deep and move-in/out cleans.',
+        a: 'No. We only clean condos: regular, deep, after-party and move-in/out cleans.',
     },
     verifiedClaims.insured && {
         q: 'Are you insured?',

@@ -162,7 +162,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                         </SectionTitle>
                         <ul className="row q-plain-list">
                             {others.map((other) => (
-                                <li key={other.id} className="col-md-6 mil-mb-15">
+                                <li key={other.id} className="col-md-6 col-lg-4 mil-mb-15">
                                     <Link href={other.path} className="mil-step-card mil-bg-m-4 mil-br-md q-area-service">
                                         <h3 className="mil-fs-28 mil-lh-110 mil-mb-15">
                                             {other.heroTitle} {other.heroTitleEnd}

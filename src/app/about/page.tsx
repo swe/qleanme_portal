@@ -4,7 +4,8 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
-import MeetTheTeam from '@/components/MeetTheTeam';
+import OurStory from '@/components/OurStory';
+import Standards from '@/components/Standards';
 import { site } from '@/content/site';
 import { areaPath, areas } from '@/content/areas';
 import SectionTitle from '@/components/SectionTitle';
@@ -94,8 +95,8 @@ export default function AboutPage() {
                                         <ul className="mil-categories">
                                             <li><Link href="/regular">Regular cleaning</Link></li>
                                             <li><Link href="/deep">Deep cleaning</Link></li>
+                                            <li><Link href="/after-party">After-party cleaning</Link></li>
                                             <li><Link href="/moving">Move in/out cleaning</Link></li>
-                                            <li><Link href="/subscription">Recurring plans</Link></li>
                                         </ul>
                                     </nav>
                                     <div className="mil-sidebar-card mil-mb-15 mil-bg-a-2">
@@ -129,7 +130,8 @@ export default function AboutPage() {
                     </div>
                 </section>
 
-                <MeetTheTeam number="03" />
+                <OurStory number="03" />
+                <Standards number="04" />
             </main>
             <Footer />
         </>

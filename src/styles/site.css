@@ -92,40 +92,6 @@ body {
     color: var(--q-grey);
 }
 
-/* Founders */
-.q-founder {
-    padding: 4rem;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-.q-founder-photo {
-    position: relative;
-    width: 9.6rem;
-    height: 9.6rem;
-    border-radius: 50%;
-    overflow: hidden;
-    background: var(--q-yellow);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 3rem;
-    font-size: 3.6rem;
-    font-weight: 700;
-    color: var(--q-dark);
-}
-.q-founder-photo img {
-    object-fit: cover;
-}
-.q-founder-role {
-    font-size: 1.4rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1rem;
-    color: var(--q-blue);
-    font-weight: 600;
-    margin-bottom: 1rem;
-}
-
 .mil-top-panel .mil-tp-content .mil-logo .q-header-logo {
     width: 9rem;
     max-width: none;
@@ -355,6 +321,49 @@ body {
         align-items: flex-start;
         padding: 3rem;
     }
+}
+
+/* Our story */
+.q-story {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    padding: 5rem;
+}
+.q-story-text p {
+    max-width: 68rem;
+}
+.q-story-quote {
+    margin: 0;
+    padding: 0;
+    color: var(--q-ink);
+    font-family: var(--font-display), var(--font-outfit), system-ui, sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.1rem;
+}
+.q-story-quote span {
+    display: block;
+    color: var(--q-blue);
+}
+@media (max-width: 992px) {
+    .q-story {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        padding: 3rem;
+    }
+    .q-story-quote {
+        font-size: 3.2rem;
+    }
+}
+
+/* Serious standards: dark cards with lime icons */
+.q-standard .q-contact-icon {
+    margin-bottom: 2.5rem;
+    background: var(--q-lime);
+    color: var(--q-ink);
 }
 
 /* "A little extra." block under the service cards */
@@ -687,6 +696,17 @@ address {
     flex-wrap: wrap;
     gap: 1.5rem;
     justify-content: center;
+}
+.q-hero-promise {
+    margin: 2.5rem 0 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-align: center;
+}
+.q-hero-promise span {
+    color: var(--q-lime);
+    white-space: nowrap;
 }
 .q-btn-ghost {
     gap: 1.2rem;
@@ -1587,7 +1607,6 @@ label.q-service:hover {
     .q-hero-intro {
         font-size: 1.9rem;
     }
-    .q-founder,
     .q-promise {
         padding: 3rem;
     }
@@ -1656,6 +1675,61 @@ label.q-service:hover {
 }
 .q-service-card-btn {
     align-self: flex-start;
+}
+
+/* After-party: the featured service above the cards */
+.q-featured-service {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 4rem;
+    padding: 5rem;
+    background-image:
+        radial-gradient(40rem 25rem at 0% 0%, rgba(255, 46, 136, 0.35), transparent 70%),
+        radial-gradient(40rem 25rem at 100% 100%, rgba(198, 255, 61, 0.18), transparent 70%);
+    color: var(--q-light);
+    transition: box-shadow 0.25s ease;
+}
+.q-featured-service:hover {
+    box-shadow: 0 0 4rem rgba(255, 46, 136, 0.35);
+}
+.q-featured-service-kicker {
+    margin-bottom: 1.5rem;
+    color: var(--q-lime);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+}
+.q-featured-service-tagline {
+    color: var(--q-pink);
+    font-weight: 700;
+}
+.q-featured-service-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    justify-self: end;
+    gap: 2.5rem;
+}
+.q-featured-service .mil-check-list li {
+    color: var(--q-light);
+}
+.q-featured-service-price {
+    margin: 0;
+    color: var(--q-lime);
+    font-size: 3.2rem;
+    font-weight: 700;
+}
+@media (max-width: 992px) {
+    .q-featured-service {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        padding: 3rem;
+    }
+    .q-featured-service-side {
+        justify-self: start;
+    }
 }
 .q-neighbourhoods li {
     display: flex;
@@ -1851,7 +1925,7 @@ li > a.mil-a-2,
 }
 
 /* Text links in page content underline on hover. Header and footer sit outside <main>, so they keep their own hover styles. */
-main a:not(.mil-btn):not(.q-skip-link):not(.mil-logo):not([class*="-card"]):hover {
+main a:not(.mil-btn):not(.q-skip-link):not(.mil-logo):not([class*="-card"]):not(.q-featured-service):hover {
     text-decoration: underline;
 }
 

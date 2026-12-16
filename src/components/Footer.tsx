@@ -54,8 +54,8 @@ export default function Footer() {
                             <ul>
                                 <li><Link href="/regular">Regular cleaning</Link></li>
                                 <li><Link href="/deep">Deep cleaning</Link></li>
+                                <li><Link href="/after-party">After-party cleaning</Link></li>
                                 <li><Link href="/moving">Move in/out cleaning</Link></li>
-                                <li><Link href="/subscription">Recurring plans</Link></li>
                             </ul>
                         </nav>
                         <nav className="q-footer-col" aria-labelledby="footer-areas">

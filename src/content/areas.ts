@@ -32,7 +32,7 @@ const areaList: AreaContent[] = [
         slug: 'yaletown',
         name: 'Yaletown',
         metaDescription:
-            'Condo and loft cleaning in Yaletown, Vancouver. Regular, deep and move-out cleans, booked online in minutes. Downtown only.',
+            'Condo and loft cleaning in Yaletown, Vancouver. Regular, deep, after-party and move-out cleans, booked online in minutes. Downtown only.',
         intro: [
             "Brick lofts, glass towers, a patio on every corner. Yaletown knows how to have a good time, and the condo usually pays for it on Sunday.",
             "Exposed brick and concrete look great until the dust settles into every ledge. Open-plan lofts show every crumb. We clean them like we mean it, and we don't ask what happened.",
@@ -57,6 +57,7 @@ const areaList: AreaContent[] = [
         cleans: {
             regular: 'Keep the loft looking like the listing photos, every week or two.',
             deep: 'For the grout, the vents and the brick ledges nobody has touched since you moved in.',
+            'after-party': 'The patio crowd came back to yours. We handle the glasses, the floors and the evidence.',
             move: 'Handing back a Yaletown loft? We get the deposit-shaped spots inside the oven and cabinets.',
         },
         faq: [
@@ -71,7 +72,7 @@ const areaList: AreaContent[] = [
         slug: 'coal-harbour',
         name: 'Coal Harbour',
         metaDescription:
-            'Condo cleaning in Coal Harbour, Vancouver: glass towers, ocean views, zero chores. Regular, deep and move-out cleans, booked online.',
+            'Condo cleaning in Coal Harbour, Vancouver: glass towers, ocean views, zero chores. Regular, deep, after-party and move-out cleans, booked online.',
         intro: [
             "Floor-to-ceiling glass, mountains outside, fingerprints everywhere inside. Coal Harbour condos are built to be looked at, so they show everything.",
             "You bought the view. We make sure nothing gets between you and it. Concierge, fob, visitor parking: tell us how your building works and we'll play by its rules.",
@@ -96,6 +97,7 @@ const areaList: AreaContent[] = [
         cleans: {
             regular: 'Keep a condo this nice looking this nice, without lifting a finger.',
             deep: 'Tracks, sills, grout and the tops of things. The bits the view distracts you from.',
+            'after-party': 'Hosted the fireworks crowd? We get the place back to the view, not the night before.',
             move: 'Listing or leaving? We clean it empty, inside every cabinet, ready for the walk-through.',
         },
         faq: [
@@ -110,7 +112,7 @@ const areaList: AreaContent[] = [
         slug: 'west-end',
         name: 'West End',
         metaDescription:
-            'Condo and apartment cleaning in the West End, Vancouver: Davie Village, Denman and English Bay. Regular, deep and move-out cleans, booked online.',
+            'Condo and apartment cleaning in the West End, Vancouver: Davie Village, Denman and English Bay. Regular, deep, after-party and move-out cleans, booked online.',
         intro: [
             "Davie on a Saturday, English Bay on a Sunday, your apartment on... never. The West End has the best nights in the city and some of its most lived-in condos.",
             "Older low-rises next to towers, compact kitchens, a bathroom that works very hard. We clean small places with big personalities, and we've heard every excuse.",
@@ -135,6 +137,7 @@ const areaList: AreaContent[] = [
         cleans: {
             regular: 'Small place, busy life. We keep it date-ready.',
             deep: 'For the grout and the dust behind the radiator. The morning-after reset.',
+            'after-party': 'Pride weekend, a birthday, a Tuesday. Whatever happened on Davie stays on Davie.',
             move: 'Moving out of a West End walk-up? We clean it top to bottom, inside everything.',
         },
         faq: [
@@ -149,7 +152,7 @@ const areaList: AreaContent[] = [
         slug: 'gastown',
         name: 'Gastown',
         metaDescription:
-            'Loft and condo cleaning in Gastown, Vancouver. Heritage brick, cobblestones, clean floors. Regular, deep and move-out cleans, booked online in minutes.',
+            'Loft and condo cleaning in Gastown, Vancouver. Heritage brick, cobblestones, clean floors. Regular, deep, after-party and move-out cleans, booked online in minutes.',
         intro: [
             "Cobblestones, cocktail bars and heritage lofts with more character than square footage. Gastown homes are cool. They're also dusty, drafty and very honest about it.",
             "Old brick sheds. Big windows collect city grime. Wood floors remember every party. We clean the lot and leave the character where it is.",
@@ -174,6 +177,7 @@ const areaList: AreaContent[] = [
         cleans: {
             regular: 'Keep the loft cool and the floors clean.',
             deep: 'Brick dust, window grime and the corners the cobblestones tracked in.',
+            'after-party': 'The bar crawl ended at your loft. We pick up where the night left off.',
             move: 'Leaving a Gastown loft? Inside the oven, fridge and every cabinet, done.',
         },
         faq: [
@@ -188,7 +192,7 @@ const areaList: AreaContent[] = [
         slug: 'crosstown',
         name: 'Crosstown',
         metaDescription:
-            'Condo cleaning in Crosstown, Vancouver, between Gastown, Yaletown and the stadiums. Regular, deep and move-out cleans, booked online.',
+            'Condo cleaning in Crosstown, Vancouver, between Gastown, Yaletown and the stadiums. Regular, deep, after-party and move-out cleans, booked online.',
         intro: [
             "Wedged between Gastown, Yaletown and the stadiums, Crosstown is tower life with game-night energy. The condo hosts the pre-game. Then it hosts the after-party.",
             "Compact one-beds, busy kitchens, a balcony that has seen things. We get in, clean it properly and get out before kickoff.",
@@ -213,6 +217,7 @@ const areaList: AreaContent[] = [
         cleans: {
             regular: 'Clean condo before the game, clean condo after the game.',
             deep: 'For when the pre-games have piled up.',
+            'after-party': 'Game night went to overtime. We clear the cans, the chip crumbs and the sticky floor.',
             move: 'Handing over a Crosstown one-bed? Walk-through ready, inside everything.',
         },
         faq: [
@@ -227,7 +232,7 @@ const areaList: AreaContent[] = [
         slug: 'downtown-core',
         name: 'Downtown core',
         metaDescription:
-            'Condo cleaning in the Downtown Vancouver core: Granville, Robson and the Beach District. Regular, deep and move-out cleans, booked online in minutes.',
+            'Condo cleaning in the Downtown Vancouver core: Granville, Robson and the Beach District. Regular, deep, after-party and move-out cleans, booked online in minutes.',
         intro: [
             "Granville at midnight, Robson at noon, a tower somewhere above both. Downtown living is fast and loud, and nobody moved here to spend Saturday scrubbing a shower.",
             "Studios, one-beds, two-beds with a den you call an office. If it's a condo and it's downtown, it's ours.",
@@ -252,6 +257,7 @@ const areaList: AreaContent[] = [
         cleans: {
             regular: 'The easy one for tower life: same checklist, no thinking.',
             deep: 'For the vents and window tracks you stopped noticing months ago.',
+            'after-party': 'After Granville, the party moved upstairs. We make it look like it never did.',
             move: 'Book the elevator, book us, hand over the keys.',
         },
         faq: [

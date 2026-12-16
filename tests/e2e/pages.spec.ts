@@ -5,8 +5,8 @@ const PAGES = [
     { path: '/', heading: /dirty condo/i },
     { path: '/regular', heading: /regular/i },
     { path: '/deep', heading: /deep/i },
+    { path: '/after-party', heading: /after-party/i },
     { path: '/moving', heading: /move/i },
-    { path: '/subscription', heading: /recurring/i },
     { path: '/about', heading: /about/i },
     { path: '/contact', heading: /contact|touch|talk|inbox/i },
     { path: '/privacy', heading: /privacy/i },
@@ -53,6 +53,11 @@ test('old city pages redirect instead of 404ing', async ({ page }) => {
     await expect(page).toHaveURL(/\/areas\/downtown-core$/);
     await page.goto('/areas/burnaby');
     await expect(page).toHaveURL(/\/$/);
+});
+
+test('the paused plans page sends people to regular cleaning', async ({ page }) => {
+    await page.goto('/subscription');
+    await expect(page).toHaveURL(/\/regular$/);
 });
 
 test('the email address is on the page', async ({ page }) => {
